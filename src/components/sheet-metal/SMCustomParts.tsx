@@ -133,7 +133,7 @@ export function SMCustomParts() {
             {FINISHED_PART_EXAMPLES.map((example, index) => (
               <figure
                 key={example.src}
-                className={`group relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#1A1918] md:col-span-2 ${
+                className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#1A1918] md:col-span-2 ${
                   index === 3 ? "md:col-start-2" : ""
                 } ${
                   index === 4

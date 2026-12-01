@@ -34,9 +34,9 @@ export function SMPageClient({ initialContent, initialVersion }: SMPageClientPro
         <SMTolerance />
         <SMSupplier />
         <SMFacility />
+        <SMCustomParts />
         <SMMaterials />
         <SMSurfaceFinishes />
-        <SMCustomParts />
         <SMApplications />
         <SMProcess />
         <SMParts />

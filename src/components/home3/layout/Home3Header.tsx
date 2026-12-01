@@ -60,7 +60,6 @@ const navItems: NavItem[] = [
         links: [
           { href: "/aluminum-extrusion", label: "Aluminum Extrusion" },
           { href: "/die-casting", label: "Die Casting" },
-          { href: "/surface-finishing", label: "Surface Finishing" },
         ],
       },
     ],
@@ -69,7 +68,9 @@ const navItems: NavItem[] = [
     label: "Resources",
     items: [
       { href: "/materials", label: "Material Library" },
+      { href: "/surface-finishing", label: "Surface Finishing" },
       { href: "/blog", label: "Blog" },
+      { href: "/case-studies", label: "Case Studies" },
     ],
   },
   {

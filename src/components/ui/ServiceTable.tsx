@@ -23,6 +23,7 @@ interface ServiceTableProps {
   minTableWidth?: string;
   headerCase?: ServiceTableHeaderCase;
   bodyDensity?: ServiceTableBodyDensity;
+  showHeader?: boolean;
   className?: string;
 }
 
@@ -47,6 +48,7 @@ export function ServiceTable({
   minTableWidth,
   headerCase = "normal",
   bodyDensity = "default",
+  showHeader = true,
   className,
 }: ServiceTableProps) {
   const isCompact = variant === "compact";
@@ -71,31 +73,33 @@ export function ServiceTable({
         style={minTableWidth ? { minWidth: minTableWidth } : undefined}
       >
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead>
-          <tr className="bg-[#D09947]/15">
-            {columns.map((column, index) => (
-              <th
-                key={index}
-                scope="col"
-                className={cn(
-                  "border-b border-[#D09947]/30 font-semibold text-[#EEC569]",
-                  isCompact
-                    ? "px-4 py-3.5 md:px-5"
-                    : cn(
-                        "px-5 py-4 text-[13px] font-bold md:px-7",
-                        headerCase === "uppercase"
-                          ? "uppercase tracking-[0.08em]"
-                          : "normal-case tracking-normal",
-                      ),
-                  alignmentClasses[column.align ?? "left"],
-                )}
-                style={column.width ? { width: column.width } : undefined}
-              >
-                {column.header}
-              </th>
-            ))}
-          </tr>
-        </thead>
+        {showHeader ? (
+          <thead>
+            <tr className="bg-[#D09947]/15">
+              {columns.map((column, index) => (
+                <th
+                  key={index}
+                  scope="col"
+                  className={cn(
+                    "border-b border-[#D09947]/30 font-semibold text-[#EEC569]",
+                    isCompact
+                      ? "px-4 py-3.5 md:px-5"
+                      : cn(
+                          "px-5 py-4 text-[13px] font-bold md:px-7",
+                          headerCase === "uppercase"
+                            ? "uppercase tracking-[0.08em]"
+                            : "normal-case tracking-normal",
+                        ),
+                    alignmentClasses[column.align ?? "left"],
+                  )}
+                  style={column.width ? { width: column.width } : undefined}
+                >
+                  {column.header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
         <tbody>
           {rows.map((row, rowIndex) => (
             <tr

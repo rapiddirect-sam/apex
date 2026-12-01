@@ -32,7 +32,7 @@ const DEFAULTS = {
   ],
   ctaTitle: "Ready to Start Your Project?",
   ctaDescription: "Upload your STEP/IGES files now for a professional manufacturing analysis and quote.",
-  ctaButton: "Get Instant Quote",
+  ctaButton: "Get a Quote",
   ipNote: "Strict IP Protection (NDA Available)",
 };
 

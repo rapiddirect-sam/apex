@@ -10,12 +10,13 @@ const capabilitiesLinks = [
   { href: "/injection-molding", label: "Injection Molding" },
   { href: "/sheet-metal-fabrication", label: "Sheet Metal Fabrication" },
   { href: "/die-casting", label: "Die Casting" },
-  { href: "/surface-finishing", label: "Surface Finishing" },
 ];
 
 const resourceLinks = [
-  { href: "/blog", label: "Blog" },
   { href: "/materials", label: "Materials" },
+  { href: "/surface-finishing", label: "Surface Finishing" },
+  { href: "/blog", label: "Blog" },
+  { href: "/case-studies", label: "Case Studies" },
 ];
 
 const aboutLinks = [

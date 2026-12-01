@@ -65,6 +65,7 @@ export function ServiceHero({ defaults }: { defaults: ServiceHeroDefaults }) {
             alt={merged.title}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -75,6 +76,7 @@ export function ServiceHero({ defaults }: { defaults: ServiceHeroDefaults }) {
             alt={merged.title}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             retiredSources={merged.heroImageRetiredSources}
             style={{ objectFit: "cover", objectPosition: "center" }}

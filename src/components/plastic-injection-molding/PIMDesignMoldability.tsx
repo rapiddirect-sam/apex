@@ -82,6 +82,10 @@ export function PIMDesignMoldability() {
 
         <p className="service-section-copy mx-auto mt-7 max-w-4xl text-center">
           <EditableText path="plasticInjectionMoldability.note" defaultValue={DEFAULTS.note} multiline />
+          {" "}
+          <Link href="/blog/injection-molding-tolerances" className="body-text-link body-text-link--dark">
+            Check injection molding tolerances guide.
+          </Link>
         </p>
         <div className="mt-7 flex justify-center">
           <Link href="https://app.apexbatch.com/" rel="nofollow" className="cta-primary group whitespace-nowrap">

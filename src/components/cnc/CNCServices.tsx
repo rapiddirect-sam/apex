@@ -16,14 +16,16 @@ const DEFAULTS = {
       description:
         "Ideal for complex geometries. Our 5-axis capabilities allow for multi-sided machining in a single setup, ensuring superior positional accuracy.",
       specs: ["Max Envelope: 1500mm", "Tolerance: \u00B10.01mm"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/3-cnc-milling-machining-service.webp",
+      image: "/cnc-machining/apexbatch-5-axis-cnc-milling-machine-in-operation.webp",
+      imageAlt: "ApexBatch 5-axis CNC milling machine machining a precision metal component",
     },
     {
       title: "CNC Turning / Mill-Turn",
       description:
         "High-efficiency solutions for cylindrical parts. Swiss-style machining available for small, intricate components in high volumes.",
       specs: ["Roundness: 0.005mm", "Surface Finish: Ra 0.4"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/cnc-turning.webp",
+      image: "/cnc-machining/apexbatch-cnc-turning-machine-chuck-machining-metal-part.webp",
+      imageAlt: "ApexBatch CNC turning machine holding a cylindrical metal part for machining",
     },
   ],
 };
@@ -92,7 +94,7 @@ export function CNCServices() {
                 <EditableImage
                   path={`services.items.${index}.image`}
                   defaultSrc={service.image}
-                  alt={service.title}
+                  alt={service.imageAlt}
                   fill
                   className="object-cover"
                 />

@@ -10,7 +10,7 @@ const DEFAULTS = {
   headingPrefix: "Bending ",
   headingHighlight: "Capacity at a Glance",
   description:
-    "The manufacturing route starts with the finished requirement: material, thickness, final dimensions, cosmetic areas, quantity, and downstream operations.",
+    "The manufacturing route starts with the finished requirement: material and thickness, final dimensions, cosmetic areas, quantity, and downstream operations.",
   rows: [
     { capability: "Forming method", reference: "CNC press brake bending and applicable forming tooling" },
     { capability: "Minimum sheet thickness", prefix: "From ", emphasis: "0.2 mm" },
@@ -89,6 +89,9 @@ export function BendingCapacity() {
               path="bendingCapacity.description"
               defaultValue={DEFAULTS.description}
               multiline
+              linkText="material and thickness"
+              linkHref="/blog/metal-plate-vs-sheet-metal"
+              linkClassName="body-text-link body-text-link--dark"
             />
           </p>
         </motion.div>

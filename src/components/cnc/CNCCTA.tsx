@@ -9,7 +9,7 @@ const DEFAULTS = {
   backgroundImage: "/quality/apexbatch-cnc-machining-workshop-with-operators.webp",
   heading: "Start your precision manufacturing project",
   description: "Upload your design files and get a detailed quote and free DFM analysis within 24 hours",
-  primaryCta: "Upload files for an instant quote",
+  primaryCta: "Get a Quote",
   secondaryCta: "Contact our engineers",
 };
 

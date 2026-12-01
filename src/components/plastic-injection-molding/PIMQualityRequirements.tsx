@@ -62,17 +62,19 @@ export function PIMQualityRequirements() {
             </p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-xl border border-white/10">
+          <motion.div initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid gap-4">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10">
               <StaticImage path="qualityRequirements.images.0" defaultSrc={DEFAULTS.images[0].src} alt={DEFAULTS.images[0].alt} fill sizes="(max-width: 767px) 100vw, 48vw" className="object-cover" />
               <span className="absolute bottom-3 left-3 bg-black/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">Production line</span>
             </div>
-            {DEFAULTS.images.slice(1).map((image, index) => (
-              <div key={image.src} className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 sm:aspect-[4/3]">
-                <StaticImage path={`qualityRequirements.images.${index + 1}`} defaultSrc={image.src} alt={image.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, 24vw" className="object-cover" />
-                <span className="absolute bottom-2 left-2 bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">{index === 0 ? "Manufacturing facilities" : "Dimensional inspection"}</span>
-              </div>
-            ))}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {DEFAULTS.images.slice(1).map((image, index) => (
+                <div key={image.src} className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 sm:aspect-[4/3]">
+                  <StaticImage path={`qualityRequirements.images.${index + 1}`} defaultSrc={image.src} alt={image.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, 24vw" className="object-cover" />
+                  <span className="absolute bottom-2 left-2 bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">{index === 0 ? "Manufacturing facilities" : "Dimensional inspection"}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
 

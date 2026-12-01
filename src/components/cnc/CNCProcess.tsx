@@ -9,10 +9,10 @@ const DEFAULTS = {
   heading: "From CAD to ",
   headingHighlight: "Part",
   subheading: "Our streamlined process delivers precision parts in as fast as 3 days",
-  ctaText: "Get Instant Quote",
+  ctaText: "Get a Quote",
   steps: [
     { number: "01", title: "Upload CAD file", description: "Submit your 3D CAD files (STEP, IGES, STL, etc.) through our secure online platform for instant analysis." },
-    { number: "02", title: "Instant quoting & DFM", description: "Receive automated pricing and comprehensive Design for Manufacturability feedback within minutes." },
+    { number: "02", title: "Quote & DFM Review", description: "Receive a detailed quotation and Design for Manufacturability feedback from our engineering team." },
     { number: "03", title: "Precision manufacturing", description: "Your parts are machined using advanced CNC equipment with real-time quality monitoring." },
     { number: "04", title: "Quality & delivery", description: "Each part undergoes rigorous inspection before secure packaging and global express shipping." },
   ],
