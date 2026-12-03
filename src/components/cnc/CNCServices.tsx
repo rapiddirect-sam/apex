@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { EditableText, EditableImage } from "@/components/cms";
+import { EditableText } from "@/components/cms";
 
 const DEFAULTS = {
   heading: "Our CNC ",
@@ -91,11 +92,11 @@ export function CNCServices() {
               style={{ background: "#1A1A1A", overflow: "hidden" }}
             >
               <div className="relative overflow-hidden" style={{ height: "260px" }}>
-                <EditableImage
-                  path={`services.items.${index}.image`}
-                  defaultSrc={service.image}
+                <Image
+                  src={service.image}
                   alt={service.imageAlt}
                   fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>

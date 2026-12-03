@@ -33,14 +33,14 @@ export function CaseStudiesArchive() {
                 />
               </div>
               <div className="flex flex-col p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#9A671B]">
+                <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#D09947]">
                   {caseStudy.category}
                 </p>
                 <h3 className="mt-3 text-lg font-bold leading-snug text-[#1A1A1A] sm:text-xl">
                   {caseStudy.title}
                 </h3>
-                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#9A671B]">
-                  Read Case Study
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#D09947]">
+                  Read Story
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </div>

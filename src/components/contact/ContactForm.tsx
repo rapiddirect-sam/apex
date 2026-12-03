@@ -53,7 +53,6 @@ const DEFAULTS = {
   emailUsTitle: "Email Us",
   emailGeneral: "General Inquiries: info@apexbatch.com",
   emailQuote: "Quick Quote: quotes@apexbatch.com",
-  emailSupport: "Support: support@apexbatch.com",
   // Right column - Location
   locationPill: "LOCATION",
   // Hong Kong office
@@ -978,15 +977,6 @@ export function ContactForm() {
                       <EditableText
                         path="sidebar.emailQuote"
                         defaultValue={DEFAULTS.emailQuote}
-                      />
-                    </a>
-                    <a
-                      href="mailto:support@apexbatch.com"
-                      className="body-text-link body-text-link--dark block text-xs leading-relaxed"
-                    >
-                      <EditableText
-                        path="sidebar.emailSupport"
-                        defaultValue={DEFAULTS.emailSupport}
                       />
                     </a>
                   </div>
