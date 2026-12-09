@@ -160,7 +160,7 @@ function FeatureCapability({ capability, path, reverse, hideDetails = false, hid
           </div>
         </div>
         <div className={`min-w-0 ${reverse ? "lg:order-1" : ""}`}>
-          <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden border border-white/10 sm:min-h-[320px] md:min-h-0">
+          <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl border border-white/10 sm:min-h-[320px] md:min-h-0">
             <StaticImage path={`${path}.image`} defaultSrc={capability.image} alt={capability.imageAlt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
           </div>
           {descriptionBelowImage ? (

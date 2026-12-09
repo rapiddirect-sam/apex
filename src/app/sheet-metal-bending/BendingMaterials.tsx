@@ -9,13 +9,13 @@ const DEFAULTS = {
   headingPrefix: "Materials for ",
   headingHighlight: "Custom Bent Sheet Metal Parts",
   description:
-    "Material selection affects formability, springback, crack risk, surface protection, corrosion resistance, weight, conductivity, and finishing options. The most suitable material is the one that meets the finished part’s functional and cosmetic requirements—not simply the lowest-cost sheet.",
+    "Choose a sheet metal grade based on strength, weight, corrosion resistance, conductivity, and bendability. Explore the options below to find a practical starting point for your part.",
   materials: [
     {
       name: "Steel",
       title: "Steel Bending and Custom Steel Bending",
       paragraphs: [
-        "Low-carbon steel, including Q235 and SPCC, is a practical choice for brackets, chassis, machine covers, and general structural parts. It bends well, has manageable springback, and works with powder coating, plating, painting, and welded assemblies.",
+        "Q235 and SPCC low-carbon steels are practical choices for brackets, chassis, machine covers, and welded assemblies. They offer good formability and work well with powder coating, painting, and plating.",
         "For custom steel bending, use an inside bend radius of at least 0.8 × material thickness as an initial design reference. Final geometry should account for the selected grade, sheet thickness, bend direction, and finish.",
       ],
       highlights: [["Q235", "SPCC"], ["0.8 × material thickness"]],
@@ -27,10 +27,10 @@ const DEFAULTS = {
       name: "Stainless Steel",
       title: "Stainless Steel Metal Bending",
       paragraphs: [
-        "Choose 304 or 316 stainless steel when corrosion resistance, strength, cleanability, or an exposed metal finish is important. It is often used for equipment housings, food-service components, medical-adjacent hardware, and durable visible panels.",
+        "304 and 316 stainless steels suit equipment housings, food-service components, and exposed panels that require corrosion resistance and cleanability. Greater springback than mild steel makes material grade and bend geometry important to angle control.",
         "Stainless steel springs back more than mild steel after forming, so bend-angle control matters. Start with an inside bend radius of 1.0 × material thickness or more. If the part will be brushed, polished, passivated, or electropolished, identify visible faces before production so the surface can be protected through forming and finishing.",
       ],
-      highlights: [["304", "316"], ["1.0 × material thickness"]],
+      highlights: [["304 and 316 stainless steels"], ["1.0 × material thickness"]],
       designReferences: [[], ["1.0 × material thickness"]],
       image: "/images/materials/cnc-metals/Stainless%20Steel%20Series%201.webp",
       imageAlt: "Stainless steel sheet material for bending",

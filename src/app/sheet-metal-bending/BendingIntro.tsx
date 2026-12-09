@@ -62,7 +62,7 @@ export function BendingIntro() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative min-h-[280px] overflow-hidden sm:min-h-[340px] md:min-h-0"
+          className="relative min-h-[280px] overflow-hidden rounded-xl sm:min-h-[340px] md:min-h-0"
         >
           <Image
             src={DEFAULTS.image}

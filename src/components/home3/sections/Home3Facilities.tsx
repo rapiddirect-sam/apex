@@ -319,7 +319,7 @@ export function Home3Facilities() {
                   </span>
                 </span>
                 <span className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                  <span className="block text-lg font-bold leading-tight text-white sm:text-2xl">Multiple Manufacturing Processes. One Partner.</span>
+                  <span className="block text-lg font-bold leading-tight text-white sm:text-2xl">See How Your Parts Are Made</span>
                   <span className="mt-1.5 block max-w-xl line-clamp-2 text-[13px] leading-5 text-white/85 sm:mt-2 sm:line-clamp-none sm:text-[15px] sm:leading-relaxed">
                     Explore our facilities, manufacturing services, and the custom parts we deliver.
                   </span>

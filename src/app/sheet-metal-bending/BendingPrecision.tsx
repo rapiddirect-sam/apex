@@ -8,7 +8,7 @@ const DEFAULTS = {
   precisionHeadingPrefix: "Precision and Surface Condition ",
   precisionHeadingHighlight: "After Bending",
   precisionDescription:
-    "Precision metal bending requires more than selecting a nominal angle. Final results are shaped by material thickness, grain direction, bend radius, springback, feature location, measurement method, and the sequence of cutting, forming, hardware insertion, welding, and finishing.",
+    "Specify the dimensions and angles that control your part’s function. Precision metal bending requires more than selecting a nominal angle. The table provides reference capabilities; achievable tolerances are confirmed against the material, thickness, geometry, and inspection method.",
   rows: [
     {
       feature: "Formed linear dimension",

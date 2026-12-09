@@ -10,7 +10,7 @@ const DEFAULTS = {
   backgroundImage: "/sheet-metal/apexbatch-sheet-metal-secondary-operations-factory.avif",
   description:
     "Need metal bending services for a custom sheet metal part? Upload your CAD model and requirements for an online sheet metal bending quote. We will confirm the practical forming route before production begins.",
-  primaryCta: "Request a Sheet Metal Bending Quote",
+  primaryCta: "Request a Sheet Metal Quote",
   secondaryCta: "Discuss Your Part With an Engineer",
 };
 

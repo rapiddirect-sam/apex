@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, CheckCircle, Target, TrendingUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Award, CheckCircle, Target, TrendingUp } from "lucide-react";
 import { EditableText } from "@/components/cms";
 
 const DEFAULTS = {
@@ -96,6 +97,18 @@ export function Home3Certifications() {
               </motion.div>
             );
           })}
+        </div>
+        <div className="mt-8 text-center">
+          <Link
+            href="/quality"
+            className="body-text-link body-text-link--dark group inline-flex items-center gap-2 text-sm"
+          >
+            Explore Our Quality Assurance
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </div>
     </section>

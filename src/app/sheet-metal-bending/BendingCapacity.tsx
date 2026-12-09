@@ -2,9 +2,33 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { EditableText } from "@/components/cms";
 import { ServiceTable } from "@/components/ui/ServiceTable";
 import { motion } from "@/components/ui/StaticMotion";
+
+const FINISHED_PART_EXAMPLES = [
+  {
+    src: "/sheet-metal/sheet-metal-bending-multi-bend-bracket.webp",
+    alt: "Black sheet metal bracket with multiple bends and installed hardware",
+  },
+  {
+    src: "/sheet-metal/sheet-metal-chassis-bent-sidewalls-ventilation-holes.webp",
+    alt: "Sheet metal chassis with bent sidewalls and ventilation holes",
+  },
+  {
+    src: "/sheet-metal/sheet-metal-bending-ventilated-housing.webp",
+    alt: "Formed sheet metal housing with ventilated panels",
+  },
+  {
+    src: "/sheet-metal/sheet-metal-bending-flanged-brackets-multiple-bends.webp",
+    alt: "Pair of sheet metal brackets with multiple bends and mounting holes",
+  },
+  {
+    src: "/sheet-metal/sheet-metal-formed-clamp-slotted-tabs.webp",
+    alt: "Curved sheet metal clamp with slotted mounting tabs",
+  },
+];
 
 const DEFAULTS = {
   headingPrefix: "Bending ",
@@ -110,6 +134,31 @@ export function BendingCapacity() {
           />
         </div>
 
+        <div className="mt-10 border-t border-white/10 pt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#EEC569]">
+            Examples of Our Finished Bent Sheet Metal Parts
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-5">
+            {FINISHED_PART_EXAMPLES.map((example, index) => (
+              <figure
+                key={example.src}
+                className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#1A1918] ${
+                  index === 4
+                    ? "col-span-2 w-[calc((100%-1rem)/2)] justify-self-center md:col-span-1 md:w-auto md:justify-self-stretch"
+                    : ""
+                }`}
+              >
+                <Image
+                  src={example.src}
+                  alt={example.alt}
+                  fill
+                  sizes="(min-width: 1024px) 216px, (min-width: 768px) 20vw, 45vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
         <div className="mx-auto mt-10 max-w-3xl text-center">
           <p className="service-section-copy section-reading-copy">
             <EditableText

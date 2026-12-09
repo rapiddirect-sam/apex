@@ -230,6 +230,19 @@ export function Home3Header() {
     <>
       <Q4AnnouncementBar />
       <header
+      data-site-navigation
+      onClick={(event) => {
+        const anchor = event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>("a[href]")
+          : null;
+        if (!anchor || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          document.documentElement.classList.contains("cms-edit-mode")) return;
+        cancelDropdownClose();
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+        setOpenMobileDropdown(null);
+      }}
       className="home3-site-header fixed left-0 right-0 z-50 transition-all duration-300 bg-gradient-to-r from-[#F9EBBC] via-[#EEC569] to-[#D09947] contain-[layout]"
       style={{ top: "var(--q4-announcement-height)" }}
     >

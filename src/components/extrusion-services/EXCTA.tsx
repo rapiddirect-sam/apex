@@ -11,7 +11,7 @@ const DEFAULTS = {
   heading: "Ready to Review Your ",
   headingHighlight: "Extrusion Design?",
   headingSuffix: "",
-  descriptionPrimary: "Have a drawing or profile sketch ready? Get an instant quote online.",
+  descriptionPrimary: "Have a drawing or profile sketch ready? Send your drawing to get a quote.",
   descriptionSecondary:
     "Still defining material, tolerances or tooling? Talk to an extrusion specialist.",
   primaryCta: "Upload files for an instant quote",

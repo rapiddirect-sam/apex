@@ -122,6 +122,14 @@ export function CNCServices() {
                 </h3>
                 <p style={{ fontSize: "16px", lineHeight: 1.7, color: "#C5C6C9", marginBottom: "24px" }}>
                   <EditableText path={`services.items.${index}.description`} defaultValue={service.description} multiline />
+                  {index === 0 && (
+                    <>
+                      {" "}Learn about{" "}
+                      <Link href="/blog/what-is-cnc-milling" className="body-text-link body-text-link--dark">
+                        CNC milling machines and operations
+                      </Link>.
+                    </>
+                  )}
                 </p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {service.specs.map((spec, specIndex) => (

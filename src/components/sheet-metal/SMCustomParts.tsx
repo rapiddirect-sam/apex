@@ -127,25 +127,23 @@ export function SMCustomParts() {
 
         <div className="mt-10 border-t border-white/10 pt-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#EEC569]">
-            More Examples of Finished Sheet Metal Parts
+            More Examples of Our Finished Sheet Metal Parts
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-6 lg:grid-cols-5">
+          <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-5">
             {FINISHED_PART_EXAMPLES.map((example, index) => (
               <figure
                 key={example.src}
-                className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#1A1918] md:col-span-2 ${
-                  index === 3 ? "md:col-start-2" : ""
-                } ${
+                className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#1A1918] ${
                   index === 4
-                    ? "last:col-span-2 last:w-[calc((100%-1rem)/2)] last:justify-self-center md:last:col-start-4 md:last:w-auto md:last:justify-self-stretch"
+                    ? "col-span-2 w-[calc((100%-1rem)/2)] justify-self-center md:col-span-1 md:w-auto md:justify-self-stretch"
                     : ""
-                } lg:col-span-1 lg:last:col-auto lg:last:w-auto`}
+                }`}
               >
                 <StaticImage
                   defaultSrc={example.src}
                   alt={example.alt}
                   fill
-                  sizes="(min-width: 1024px) 216px, (min-width: 768px) 30vw, 45vw"
+                  sizes="(min-width: 1024px) 216px, (min-width: 768px) 20vw, 45vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </figure>

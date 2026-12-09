@@ -25,7 +25,7 @@ export function BendingCadToParts() {
                 <EditableText path="bendingCad.headingHighlight" defaultValue="Finished Bent Parts" />
               </span>
             </h2>
-            <p className="service-section-copy section-intro-copy--left mt-6"><EditableText path="bendingCad.intro" defaultValue="Send the files you have, and we will help confirm the production route. A 3D CAD model and drawing provide the clearest basis for a sheet metal bending service quote, while any open details can be clarified before production." multiline /></p>
+            <p className="service-section-copy section-intro-copy--left mt-6"><EditableText path="bendingCad.intro" defaultValue="Send the files you have, and we will help confirm the production route. A 3D CAD model and drawing provide the clearest basis for a quote for your sheet metal parts, while any open details can be clarified before production." multiline /></p>
             <p className="mt-7 text-sm font-bold uppercase tracking-[0.1em] text-[#EEC569]"><EditableText path="bendingCad.listHeading" defaultValue="To speed up your review, include" /></p>
             <ul className="mt-4 space-y-3">
               {REQUIREMENTS.map((item, index) => <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#E5E5E7]"><Check className="mt-1 h-4 w-4 shrink-0 text-[#D09947]" aria-hidden="true" /><EditableText path={`bendingCad.requirements.${index}`} defaultValue={item} multiline /></li>)}
@@ -40,7 +40,7 @@ export function BendingCadToParts() {
               <div className="border border-white/10 bg-black/30 p-5"><p className="text-3xl font-bold text-[#EEC569]">7–10</p><p className="mt-1 text-sm font-semibold text-white">Business days</p><p className="mt-2 text-sm leading-relaxed text-[#C5C1BD]">Low-volume work, subject to project scope.</p></div>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-[#C5C1BD]"><EditableText path="bendingCad.timingNote" defaultValue="Repeat or higher-volume production is scheduled around quantity, material availability, secondary operations, inspection scope, and shipping." multiline /></p>
-            <Link href="https://app.apexbatch.com/" rel="nofollow" className="cta-primary group mt-8 w-full justify-center"><EditableText path="bendingCad.cta" defaultValue="Request a Bending Quote" /><ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link>
+            <Link href="https://app.apexbatch.com/" rel="nofollow" className="cta-primary group mt-8 w-full justify-center"><EditableText path="bendingCad.cta" defaultValue="Request a Sheet Metal Quote" /><ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link>
           </motion.div>
         </div>
         <p className="section-tail-copy mx-auto mt-10 max-w-3xl text-left lg:text-center">Need to validate a fabricated design before the next build? Read our <Link href="/blog/sheet-metal-prototyping" className="body-text-link body-text-link--dark">sheet metal prototyping guide</Link>. For inspection records and documentation options, see our <Link href="/quality" className="body-text-link body-text-link--dark">quality assurance process</Link>.</p>

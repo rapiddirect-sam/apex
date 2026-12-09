@@ -10,7 +10,7 @@ const DEFAULTS = {
   heroImageIsEditable: false,
   heroOverlay:
     "linear-gradient(92deg, rgba(8,8,8,0.84) 0%, rgba(8,8,8,0.7) 42%, rgba(8,8,8,0.58) 70%, rgba(8,8,8,0.68) 100%)",
-  ctaPrimary: "Request a Sheet Metal Bending Quote",
+  ctaPrimary: "Request a Sheet Metal Quote",
   ctaSecondary: "Talk to an Engineer",
   ctaSecondaryHref: "/contact",
   metrics: [

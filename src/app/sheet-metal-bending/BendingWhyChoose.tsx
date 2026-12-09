@@ -6,19 +6,19 @@ import { motion } from "@/components/ui/StaticMotion";
 
 const BENEFITS = [
   {
-    title: "One Coordinated Production Route",
+    title: "Catch Bending Issues Before Cutting",
     description:
-      "We coordinate laser cutting, bending, hardware insertion, welding, finishing, and inspection under one production plan—so your part moves forward with fewer supplier handoffs.",
+      "We review short flanges, holes and slots near bend lines, and features that affect assembly. If a detail needs to change, we can flag it before production starts.",
   },
   {
-    title: "A Practical Review Before Production",
+    title: "From Bent Parts to Finished Assemblies",
     description:
-      "We check bend access, nearby holes and slots, visible surfaces, hardware locations, and assembly interfaces before material is cut.",
+      "We coordinate laser cutting, bending, hardware insertion, welding, finishing, and inspection under one production plan.",
   },
   {
-    title: "A Clearer Quote Scope",
+    title: "Know What’s Included in Your Quote",
     description:
-      "See what is included in your quote before production begins: manufacturing, secondary operations, inspection, packaging, and delivery.",
+      "Before you place an order, you can confirm which operations, inspection, packaging, and delivery are included in your quote.",
   },
 ];
 

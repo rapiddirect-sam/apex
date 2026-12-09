@@ -35,7 +35,7 @@ export function SMSupplier() {
               <EditableText path="quality.description" defaultValue={DEFAULTS.description} multiline />
             </p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="feature-media-responsive relative aspect-[4/3] overflow-hidden border border-white/10">
+          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="feature-media-responsive relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10">
             <StaticImage path="quality.image" defaultSrc={DEFAULTS.image} alt="Inspecting a sheet metal part before delivery" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </motion.div>
         </div>

@@ -18,7 +18,7 @@ const DEFAULTS = {
   heading: "Surface Finishing for ",
   headingHighlight: "Formed Sheet Metal Parts",
   description:
-    "Finishing can protect against corrosion, support a required appearance, improve cleanability, add identification, or prepare a part for its operating environment. Choose the finish before production when corrosion protection, visible appearance, thread fit, contact areas, or assembly clearance matter. These six post-bending options help define the finished part before manufacturing begins.",
+    "Compare finishing options for corrosion protection, color, texture, and cleanability. These six post-bending options outline suitable applications, available finishes, and details to include in your request.",
   finishes: [
     {
       name: "Powder Coating",

@@ -886,6 +886,45 @@ body:not(:has(.blog-scrollbar-theme)) main .home-facility-card-title {
   white-space: nowrap;
 }
 
+.site-navigation-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9999;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.site-navigation-progress[data-pending="true"] {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+.site-navigation-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #D09947, #EEC569, #F9EBBC);
+  transform-origin: left;
+}
+
+.site-navigation-progress[data-pending="true"] .site-navigation-progress-bar {
+  animation: site-navigation-advance 8s ease-out 150ms both;
+}
+
+@keyframes site-navigation-advance {
+  from { transform: scaleX(0.08); }
+  25% { transform: scaleX(0.6); }
+  to { transform: scaleX(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navigation-progress[data-pending="true"] .site-navigation-progress-bar {
+    animation: none;
+    transform: scaleX(0.7);
+  }
+}
+
 @media (min-width: 768px) {
   .quality-certification-title {
     font-size: 1.125rem !important;

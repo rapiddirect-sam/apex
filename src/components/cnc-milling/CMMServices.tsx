@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
 
 const DEFAULTS = {
@@ -76,6 +77,10 @@ export function CMMServices() {
             }}
           >
             <EditableText path="services.subheading" defaultValue={DEFAULTS.subheading} />
+            {" "}Read our guide to{" "}
+            <Link href="/blog/what-is-cnc-milling" className="body-text-link body-text-link--dark">
+              how CNC milling works
+            </Link>.
           </p>
         </motion.div>
 

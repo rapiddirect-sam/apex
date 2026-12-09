@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./home3.css";
 import { VisitTracker } from "@/components/VisitTracker";
+import { NavigationProgress } from "@/components/NavigationProgress";
 import { getQ4AnnouncementBootstrapScript } from "@/components/home3/layout/q4AnnouncementConfig";
 import { inter, playfair } from "./fontDefinitions";
 import { SiteStructuredData } from "@/components/seo/SiteStructuredData";
@@ -52,6 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         <VisitTracker />
+        <NavigationProgress />
         {children}
       </body>
     </html>

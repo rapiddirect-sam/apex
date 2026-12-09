@@ -73,7 +73,14 @@ export function SMMaterials() {
             <span className="service-title-accent"><EditableText path="materials.headingHighlight" defaultValue={DEFAULTS.headingHighlight} /></span>
           </h2>
           <p className="service-section-copy mt-6 max-w-4xl lg:mx-auto">
-            <EditableText path="materials.description" defaultValue={DEFAULTS.description} multiline />
+            <EditableText
+              path="materials.description"
+              defaultValue={DEFAULTS.description}
+              multiline
+              linkText="bend radius"
+              linkHref="/blog/sheet-metal-bend-radius"
+              linkClassName="body-text-link body-text-link--dark"
+            />
           </p>
         </motion.div>
 

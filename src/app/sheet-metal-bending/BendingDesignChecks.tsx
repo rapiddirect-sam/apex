@@ -11,7 +11,7 @@ const DEFAULTS = {
   headingPrefix: "Design Checks Before ",
   headingHighlight: "Press Brake Forming",
   description:
-    "A drawing can look straightforward and still need adjustment before forming. These checks focus on the features most likely to affect cost, appearance, fit, or production repeatability.",
+    "Check bend radii, flange lengths, hole positions, and tool clearance before releasing your drawing. These features affect whether the part can be formed as designed and how many setups it needs.",
   rows: [
     { feature: "Inside bend radius", guideline: "Meet or exceed the material’s recommended minimum radius" },
     { feature: "Flange length", prefix: "Aim for at least ", reference: "4 × material thickness", suffix: " where V-die access is required" },
@@ -22,9 +22,9 @@ const DEFAULTS = {
     { feature: "Cosmetic surfaces", guideline: "Identify visible faces before production so protection and tooling choices can be planned" },
   ],
   note:
-    "Critical features should be shown clearly on the drawing, especially when a formed dimension controls a mating part, hardware location, gasket surface, or visible alignment.",
+    "Mark critical formed dimensions and their measurement datums on the drawing, especially when a formed dimension controls a mating part, hardware location, gasket surface, or visible alignment.",
   closing:
-    "Have a drawing ready? Send your CAD model, material, thickness, and critical requirements for an engineering assessment of your bending route.",
+    "Have a drawing ready? Share your drawing for a review of bend access, forming sequence, and critical dimensions.",
   cta: "Confirm Your Part’s Bending Feasibility",
 };
 
@@ -37,6 +37,9 @@ export function BendingDesignChecks() {
       key={`feature-${index}`}
       path={`bendingDesignChecks.rows.${index}.feature`}
       defaultValue={row.feature}
+      linkText={index === 0 ? "Inside bend radius" : undefined}
+      linkHref={index === 0 ? "/blog/sheet-metal-bend-radius" : undefined}
+      linkClassName="body-text-link body-text-link--dark"
     />,
     row.guideline ? (
       <EditableText
@@ -97,7 +100,7 @@ export function BendingDesignChecks() {
             viewport={{ once: true }}
             className="order-2 grid items-center gap-8 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] xl:order-1 xl:flex xl:flex-col xl:items-stretch"
           >
-            <div className="relative h-[220px] overflow-hidden sm:h-[260px] xl:h-auto xl:min-h-[360px] xl:flex-1">
+            <div className="relative h-[220px] overflow-hidden rounded-xl sm:h-[260px] xl:h-auto xl:min-h-[360px] xl:flex-1">
               <StaticImage
                 path="bendingDesignChecks.image"
                 defaultSrc={DESIGN_CHECK_IMAGE}
