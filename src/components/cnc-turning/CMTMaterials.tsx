@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { EditableText, EditableImage } from "@/components/cms";
 
 type MaterialCategory = "metal" | "plastic";
@@ -359,6 +360,15 @@ export function CMTMaterials() {
                     defaultValue={activeMaterial.description}
                     multiline
                   />
+                  {activeMaterial.name === "Aluminum" && (
+                    <>
+                      {" "}
+                      <Link href="/aluminum-cnc-machining" className="body-text-link body-text-link--dark group inline-flex items-center gap-1.5">
+                        <EditableText path="materials.aluminumCta" defaultValue="Explore More" />
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </Link>
+                    </>
+                  )}
                 </p>
                 <div className="mb-6">
                   <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#D09947", marginBottom: "14px" }}>

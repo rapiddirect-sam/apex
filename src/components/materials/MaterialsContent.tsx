@@ -473,14 +473,12 @@ export function MaterialsContent() {
                         border: "1px solid rgba(255,255,255,0.08)",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.border =
-                          "2px solid #D09947";
+                        e.currentTarget.style.borderColor = "#D09947";
                         e.currentTarget.style.boxShadow =
-                          "0 0 30px rgba(208,153,71,0.4), 0 14px 36px rgba(0,0,0,0.45)";
+                          "inset 0 0 0 1px #D09947, 0 0 30px rgba(208,153,71,0.4), 0 14px 36px rgba(0,0,0,0.45)";
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.border =
-                          "1px solid rgba(255,255,255,0.08)";
+                        e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
                         e.currentTarget.style.boxShadow = "none";
                       }}
                     >
@@ -560,6 +558,12 @@ export function MaterialsContent() {
                             />
                           </p>
                         </div>
+                        {section.id === "cnc-metals" && card.name === "Aluminum Alloys" && (
+                          <Link href="/aluminum-cnc-machining" className="body-text-link body-text-link--dark group mt-6 inline-flex items-center gap-2 text-sm">
+                            <EditableText path="aluminumCncCta" defaultValue="Explore Aluminum CNC Machining" />
+                            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                          </Link>
+                        )}
                       </div>
                     </motion.div>
                   ))}

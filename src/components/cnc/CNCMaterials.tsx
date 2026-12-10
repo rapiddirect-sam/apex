@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { EditableText, EditableImage } from "@/components/cms";
 
 const DEFAULTS = {
@@ -133,6 +135,15 @@ export function CNCMaterials() {
                 </h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.65, color: "#C5C6C9", marginBottom: "28px" }}>
                   <EditableText path={`materials.items.${activeTab}.description`} defaultValue={DEFAULTS.materials[activeTab].description} multiline />
+                  {activeTab === 0 && (
+                    <>
+                      {" "}
+                      <Link href="/aluminum-cnc-machining" className="body-text-link body-text-link--dark group inline-flex items-center gap-1.5">
+                        <EditableText path="materials.aluminumCta" defaultValue="Explore More" />
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </Link>
+                    </>
+                  )}
                 </p>
                 <div className="mb-6">
                   <h4 style={{ fontSize: "14px", fontWeight: 600, color: "#D09947", marginBottom: "14px" }}>Available Grades</h4>

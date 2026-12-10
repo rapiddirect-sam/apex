@@ -42,6 +42,10 @@ export const DEFAULT_PAGE_META: Record<string, { title: string; description: str
     title: "CNC Turning Services - ApexBatch Precision Manufacturing",
     description: "Professional CNC turning and lathe services for cylindrical precision parts. 2-axis, live-tool, and Swiss-type turning with tight tolerances for aerospace, automotive, medical, and more.",
   },
+  "/aluminum-cnc-machining": {
+    title: "Aluminum CNC Machining Services | Custom Aluminum Parts | ApexBatch",
+    description: "Custom aluminum CNC machining in 6061, 7075, 2024 and more. 3–5-axis milling, precision turning, anodizing and quality inspection in Shenzhen, China.",
+  },
   "/laser-cutting": {
     title: "Laser Cutting Services - ApexBatch Precision Manufacturing",
     description: "Professional fiber and CO2 laser cutting services for sheet metal parts. High-precision cutting for aluminum, stainless steel, and carbon steel with tight tolerances and fast turnaround.",

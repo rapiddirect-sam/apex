@@ -35,6 +35,7 @@ const navItems: NavItem[] = [
         links: [
           { href: "/cnc-milling", label: "CNC Milling" },
           { href: "/cnc-turning", label: "CNC Turning" },
+          { href: "/aluminum-cnc-machining", label: "Aluminum CNC Machining" },
         ],
       },
       {

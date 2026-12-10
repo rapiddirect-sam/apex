@@ -20,10 +20,7 @@ export function EMIResult() {
           </h2>
           <div className="service-section-copy section-reading-copy mt-6 space-y-5">
             <p>
-              ApexBatch completed and dispatched the full order within <strong className="font-semibold text-white">12 working days</strong>, helping EMI stay on track for its planned motorcycle build.
-            </p>
-            <p>
-              The 35-part-number order was released with designated critical dimensions inspected and every component identified by part number. This gave EMI a clearly organized set of components to verify and prepare for assembly, reducing additional sorting and identification work during a time-sensitive build.
+              ApexBatch completed and dispatched the full order of 35 distinct part numbers within <strong className="font-semibold text-white">12 working days</strong>, keeping EMI&apos;s planned motorcycle build on schedule.
             </p>
           </div>
         </div>

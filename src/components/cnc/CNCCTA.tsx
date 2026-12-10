@@ -37,11 +37,10 @@ export function CNCCTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-2xl mx-auto text-center"
+          className="mx-auto w-[80%] text-center"
         >
           <h2
-            className="text-white"
-            style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "18px" }}
+            className="service-section-title mb-[18px] text-white text-center"
           >
             <EditableText path="cta.heading" defaultValue={DEFAULTS.heading} />
           </h2>

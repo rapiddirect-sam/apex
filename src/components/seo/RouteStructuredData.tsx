@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { JsonLd } from "./JsonLd";
+import { ALUMINUM_FEATURE_IMAGE, ALUMINUM_FEATURE_ALT } from "@/lib/aluminumPageImages";
 
 const SITE_URL = "https://apexbatch.com";
 const DESCRIPTION = "ApexBatch provides precision manufacturing services for custom metal and plastic parts, supporting prototype validation, pilot production, batch manufacturing, and repeat production";
@@ -12,6 +13,7 @@ const DESCRIPTIONS: Record<string, string> = {
 };
 
 const IMAGES: Record<string, string> = {
+  "/aluminum-cnc-machining": `${SITE_URL}${ALUMINUM_FEATURE_IMAGE}`,
   "/": "https://apex-batch-images.s3.us-east-1.amazonaws.com/home/1-homepage-banner.webp",
   "/cnc-machining": "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/1-custom-cnc-machining-services-banner.webp",
   "/cnc-milling": "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/1-custom-cnc-machining-services-banner.webp",
@@ -29,6 +31,7 @@ const IMAGES: Record<string, string> = {
 };
 
 const IMAGE_CAPTIONS: Record<string, string> = {
+  "/aluminum-cnc-machining": ALUMINUM_FEATURE_ALT,
   "/contact": "ApexBatch office brand wall",
   "/aluminum-extrusion": "Custom aluminum extrusion profiles during production",
   "/quality": "ApexBatch ZEISS CMM quality inspection lab with two operators",

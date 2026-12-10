@@ -14,15 +14,16 @@ const DEFAULTS = {
   secondaryCta: "Get CNC Milling Quote",
 };
 
-export function CMMCTA() {
+export function CMMCTA({ contentDefaults }: { contentDefaults?: Partial<typeof DEFAULTS> } = {}) {
   const { isEditMode } = useCMS();
+  const defaults = { ...DEFAULTS, ...contentDefaults };
 
   return (
     <section className="relative overflow-hidden" style={{ padding: "120px 0" }}>
       <div className={`absolute inset-0${isEditMode ? " z-[1]" : ""}`}>
         <EditableImage
           path="cta.backgroundImage"
-          defaultSrc={DEFAULTS.backgroundImage}
+          defaultSrc={defaults.backgroundImage}
           alt="CNC Manufacturing"
           fill
           sizes="100vw"
@@ -52,10 +53,10 @@ export function CMMCTA() {
             className="text-white text-center"
             style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "18px" }}
           >
-            <EditableText path="cta.heading" defaultValue={DEFAULTS.heading} />
+            <EditableText path="cta.heading" defaultValue={defaults.heading} />
           </h2>
           <p className="text-center" style={{ fontSize: "18px", lineHeight: 1.6, color: "#C5C6C9", marginBottom: "36px" }}>
-            <EditableText path="cta.description" defaultValue={DEFAULTS.description} multiline />
+            <EditableText path="cta.description" defaultValue={defaults.description} multiline />
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
@@ -63,7 +64,7 @@ export function CMMCTA() {
               href="https://app.apexbatch.com/"
               className="cta-primary group"
             >
-              <EditableText path="cta.primaryCta" defaultValue={DEFAULTS.primaryCta} />
+              <EditableText path="cta.primaryCta" defaultValue={defaults.primaryCta} />
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
@@ -71,7 +72,7 @@ export function CMMCTA() {
               rel="nofollow"
               className="cta-secondary"
             >
-              <EditableText path="cta.secondaryCta" defaultValue={DEFAULTS.secondaryCta} />
+              <EditableText path="cta.secondaryCta" defaultValue={defaults.secondaryCta} />
             </Link>
           </div>
         </motion.div>

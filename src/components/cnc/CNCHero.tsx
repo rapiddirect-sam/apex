@@ -45,7 +45,7 @@ const DEFAULTS = {
 };
 
 export function CNCHero() {
-  const { isEditMode } = useCMS();
+  const { isEditMode, getContentValue } = useCMS();
   const marqueeLogos = [...DEFAULTS.logos, ...DEFAULTS.logos];
 
   return (
@@ -55,7 +55,7 @@ export function CNCHero() {
           path="hero.image"
           defaultSrc={DEFAULTS.heroImage}
           retiredSources={CNC_HERO_RETIRED_SOURCES}
-          alt="Custom CNC Machining Services"
+          alt={getContentValue("hero.imageAlt", "Custom CNC Machining Services")}
           fill
           priority
           fetchPriority="high"
@@ -153,7 +153,7 @@ export function CNCHero() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                href="https://app.apexbatch.com/"
+                href={getContentValue("hero.ctaPrimaryHref", "https://app.apexbatch.com/")}
                 rel="nofollow"
                 className="text-[#1A1A1A] font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] flex items-center gap-2 group shadow-[0_8px_22px_rgba(238,197,105,0.4)]"
                 style={{ background: "linear-gradient(90deg, #D8AC4E 0%, #F1DB9A 100%)" }}
@@ -162,7 +162,7 @@ export function CNCHero() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                href="/contact"
+                href={getContentValue("hero.ctaSecondaryHref", "/contact")}
                 rel="nofollow"
                 className="border border-[#D6B56E]/40 hover:border-[#D6B56E] bg-[#1A1A1A]/72 text-white font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
               >
