@@ -40,6 +40,8 @@ export function AluminumProduction() {
           </ul>
           <p className="section-note mt-6">
             <EditableText path="aluminumProduction.quantities.note" defaultValue="There is no fixed minimum order quantity across all projects. Quotation is based on part geometry, material, setup requirements, finishing, inspection and production needs." multiline />
+            {" "}<EditableText path="aluminumProduction.quantities.leadTimeIntro" defaultValue="Most aluminum CNC machining jobs can be completed in" />{" "}
+            <strong>1–5 business days</strong>.
           </p>
         </div>
 

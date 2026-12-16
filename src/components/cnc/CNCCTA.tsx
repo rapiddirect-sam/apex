@@ -7,8 +7,8 @@ import { EditableText, EditableImage } from "@/components/cms";
 
 const DEFAULTS = {
   backgroundImage: "/quality/apexbatch-cnc-machining-workshop-with-operators.webp",
-  heading: "Start your precision manufacturing project",
-  description: "Upload your design files and get a detailed quote and free DFM analysis within 24 hours",
+  heading: "Ready to Machine Your Parts?",
+  description: "Send us your CAD files and drawings for a free DFM review and a competitive CNC machining quote. Complete RFQs target a 24-hour response.",
   primaryCta: "Get a Quote",
   secondaryCta: "Contact our engineers",
 };
@@ -37,7 +37,7 @@ export function CNCCTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto w-[80%] text-center"
+          className="mx-auto w-full text-center md:w-[85%] lg:w-[80%]"
         >
           <h2
             className="service-section-title mb-[18px] text-white text-center"

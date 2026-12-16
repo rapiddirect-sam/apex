@@ -1,22 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { EditableImage, EditableText } from "@/components/cms";
 
+const VIDEO_TITLE = "Custom CNC Machining Service: From Material to Finished Parts";
+
 const DEFAULTS = {
-  headingHighlight: "Precision CNC Machining Services ",
-  headingSuffix: "Supplier",
+  headingHighlight: "Manufacturing Strength ",
+  headingSuffix: "and Quality Control",
   description1:
-    "Located in Shenzhen’s advanced manufacturing district, our 50,000 m² manufacturing footprint spans 8 specialized production workshops and includes 650+ advanced machines.",
+    "One manufacturing partner for precision machined parts and multi-process components.",
   description2:
-    "We support end-to-end manufacturing in one location, including CNC machining, precision injection molding, sheet metal fabrication, 3D printing, as well as in-house surface treatment and quality inspection lines.",
+    "Based in Shenzhen, ApexBatch combines precision CNC machining with sheet metal fabrication, injection molding, die casting, aluminum extrusion, surface finishing, and assembly. Our quality controls include FAI, in-process inspection, and ZEISS CMM measurement, with dimensional reports, material certificates, and batch traceability to support quality verification and repeat orders.",
   stats: [
-    { value: "50,000 m²", label: "Total Manufacturing Footprint" },
-    { value: "8", label: "Specialized Production Shops" },
-    { value: "650+", label: "Advanced Equipment" },
-    { value: "98%", label: "On-time Delivery" },
+    { value: "50,000 m²", label: "Manufacturing Facility" },
+    { value: "8", label: "Specialized Production Workshops" },
+    { value: "350+", label: "CNC Machines and Machining Systems" },
+    { value: "650+", label: "Manufacturing, Inspection, and Supporting Equipment" },
   ],
   facilityImages: [
     {
@@ -46,17 +49,8 @@ export function CNCSupplier() {
   const [isCncVideoPlaying, setIsCncVideoPlaying] = useState(false);
   return (
     <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "112px 0 120px",
-        background: `
-          radial-gradient(
-            60% 50% at 50% 0%,
-            rgba(249,235,188,0.08),
-            rgba(0,0,0,0) 65%
-          ),
-          #000000
-        `,
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      style={{ background: "#000000",
       }}
     >
       <div className="mx-auto max-w-[1200px] px-6">
@@ -85,12 +79,18 @@ export function CNCSupplier() {
               </span>
             </h2>
 
-            <div style={{ fontSize: "15px", lineHeight: 1.7, color: "#C5C6C9" }}>
+            <div className="service-section-copy">
               <p>
                 <EditableText path="supplier.description1" defaultValue={DEFAULTS.description1} multiline />
               </p>
               <p className="mt-6">
                 <EditableText path="supplier.description2" defaultValue={DEFAULTS.description2} multiline />
+              </p>
+              <p className="mt-6 text-left">
+                <Link href="/quality" className="body-text-link body-text-link--dark group inline-flex items-center gap-2">
+                  <span>View Our Quality Assurance</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
               </p>
             </div>
           </motion.div>
@@ -104,7 +104,7 @@ export function CNCSupplier() {
             {DEFAULTS.facilityImages.map((image, index) => (
               <div
                 key={image.src}
-                className={`relative min-h-[150px] overflow-hidden md:min-h-[220px] lg:min-h-[150px] ${image.className}`}
+                className={`relative min-h-[150px] overflow-hidden rounded-xl border border-white/10 md:min-h-[220px] lg:min-h-[150px] ${image.className}`}
               >
                 <EditableImage
                   path={`supplier.facilityImages.${index}.src`}
@@ -125,12 +125,12 @@ export function CNCSupplier() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative aspect-video overflow-hidden rounded-xl border border-[#D09947]/30 bg-[#111] shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
+            className="relative order-2 aspect-video overflow-hidden rounded-xl border border-white/10 bg-[#111] lg:order-1"
           >
             {isCncVideoPlaying ? (
               <iframe
                 src="https://www.youtube-nocookie.com/embed/9vJZ_bi4mts?autoplay=1&rel=0&modestbranding=1"
-                title="CNC Machining: From Material to Finished Parts"
+                title={VIDEO_TITLE}
                 className="absolute inset-0 h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -139,7 +139,7 @@ export function CNCSupplier() {
               <button
                 type="button"
                 onClick={() => setIsCncVideoPlaying(true)}
-                aria-label="Watch CNC Machining: From Material to Finished Parts"
+                aria-label={`Watch ${VIDEO_TITLE}`}
                 className="group absolute inset-0 block h-full w-full overflow-hidden text-left"
               >
                 <img
@@ -158,8 +158,8 @@ export function CNCSupplier() {
                   </span>
                 </span>
                 <span className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                  <span className="block text-lg font-bold leading-tight text-white sm:text-2xl">CNC Machining: From Material to Finished Parts</span>
-                  <span className="mt-1.5 block max-w-xl text-[13px] leading-5 text-white/85 sm:mt-2 sm:text-[15px] sm:leading-relaxed">
+                  <span className="block text-lg font-bold leading-tight text-white sm:text-2xl">{VIDEO_TITLE}</span>
+                  <span className="mt-1.5 hidden max-w-xl text-[13px] leading-5 text-white/85 sm:mt-2 sm:text-[15px] sm:leading-relaxed md:block">
                     From material preparation and machine setup to machining, inspection, and final delivery.
                   </span>
                 </span>
@@ -167,7 +167,7 @@ export function CNCSupplier() {
             )}
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="order-1 grid grid-cols-2 gap-4 lg:order-2">
             {DEFAULTS.stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -184,22 +184,27 @@ export function CNCSupplier() {
                 }}
               >
                 <div style={{ fontSize: "28px", fontWeight: 700, color: "#D09947", lineHeight: 1.1 }}>
-                  <EditableText path={`supplier.stats.${index}.value`} defaultValue={stat.value} />
+                  <EditableText path={`supplier.capacityStats.${index}.value`} defaultValue={stat.value} />
                 </div>
                 <div
                   style={{
                     fontSize: "12px",
-                    color: "#7A7A7C",
+                    color: "#A9A19A",
                     marginTop: "8px",
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
                 >
-                  <EditableText path={`supplier.stats.${index}.label`} defaultValue={stat.label} />
+                  <EditableText path={`supplier.capacityStats.${index}.label`} defaultValue={stat.label} />
                 </div>
               </motion.div>
             ))}
           </div>
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="https://app.apexbatch.com/" className="cta-primary">
+            Get a Quote for Your Parts
+          </Link>
         </div>
       </div>
     </section>

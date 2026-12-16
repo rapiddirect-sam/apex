@@ -1,31 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
 import { StaticImage } from "@/components/ui/StaticImage";
 
 const DEFAULTS = {
-  heading: "CNC Parts ",
-  headingHighlight: "Made By Us",
-  subheading: "Precision components manufactured for various industries",
+  heading: "Custom CNC Machined Parts ",
+  headingHighlight: "and Applications",
+  subheading: "ApexBatch manufactures custom CNC machined parts for aerospace, medical equipment, automotive, electronics, and industrial automation, including structural components, precision housings, mounting parts, and shafts.",
+  sourcingDescription: "Our high-mix, low-volume CNC machining capabilities accommodate varied part designs, materials, and order quantities, making it easier to source multiple custom components through one manufacturing partner.",
   parts: [
     {
-      title: "UAV structural components",
-      description: "5-axis machining of 7075 aluminum alloy, lightweight design, high strength-to-weight ratio",
-      tags: ["Material: 7075 Aluminum", "Tolerance: \u00B10.05mm", "Process: 5-axis machining"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-UAV-structural components.webp",
+      title: "Aerospace and UAV Structural Components",
+      description: "5-axis CNC machined 7075 aluminum components designed for lightweight construction and high strength-to-weight performance.",
+      tags: ["Material: 7075 Aluminum", "Tolerance: \u00B10.05 mm", "Process: 5-Axis CNC Machining"],
+      image: "/cnc-machining/black-uav-structural-component.avif",
+      imageAlt: "black UAV Structural Component",
+      retiredImage: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-UAV-structural components.webp",
     },
     {
-      title: "Medical Device Housing",
-      description: "316 stainless steel with precision tolerance for surgical equipment, passivated for corrosion resistance",
-      tags: ["Material: 316 Stainless", "Tolerance: \u00B10.015mm", "Finish: Passivation"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Medical-Device Housing.webp",
+      title: "Medical Equipment Housing",
+      description: "Our medical CNC machining services support precision equipment housings and functional components requiring controlled dimensions and application-specific surface finishes.",
+      tags: ["Material: 316 Stainless Steel", "Tolerance: \u00B10.015 mm", "Finish: Passivation"],
+      image: "/cnc-machining/medical-equipment-housing.avif",
+      imageAlt: "Medical Equipment Housing",
+      retiredImage: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Medical-Device Housing.webp",
     },
     {
       title: "Automotive Sensor Mount",
-      description: "6061 aluminum turned part with threaded features, anodized black for aesthetics and protection",
-      tags: ["Material: 6061 Aluminum", "Tolerance: \u00B10.03mm", "Finish: Black Anodize"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Automotive Sensor Mount.webp",
+      description: "Custom 6061 aluminum component with threaded features and black anodizing for surface protection and appearance.",
+      tags: ["Material: 6061 Aluminum", "Tolerance: \u00B10.03 mm", "Finish: Black Anodizing"],
+      image: "/cnc-machining/automotive-sensor-mount.webp",
+      imageAlt: "Automotive Sensor Mount",
+      retiredImage: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Automotive Sensor Mount.webp",
     },
   ],
 };
@@ -56,8 +64,8 @@ const FINISHED_PART_EXAMPLES = [
 export function CNCParts() {
   return (
     <section
-      className="relative overflow-hidden"
-      style={{ padding: "112px 0 120px", background: "#000000" }}
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      style={{ background: "#000000" }}
     >
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
@@ -65,7 +73,7 @@ export function CNCParts() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
+          className="text-left md:text-center"
           style={{ marginBottom: "64px" }}
         >
           <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
@@ -74,8 +82,18 @@ export function CNCParts() {
               <EditableText path="parts.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-          <p style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
+          <p className="service-section-copy section-intro-copy mt-[18px]">
             <EditableText path="parts.subheading" defaultValue={DEFAULTS.subheading} />
+          </p>
+          <p className="service-section-copy section-intro-copy mt-6">
+            <EditableText
+              path="parts.sourcingDescription"
+              defaultValue={DEFAULTS.sourcingDescription}
+              linkText="low-volume CNC machining"
+              linkHref="/blog/low-volume-cnc-machining"
+              linkClassName="body-text-link body-text-link--dark"
+              multiline
+            />
           </p>
         </motion.div>
 
@@ -109,36 +127,32 @@ export function CNCParts() {
                 <EditableImage
                   path={`parts.items.${index}.image`}
                   defaultSrc={part.image}
-                  alt={part.title}
+                  retiredSources={[part.retiredImage, part.retiredImage.replaceAll(" ", "%20")]}
+                  alt={part.imageAlt}
                   fill
+                  sizes="(min-width: 1200px) 360px, (min-width: 768px) 33vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.6))" }} />
               </div>
               <div style={{ padding: "24px" }}>
-                <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#FFFFFF", marginBottom: "10px" }}>
+                <h3 className="section-card-title mb-2.5">
                   <EditableText path={`parts.items.${index}.title`} defaultValue={part.title} />
                 </h3>
-                <p style={{ fontSize: "14px", lineHeight: 1.65, color: "#C5C6C9", marginBottom: "16px" }}>
+                <p className="section-card-copy mb-4">
                   <EditableText path={`parts.items.${index}.description`} defaultValue={part.description} multiline />
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                   {part.tags.map((tag, tagIndex) => (
-                    <span
+                    <li
                       key={tag}
-                      style={{
-                        border: "1px solid rgba(238,197,105,0.5)",
-                        color: "#F5D89A",
-                        background: "transparent",
-                        fontSize: "13px",
-                        padding: "6px 10px",
-                        borderRadius: "999px",
-                      }}
+                      className="rounded-full border border-[#EEC569]/50 bg-transparent px-2.5 py-1.5 text-[13px] leading-[1.65] text-[#F5D89A]"
                     >
-                      <EditableText path={`parts.items.${index}.tags.${tagIndex}`} defaultValue={tag} />
-                    </span>
+                      {tag.slice(0, tag.indexOf(":"))}:{" "}
+                      <EditableText path={`parts.items.${index}.specifications.${tagIndex}`} defaultValue={tag.slice(tag.indexOf(":") + 2)} />
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </motion.div>
           ))}
@@ -167,6 +181,11 @@ export function CNCParts() {
                 />
               </figure>
             ))}
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link href="https://app.apexbatch.com/" className="cta-primary">
+              Request a CNC Machining Quote
+            </Link>
           </div>
         </div>
       </div>

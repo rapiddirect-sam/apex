@@ -23,7 +23,7 @@ const DEFAULTS = {
   titlePrefix: "Precision ",
   titleHighlight: "CNC Machining Services",
   description:
-    "From rapid prototyping to batch production, applicable precision features can be evaluated to \u00B10.005 mm, subject to part geometry, material, process, and inspection requirements.",
+    "ApexBatch is a Shenzhen-based CNC machining manufacturer providing custom CNC machining services for precision metal and engineering plastic parts. With 350+ CNC machines and 100+ material options, we manufacture components across a wide range of geometries and specifications.",
   heroImage: CNC_HERO_DEFAULT_SRC,
   ctaPrimary: "Start Free Quote",
   ctaSecondary: "Upload Your Design",
@@ -37,10 +37,10 @@ const DEFAULTS = {
     { alt: "Festo", src: createLogoPlaceholder("FESTO") },
   ],
   metrics: [
-    { value: "Free DFM Feedback", label: "Optimize your design before production" },
-    { value: "\u00B10.005 mm", label: "Applicable Precision Features" },
-    { value: "100+ Materials Available", label: "Metals & plastics supported" },
-    { value: "98% On-Time Delivery", label: "Reliable global fulfillment" },
+    { value: "350+", label: "CNC Machines" },
+    { value: "\u00B10.01 mm", label: "Precision Capability" },
+    { value: "100+", label: "Material Options" },
+    { value: "98%", label: "On-Time Delivery" },
   ],
 };
 

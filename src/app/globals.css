@@ -702,6 +702,14 @@ a[href="/contact"][class*="border"][class*="uppercase"]:hover {
   text-align: center;
 }
 
+@media (max-width: 767px) {
+  .cnc-machining-page .section-intro-copy {
+    max-width: 100%;
+    margin-inline: 0;
+    text-align: left;
+  }
+}
+
 /* Reading measure for long, left-aligned section copy. Use this alongside
  * service-section-copy when a desktop two-column section becomes one column
  * on tablets; cards, tables, and short supporting copy should not use it. */
@@ -741,7 +749,8 @@ a[href="/contact"][class*="border"][class*="uppercase"]:hover {
   }
 }
 
-.section-card-title {
+.section-card-title,
+body:not(:has(.blog-scrollbar-theme)) main h3.section-card-title {
   color: #ffffff !important;
   font-size: 1.125rem !important;
   font-weight: 700 !important;
@@ -820,7 +829,8 @@ a[href="/contact"][class*="border"][class*="uppercase"]:hover {
     font-size: 1rem !important;
   }
 
-  .section-card-title {
+  .section-card-title,
+  body:not(:has(.blog-scrollbar-theme)) main h3.section-card-title {
     font-size: 1.25rem !important;
   }
 

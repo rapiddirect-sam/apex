@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { EditableText, EditableImage } from "@/components/cms";
 
 const DEFAULTS = {
   heading: "CNC Machining ",
   headingHighlight: "Surface Finishes",
-  subheading: "Enhance appearance, corrosion resistance, and hardness with professional surface treatments",
+  subheading: "ApexBatch coordinates finishing processes according to the material, application, and drawing requirements.",
   finishes: [
     { name: "Anodizing", compatibleMaterials: "Aluminum", finish: "Matte / Glossy", leadTime: "+1-2 days", description: "Colored protective coating with excellent corrosion and wear resistance", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-anodizing.webp" },
     { name: "Hard Coat Anodizing", compatibleMaterials: "Aluminum", finish: "Matte", leadTime: "+2-3 days", description: "Type III anodizing for maximum hardness and wear resistance on aluminum parts", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-Hard-Coat-Anodizing.webp" },
@@ -20,15 +22,15 @@ const DEFAULTS = {
 export function CNCSurfaceFinishes() {
   return (
     <section
-      className="relative overflow-hidden"
-      style={{ padding: "104px 0 112px", background: "#34312F" }}
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      style={{ background: "#000000" }}
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
+          className="text-left md:text-center"
         >
           <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
             <EditableText path="finishes.heading" defaultValue={DEFAULTS.heading} />
@@ -36,7 +38,7 @@ export function CNCSurfaceFinishes() {
               <EditableText path="finishes.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-          <p className="mx-auto" style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", maxWidth: "700px", marginTop: "18px" }}>
+          <p className="service-section-copy section-intro-copy mt-[18px]">
             <EditableText path="finishes.subheading" defaultValue={DEFAULTS.subheading} />
           </p>
         </motion.div>
@@ -103,6 +105,12 @@ export function CNCSurfaceFinishes() {
               </div>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/surface-finishing" className="body-text-link body-text-link--dark group inline-flex items-center gap-2">
+            Explore Surface Finishing Services
+            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

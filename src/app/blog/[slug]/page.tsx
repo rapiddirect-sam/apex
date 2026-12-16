@@ -23,6 +23,19 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const inspectionReportImage = "/cnc-machining/apexbatch-shipment-inspection-report.avif";
+
+function addToleranceInspectionReport(html: string): string {
+  if (html.includes(inspectionReportImage)) return html;
+
+  const inspectionParagraph = /<p\b[^>]*>\s*Also identify required inspection reports,[\s\S]*?<\/p>/i;
+  return html.replace(inspectionParagraph, (paragraph) => `${paragraph}
+    <div class="mx-auto max-w-[680px]">
+      <img src="${inspectionReportImage}" alt="ApexBatch shipment inspection report with specified tolerances, measured dimensions, and inspection results" width="1552" height="1346">
+      <p class="text-center"><em>ApexBatch sample shipment inspection report showing specified tolerances, measured dimensions, and pass/fail results.</em></p>
+    </div>`);
+}
+
 // Generate metadata for SEO
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -97,7 +110,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // Fetch author if post has an author reference
   const author = post.authorRef ? await getAuthorById(post.authorRef) : null;
   const { html: preparedContent, tocItems } = prepareBlogContentHtml(post.content);
-  const contentHtml = sanitizeBlogHtml(preparedContent);
+  const articleContent = slug === "cnc-machining-tolerances"
+    ? addToleranceInspectionReport(preparedContent)
+    : preparedContent;
+  const contentHtml = sanitizeBlogHtml(articleContent);
 
   return (
     <>

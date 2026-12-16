@@ -76,7 +76,7 @@ const ALUMINUM_PROTECTION_PROCESSES: ProcessRow[] = [
   },
   {
     name: "Hard Anodizing, Type III",
-    characteristics: "Thick, hard, ceramic-like oxide layer with wear and heat resistance",
+    characteristics: "Thick, hard, ceramic-like oxide layer for wear and heat resistance. Available in glossy and matte appearances, with PTFE-sealed hard anodizing as an additional option.",
     colorOption: "Typically dark gray, black or sealed natural",
     roughness: "Ra 0.8, Ra 1.6, Ra 3.2 or per 2D drawing",
     image: "/images/surface-finishing/aluminum-protection/surface-finishing-type-iii-hard-anodizing.webp",

@@ -31,8 +31,8 @@ export const DEFAULT_PAGE_META: Record<string, { title: string; description: str
     description: "From material verification and first-article approval to in-process inspection, final release and traceability, ApexBatch plans quality control around your drawing.",
   },
   "/cnc-machining": {
-    title: "CNC Machining Services - ApexBatch Precision Manufacturing",
-    description: "Professional CNC machining services including milling, turning, and multi-axis machining. High-precision parts for aerospace, automotive, medical, and more.",
+    title: "Precision CNC Machining Services | ApexBatch",
+    description: "Custom CNC machining service for metal and engineering plastic parts. 3-, 4- and 5-axis milling, precision turning, 100+ materials and free DFM review. Request a quote.",
   },
   "/cnc-milling": {
     title: "CNC Milling Services - ApexBatch Precision Manufacturing",

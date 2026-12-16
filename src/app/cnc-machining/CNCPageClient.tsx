@@ -1,13 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { Home3Header } from "@/components/home3/layout/Home3Header";
 import { Home3Footer } from "@/components/home3/layout/Home3Footer";
 import { CNCHero } from "@/components/cnc/CNCHero";
 import { CMSProvider } from "@/contexts/CMSContext";
 import { CMSPageToolbar } from "@/components/cms/CMSPageToolbar";
-import { scheduleIdleTask } from "@/lib/scheduleIdleTask";
 
 const CNCServices = dynamic(() =>
   import("@/components/cnc/CNCServices").then((m) => ({ default: m.CNCServices }))
@@ -36,6 +34,9 @@ const CNCSurfaceFinishes = dynamic(() =>
 const CNCCTA = dynamic(() =>
   import("@/components/cnc/CNCCTA").then((m) => ({ default: m.CNCCTA }))
 );
+const CNCFAQ = dynamic(() =>
+  import("@/components/cnc/CNCFAQ").then((m) => ({ default: m.CNCFAQ }))
+);
 
 interface CNCPageClientProps {
   initialContent: Record<string, unknown> | null;
@@ -43,25 +44,6 @@ interface CNCPageClientProps {
 }
 
 export function CNCPageClient({ initialContent, initialVersion }: CNCPageClientProps) {
-  const [isMobile, setIsMobile] = useState(false);
-  const [phase, setPhase] = useState<0 | 1 | 2>(2);
-
-  useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 1023px)").matches;
-    setIsMobile(mobile);
-    if (!mobile) {
-      setPhase(2);
-      return;
-    }
-    setPhase(0);
-    const cancelFirst = scheduleIdleTask(() => setPhase(1), 1200);
-    const cancelSecond = scheduleIdleTask(() => setPhase(2), 2800);
-    return () => {
-      cancelFirst();
-      cancelSecond();
-    };
-  }, []);
-
   return (
     <CMSProvider
       pageSlug="/cnc-machining"
@@ -69,25 +51,18 @@ export function CNCPageClient({ initialContent, initialVersion }: CNCPageClientP
       initialVersion={initialVersion}
     >
       <Home3Header />
-      <main>
+      <main className="cnc-machining-page">
         <CNCHero />
-        {!isMobile || phase >= 1 ? (
-          <>
-            <CNCServices />
-            <CNCParts />
-            <CNCTolerance />
-          </>
-        ) : null}
-        {!isMobile || phase >= 2 ? (
-          <>
-            <CNCSupplier />
-            <CNCWhyChoose />
-            <CNCProcess />
-            <CNCMaterials />
-            <CNCSurfaceFinishes />
-            <CNCCTA />
-          </>
-        ) : null}
+        <CNCServices />
+        <CNCParts />
+        <CNCTolerance />
+        <CNCSupplier />
+        <CNCMaterials />
+        <CNCSurfaceFinishes />
+        <CNCWhyChoose />
+        <CNCProcess />
+        <CNCFAQ />
+        <CNCCTA />
       </main>
       <Home3Footer />
       <CMSPageToolbar />

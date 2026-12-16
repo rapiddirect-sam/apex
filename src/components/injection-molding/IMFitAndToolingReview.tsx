@@ -99,7 +99,14 @@ export function IMFitAndToolingReview({ showFit = true, showLifecycle = true }: 
               <span className="service-title-accent"><EditableText path="fitAndTooling.lifecycle.headingHighlight" defaultValue={DEFAULTS.lifecycle.headingHighlight} /></span>
             </h2>
             <p className="service-section-copy mt-6 max-w-3xl">
-              <EditableText path="fitAndTooling.lifecycle.introduction" defaultValue={DEFAULTS.lifecycle.introduction} multiline />
+              <EditableText
+                path="fitAndTooling.lifecycle.introduction"
+                defaultValue={DEFAULTS.lifecycle.introduction}
+                linkText="low-volume injection molding"
+                linkHref="/blog/low-volume-injection-molding-guide"
+                linkClassName="body-text-link body-text-link--dark"
+                multiline
+              />
             </p>
           </motion.div>
 

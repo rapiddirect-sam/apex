@@ -15,7 +15,7 @@ const DEFAULTS = {
   processGuideLink: "what injection molding is and how it works",
   processGuideSuffix: " for a practical introduction to materials, tooling, and project fit.",
   descriptionTertiary:
-    "Tooling is an upfront decision. The process is most valuable when the design is sufficiently defined for tooling and the project needs molded prototypes, pilot batches, planned low-volume production, or repeat orders. Material selection, wall thickness, shrinkage, visible surfaces, critical dimensions, and inspection requirements should be resolved before tooling is released.",
+    "Tooling is an upfront decision. The process is most valuable when the design is sufficiently defined for tooling and the project needs molded prototypes, pilot batches, low-volume injection molding projects, or repeat orders. Material selection, wall thickness, shrinkage, visible surfaces, critical dimensions, and inspection requirements should be resolved before tooling is released.",
   explorationPrefix:
     "Not sure whether your part needs standard plastic molding services, overmolding, or insert molding? Explore ",
   explorationLink: "Injection Molding Services for Custom Parts",
@@ -55,7 +55,14 @@ export function PIMIntroduction() {
                   <EditableText path="plasticInjectionIntroduction.processGuideSuffix" defaultValue={DEFAULTS.processGuideSuffix} />
                 </p>
                 <p>
-                  <EditableText path="plasticInjectionIntroduction.descriptionTertiary" defaultValue={DEFAULTS.descriptionTertiary} multiline />
+                  <EditableText
+                    path="plasticInjectionIntroduction.descriptionTertiary"
+                    defaultValue={DEFAULTS.descriptionTertiary}
+                    linkText="low-volume injection molding projects"
+                    linkHref="/blog/low-volume-injection-molding-guide"
+                    linkClassName="body-text-link body-text-link--dark"
+                    multiline
+                  />
                 </p>
                 <p>
                   <EditableText path="plasticInjectionIntroduction.explorationPrefix" defaultValue={DEFAULTS.explorationPrefix} />

@@ -2,29 +2,24 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { EditableText } from "@/components/cms";
 
 const DEFAULTS = {
-  heading: "From CAD to ",
-  headingHighlight: "Part",
-  subheading: "Our streamlined process delivers precision parts in as fast as 3 days",
-  ctaText: "Get a Quote",
+  heading: "How to Get a ",
+  headingHighlight: "CNC Machining Quote",
   steps: [
-    { number: "01", title: "Upload CAD file", description: "Submit your 3D CAD files (STEP, IGES, STL, etc.) through our secure online platform for instant analysis." },
-    { number: "02", title: "Quote & DFM Review", description: "Receive a detailed quotation and Design for Manufacturability feedback from our engineering team." },
-    { number: "03", title: "Precision manufacturing", description: "Your parts are machined using advanced CNC equipment with real-time quality monitoring." },
-    { number: "04", title: "Quality & delivery", description: "Each part undergoes rigorous inspection before secure packaging and global express shipping." },
+    { number: "01", title: "Submit CAD Files and Drawings", description: "Upload 3D CAD files (STEP, IGES, or other supported formats) and dimensioned 2D drawings with your material, quantity, and tolerance requirements." },
+    { number: "02", title: "Engineering Review and Quotation", description: "For complete RFQs, you can receive a quote with initial DFM feedback within" },
+    { number: "03", title: "CNC Machining and Finishing", description: "Your parts are manufactured through CNC milling or turning, followed by agreed secondary machining and surface finishing." },
+    { number: "04", title: "Quality Inspection and Delivery", description: "Finished parts are inspected against drawing requirements before shipment. Dimensional reports and material certificates are available as required." },
   ],
 };
 
 export function CNCProcess() {
   return (
     <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "112px 0 120px",
-        background: `radial-gradient(60% 50% at 50% 0%, rgba(249,235,188,0.08), rgba(0,0,0,0) 65%), #000000`,
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      style={{ background: `radial-gradient(60% 50% at 50% 0%, rgba(249,235,188,0.08), rgba(0,0,0,0) 65%), #000000`,
       }}
     >
       <div className="max-w-[1200px] mx-auto px-6">
@@ -32,7 +27,7 @@ export function CNCProcess() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
+          className="text-left md:text-center"
           style={{ marginBottom: "64px" }}
         >
           <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
@@ -41,9 +36,6 @@ export function CNCProcess() {
               <EditableText path="process.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-          <p style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
-            <EditableText path="process.subheading" defaultValue={DEFAULTS.subheading} />
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ gap: "24px" }}>
@@ -69,7 +61,16 @@ export function CNCProcess() {
                 <EditableText path={`process.steps.${index}.title`} defaultValue={step.title} />
               </h3>
               <p style={{ fontSize: "15px", lineHeight: 1.65, color: "#C5C6C9" }}>
-                <EditableText path={`process.steps.${index}.description`} defaultValue={step.description} multiline />
+                {step.number === "02" ? (
+                  <>
+                    <EditableText path="process.quoteResponse.intro" defaultValue={step.description} />{" "}
+                    <strong>24 hours</strong>.{" "}
+                    <EditableText path="process.productionLeadTime.intro" defaultValue="Select CNC machining jobs can be completed in" />{" "}
+                    <strong>1–5 business days</strong>.
+                  </>
+                ) : (
+                  <EditableText path={`process.steps.${index}.description`} defaultValue={step.description} multiline />
+                )}
               </p>
               {index < DEFAULTS.steps.length - 1 && (
                 <div
@@ -88,12 +89,8 @@ export function CNCProcess() {
           className="flex justify-center"
           style={{ marginTop: "48px" }}
         >
-          <Link
-            href="https://app.apexbatch.com/"
-            className="inline-flex items-center gap-2 bg-[#D09947] hover:bg-[#EEC569] text-[#000000] font-semibold py-4 px-8 rounded text-sm transition-all uppercase tracking-wider group"
-          >
-            <EditableText path="process.ctaText" defaultValue={DEFAULTS.ctaText} />
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <Link href="https://app.apexbatch.com/" className="cta-primary">
+            Upload Your Drawing to Get Started
           </Link>
         </motion.div>
       </div>
