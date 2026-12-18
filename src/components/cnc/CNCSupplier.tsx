@@ -111,7 +111,6 @@ export function CNCSupplier() {
                   defaultSrc={image.src}
                   alt={image.alt}
                   fill
-                  priority={index === 0}
                   sizes={index === 0 || index === 3 ? "(max-width: 1024px) 100vw, 560px" : "(max-width: 1024px) 50vw, 280px"}
                   className="object-cover transition-transform duration-500 hover:scale-105"
                 />

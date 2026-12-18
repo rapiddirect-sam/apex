@@ -28,7 +28,7 @@ export const getAluminumPageContent = cache(async () => {
         ctaSecondaryHref: "https://apexbatch.com/contact",
         metrics: [
           { value: "350+", label: "CNC Machines" },
-          { value: "Precision Down to 0.003 mm", label: "Applicable Features" },
+          { value: "±0.01 mm", label: "Critical Dimension Tolerances" },
           { value: "50k+", label: "Projects Delivered" },
           { value: "98%", label: "On-Time Delivery" },
         ],

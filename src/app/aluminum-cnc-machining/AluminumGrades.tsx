@@ -134,7 +134,7 @@ export function AluminumGrades() {
           </p>
         </div>
         <Link href="https://apexbatch.com/materials" className="body-text-link body-text-link--dark group mt-6 inline-flex items-center gap-2 text-sm">
-          <EditableText path="aluminumGrades.cta" defaultValue="Browse CNC Machining Materials Library" />
+          <EditableText path="aluminumGrades.cta" defaultValue="Browse Materials Library" />
           <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
           </div>
