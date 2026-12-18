@@ -6,6 +6,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { getVisitData } from "@/hooks/useVisitTracking";
 import { EditableText } from "@/components/cms";
+import { SITE_PHONE, SITE_PHONE_HREF } from "@/lib/sitePhone";
 import {
   Phone,
   Mail,
@@ -49,7 +50,7 @@ const DEFAULTS = {
   directContactHeadingPrefix: "Reach Us ",
   directContactHeadingHighlight: "Directly",
   callUsTitle: "Call Us",
-  callUsDetail: "Phone / WhatsApp: +86 13302480516",
+  callUsDetail: `Phone: ${SITE_PHONE}`,
   emailUsTitle: "Email Us",
   emailGeneral: "General Inquiries: info@apexbatch.com",
   emailQuote: "Quick Quote: quotes@apexbatch.com",
@@ -904,7 +905,7 @@ export function ContactForm() {
                       />
                     </p>
                     <a
-                      href="tel:+8613302480516"
+                      href={SITE_PHONE_HREF}
                       className="body-text-link body-text-link--dark block text-xs leading-relaxed"
                     >
                       <EditableText

@@ -1,3 +1,5 @@
+import { normalizeSitePhone } from "./sitePhone";
+
 const LEGAL_ENTITY_PATTERN = /Shenzhen\s+Apex\s*Batch\s+Co\.,\s*Ltd/gi;
 const LEGACY_LEGAL_ENTITY_PATTERNS = [
   /Shenzhen\s+RapidDirect\s+Co\.,?\s*Ltd\.?/gi,
@@ -17,12 +19,12 @@ function normalizeLegalString(value: string): string {
 }
 
 /**
- * Normalize legacy company-name spellings stored in editable CMS legal content.
+ * Normalize legacy company names and phone numbers in editable CMS legal content.
  * Domain names and email addresses remain lowercase.
  */
 export function normalizeLegalContent<T>(value: T): T {
   if (typeof value === "string") {
-    return normalizeLegalString(value) as T;
+    return normalizeSitePhone(normalizeLegalString(value)) as T;
   }
 
   if (Array.isArray(value)) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { SITE_PHONE } from "@/lib/sitePhone";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -310,7 +311,7 @@ export async function POST(request: NextRequest) {
               If you have any urgent questions, feel free to reach us directly:
             </p>
             <p style="color: #D09947; font-size: 16px;">
-              <strong>Phone/WhatsApp:</strong> +86 13302480516<br>
+              <strong>Phone:</strong> ${SITE_PHONE}<br>
               <strong>Email:</strong> info@apexbatch.com
             </p>
           </div>

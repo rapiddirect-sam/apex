@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getImageUrl } from "@/lib/utils";
+import { SITE_PHONE, SITE_PHONE_HREF } from "@/lib/sitePhone";
 import { Facebook, Linkedin, Instagram, Youtube, X, Mail, Phone, MapPin } from "lucide-react";
 
 const capabilitiesLinks = [
@@ -48,10 +49,10 @@ function ContactDetails() {
       <li className="flex items-center gap-2.5">
         <Phone className="h-4 w-4 flex-shrink-0 text-[#7F4D0F]" aria-hidden="true" />
         <a
-          href="tel:+8613302480516"
+          href={SITE_PHONE_HREF}
           className="text-xs text-[#000000]/70 transition-colors hover:text-[#000000] lg:text-sm"
         >
-          +86 13302480516
+          {SITE_PHONE}
         </a>
       </li>
       <li className="flex items-center gap-2.5">

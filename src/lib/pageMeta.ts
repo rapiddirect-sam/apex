@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { supabase, isSupabaseConfigured } from "./supabase";
 import { PageMeta, PageMetaInput, DEFAULT_PAGE_META } from "@/types/pageMeta";
+import { normalizeSitePhone } from "./sitePhone";
 
 const TABLE_NAME = "page_meta";
 
@@ -120,8 +121,8 @@ export async function getPageMetaWithDefaults(pageSlug: string): Promise<{ title
     const meta = await getPageMeta(pageSlug);
     if (meta) {
       return {
-        title: meta.metaTitle || defaults.title,
-        description: meta.metaDescription || defaults.description,
+        title: normalizeSitePhone(meta.metaTitle || defaults.title),
+        description: normalizeSitePhone(meta.metaDescription || defaults.description),
       };
     }
   } catch (error) {
