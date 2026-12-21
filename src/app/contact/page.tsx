@@ -1,8 +1,6 @@
 import { Metadata } from "next";
 import { getPageMetaWithDefaults } from "@/lib/pageMeta";
 import { getPageContent } from "@/lib/pageContent";
-import { getNestedValue, setNestedValue } from "@/lib/contentPath";
-import { normalizeSitePhone } from "@/lib/sitePhone";
 import { ContactPageClient } from "./ContactPageClient";
 
 const FEATURE_IMAGE = "/contact/apexbatch-contact-brand-office-feature-image.jpg";
@@ -34,17 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const { content, version } = await getPageContent("/contact");
-  const callUsDetail = getNestedValue(content, "sidebar.callUsDetail");
-  const updatedCallUsDetail = typeof callUsDetail === "string" ? normalizeSitePhone(callUsDetail) : callUsDetail;
-  let initialContent = content;
-  if (content && updatedCallUsDetail !== callUsDetail) {
-    initialContent = structuredClone(content);
-    setNestedValue(initialContent, "sidebar.callUsDetail", updatedCallUsDetail);
-  }
 
   return (
     <ContactPageClient
-      initialContent={initialContent}
+      initialContent={content}
       initialVersion={version}
     />
   );

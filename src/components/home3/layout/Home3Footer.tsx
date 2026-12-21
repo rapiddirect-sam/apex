@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getImageUrl } from "@/lib/utils";
-import { SITE_PHONE, SITE_PHONE_HREF } from "@/lib/sitePhone";
+import { SITE_PHONES } from "@/lib/sitePhone";
 import { Facebook, Linkedin, Instagram, Youtube, X, Mail, Phone, MapPin } from "lucide-react";
 
 const capabilitiesLinks = [
@@ -46,14 +46,15 @@ function ContactDetails() {
           2nd Floor, Building F, 52 Huangpu Road, Shangliao Community, Xinqiao Street, Baoan District, Shenzhen, China
         </span>
       </li>
-      <li className="flex items-center gap-2.5">
-        <Phone className="h-4 w-4 flex-shrink-0 text-[#7F4D0F]" aria-hidden="true" />
-        <a
-          href={SITE_PHONE_HREF}
-          className="text-xs text-[#000000]/70 transition-colors hover:text-[#000000] lg:text-sm"
-        >
-          {SITE_PHONE}
-        </a>
+      <li className="flex items-start gap-2.5">
+        <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#7F4D0F]" aria-hidden="true" />
+        <div className="flex flex-col gap-1">
+          {SITE_PHONES.map(({ display, number }) => (
+            <a key={number} href={`tel:${number}`} className="text-xs text-[#000000]/70 transition-colors hover:text-[#000000] lg:text-sm">
+              {display}
+            </a>
+          ))}
+        </div>
       </li>
       <li className="flex items-center gap-2.5">
         <Mail className="h-4 w-4 flex-shrink-0 text-[#7F4D0F]" aria-hidden="true" />
@@ -130,7 +131,7 @@ export function Home3Footer() {
       </svg>
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="pt-10 pb-7 lg:pt-14 lg:pb-8">
+        <div className="pt-10 pb-7">
           {/* Mobile and tablet brand and contact section */}
           <div className="mb-9 md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(320px,1.1fr)] md:items-start md:gap-12 lg:hidden">
             <div>
@@ -167,12 +168,10 @@ export function Home3Footer() {
               <p className="mb-5 text-base font-medium leading-6 text-[#000000]/80">
                 {brandDescription}
               </p>
-              <div className="mb-6">
-                <ContactDetails />
-              </div>
+              <ContactDetails />
             </div>
 
-            <div className="contents lg:flex lg:items-start lg:justify-between lg:gap-12">
+            <div className="contents lg:flex lg:items-start lg:justify-between lg:gap-12 lg:self-center">
               <FooterLinkColumn title="Capabilities" links={capabilitiesLinks} />
               <FooterLinkColumn title="Resources" links={resourceLinks} />
               <FooterLinkColumn title="About" links={aboutLinks} />
@@ -181,7 +180,7 @@ export function Home3Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[#7F4D0F]/20 py-4 lg:py-6">
+        <div className="border-t border-[#7F4D0F]/20 py-4">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <SocialLinks />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs md:justify-end lg:gap-x-8 lg:text-sm">

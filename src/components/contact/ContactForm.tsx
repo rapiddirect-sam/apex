@@ -6,7 +6,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { getVisitData } from "@/hooks/useVisitTracking";
 import { EditableText } from "@/components/cms";
-import { SITE_PHONE, SITE_PHONE_HREF } from "@/lib/sitePhone";
+import { SITE_PHONES } from "@/lib/sitePhone";
 import {
   Phone,
   Mail,
@@ -50,7 +50,6 @@ const DEFAULTS = {
   directContactHeadingPrefix: "Reach Us ",
   directContactHeadingHighlight: "Directly",
   callUsTitle: "Call Us",
-  callUsDetail: `Phone: ${SITE_PHONE}`,
   emailUsTitle: "Email Us",
   emailGeneral: "General Inquiries: info@apexbatch.com",
   emailQuote: "Quick Quote: quotes@apexbatch.com",
@@ -904,15 +903,11 @@ export function ContactForm() {
                         defaultValue={DEFAULTS.callUsTitle}
                       />
                     </p>
-                    <a
-                      href={SITE_PHONE_HREF}
-                      className="body-text-link body-text-link--dark block text-xs leading-relaxed"
-                    >
-                      <EditableText
-                        path="sidebar.callUsDetail"
-                        defaultValue={DEFAULTS.callUsDetail}
-                      />
-                    </a>
+                    {SITE_PHONES.map(({ display, number }) => (
+                      <a key={number} href={`tel:${number}`} className="body-text-link body-text-link--dark block text-xs leading-relaxed">
+                        {display}
+                      </a>
+                    ))}
                   </div>
                 </div>
 

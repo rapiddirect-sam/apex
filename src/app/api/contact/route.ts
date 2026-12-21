@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { SITE_PHONE } from "@/lib/sitePhone";
+import { SITE_PHONES } from "@/lib/sitePhone";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -311,7 +311,7 @@ export async function POST(request: NextRequest) {
               If you have any urgent questions, feel free to reach us directly:
             </p>
             <p style="color: #D09947; font-size: 16px;">
-              <strong>Phone:</strong> ${SITE_PHONE}<br>
+              <strong>Phone:</strong> ${SITE_PHONES.map(({ display, number }) => `<a href="tel:${number}" style="color: #D09947;">${display}</a>`).join("<br>")}<br>
               <strong>Email:</strong> info@apexbatch.com
             </p>
           </div>

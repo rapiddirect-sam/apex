@@ -1,4 +1,4 @@
-import { normalizeSitePhone } from "./sitePhone";
+import { normalizeSitePhoneText } from "./sitePhone";
 
 const LEGAL_ENTITY_PATTERN = /Shenzhen\s+Apex\s*Batch\s+Co\.,\s*Ltd/gi;
 const LEGACY_LEGAL_ENTITY_PATTERNS = [
@@ -24,7 +24,7 @@ function normalizeLegalString(value: string): string {
  */
 export function normalizeLegalContent<T>(value: T): T {
   if (typeof value === "string") {
-    return normalizeSitePhone(normalizeLegalString(value)) as T;
+    return normalizeSitePhoneText(normalizeLegalString(value)) as T;
   }
 
   if (Array.isArray(value)) {

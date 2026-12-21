@@ -28,10 +28,10 @@ const DEFAULTS = {
   backgroundImage: HOME_HERO_DEFAULT_SRC,
   certifications: ["ISO 9001:2015", "ISO 13485:2016", "ISO 14001:2015"],
   features: [
-    "Fast Engineering Review & Quotation",
-    "Precision Down to 0.003 mm",
-    "Integrated Manufacturing, One Accountable Partner",
-    "Complimentary Production-Ready DFM Review",
+    { id: "quoteAndDfm", text: "Fast Quotes & Free DFM Feedback" },
+    { id: "drawingVerification", text: "Quality Verified Against Your Drawings" },
+    { id: "integratedManufacturing", text: "Integrated Manufacturing, One Accountable Partner" },
+    { id: "batchAndRepeatProduction", text: "Flexible Batch Sizes & Repeat Production" },
   ],
   stats: [
     { value: "350+", label: "CNC Machines" },
@@ -173,15 +173,15 @@ export function Home3Hero() {
             <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 w-full border border-white/24 relative overflow-hidden">
               <div className="absolute -top-16 -right-16 w-40 h-40 bg-[#D09947]/15 rounded-full blur-3xl" />
               <ul className="space-y-3.5 mb-6 relative">
-                {DEFAULTS.features.map((feature, index) => (
-                  <li key={feature} className="flex items-center gap-2.5">
+                {DEFAULTS.features.map(({ id, text }) => (
+                  <li key={id} className="flex items-center gap-2.5">
                     <div className="w-5 h-5 rounded-full bg-[#EEC569] flex items-center justify-center flex-shrink-0">
                       <Check className="w-3 h-3 text-[#191919]" strokeWidth={3} />
                     </div>
                     <span className="text-[#E5E5E5] text-[14px] leading-tight">
                       <EditableText
-                        path={`homeHeroContent.features.${index}`}
-                        defaultValue={feature}
+                        path={`homeHeroContent.sellingPoints.${id}`}
+                        defaultValue={text}
                       />
                     </span>
                   </li>
