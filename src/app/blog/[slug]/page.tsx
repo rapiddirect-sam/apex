@@ -24,6 +24,22 @@ interface BlogPostPageProps {
 }
 
 const inspectionReportImage = "/cnc-machining/apexbatch-shipment-inspection-report.avif";
+const cncMillingGuidePdf = "/downloads/apexbatch-cnc-milling-guide.pdf";
+
+function addCncMillingGuideDownload(html: string): string {
+  if (html.includes(cncMillingGuidePdf)) return html;
+
+  const downloadCard = `<div class="blog-pro-tip">
+    <p><strong>Download the CNC Milling Guide</strong></p>
+    <p>A visual guide to how CNC milling works, when to choose it over turning, and how to design parts for easier machining.</p>
+    <p><a href="${cncMillingGuidePdf}" download>Download the PDF →</a></p>
+  </div>`;
+  const firstHeading = html.search(/<h2\b/i);
+
+  return firstHeading === -1
+    ? `${html}${downloadCard}`
+    : `${html.slice(0, firstHeading)}${downloadCard}${html.slice(firstHeading)}`;
+}
 
 function addToleranceInspectionReport(html: string): string {
   if (html.includes(inspectionReportImage)) return html;
@@ -113,7 +129,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const articleContent = slug === "cnc-machining-tolerances"
     ? addToleranceInspectionReport(preparedContent)
     : preparedContent;
-  const contentHtml = sanitizeBlogHtml(articleContent);
+  const sanitizedContent = sanitizeBlogHtml(articleContent);
+  const contentHtml = slug === "what-is-cnc-milling"
+    ? addCncMillingGuideDownload(sanitizedContent)
+    : sanitizedContent;
 
   return (
     <>

@@ -1,117 +1,176 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { EditableText, EditableImage } from "@/components/cms";
+import { EditableImage, EditableText } from "@/components/cms";
+import { ServiceTable } from "@/components/ui/ServiceTable";
 
-const DEFAULTS = {
-  heading: "",
-  headingHighlight: "Surface Finishes",
-  headingSuffix: " for CNC Milled Parts",
-  subheading: "Improve appearance, corrosion resistance, wear resistance, and part identification with surface finishing options matched to your material, tolerance requirements, and application. ApexBatch can recommend suitable finishes after reviewing your CAD files and drawings.",
-  finishes: [
-    { name: "Anodizing", compatibleMaterials: "Aluminum", finish: "Matte / Glossy", leadTime: "+1-2 days", description: "Improves corrosion resistance and provides color options for functional or cosmetic CNC milled aluminum parts.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-anodizing.webp" },
-    { name: "Hard Coat Anodizing", compatibleMaterials: "Aluminum", finish: "Matte / Dark Gray", leadTime: "+2-3 days", description: "Type III anodizing creates a thicker, harder oxide layer for aluminum parts that require wear resistance and durability.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-Hard-Coat-Anodizing.webp" },
-    { name: "Bead Blasting", compatibleMaterials: "Aluminum, Stainless Steel", finish: "Matte / Satin", leadTime: "+1-2 days", description: "Creates a uniform matte texture, helps reduce visible tool marks, and prepares surfaces for anodizing, painting, or coating.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-Bead-Blasting.webp" },
-    { name: "Passivation", compatibleMaterials: "Stainless Steel", finish: "Clear / Light Conversion Film", leadTime: "+1-2 days", description: "Thin conversion treatments that improve corrosion resistance while keeping dimensional change minimal.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-laser-passivation.webp" },
-    { name: "Nickel/Chrome Plating", compatibleMaterials: "Steel, Aluminum, Brass", finish: "Metallic / Glossy", leadTime: "+3-5 days", description: "Metallic coatings used to improve wear resistance, corrosion protection, conductivity, or decorative appearance.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-nickel-plating.webp" },
-    { name: "Powder Coating", compatibleMaterials: "Aluminum, Steel", finish: "Matte / Glossy", leadTime: "+2-3 days", description: "Adds durable colored protection for CNC milled housings, brackets, panels, and visible components.", image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-powder-coating.webp" },
-  ],
-};
+const IMAGE_BASE = "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/6-finishing-services-";
+
+const FINISHES = [
+  {
+    id: "anodizing", name: "Anodizing", image: "anodizing.webp",
+    details: [
+      ["Compatible Materials", "Aluminum, titanium"],
+      ["Surface Roughness", "Ra 1.0–1.6 μm after pretreatment"],
+      ["Finish", "Natural, colored, matte or glossy"],
+    ],
+    description: "Provides a protective oxide layer with decorative color options.",
+  },
+  {
+    id: "hard-coat", name: "Hard Coat Anodizing", image: "Hard-Coat-Anodizing.webp",
+    details: [
+      ["Compatible Materials", "Aluminum"],
+      ["Surface Roughness", "Ra 0.8–1.6 μm"],
+      ["Coating Thickness", "20–60 μm"],
+    ],
+    description: "Enhances surface hardness and wear resistance.",
+  },
+  {
+    id: "blasting", name: "Sand / Bead Blasting", image: "Bead-Blasting.webp",
+    localImage: "/cnc-milling/cnc-milling-bead-blasting.webp",
+    details: [
+      ["Compatible Materials", "Metals, selected plastics"],
+      ["Surface Roughness", "Ra 1.6–6.3 μm"],
+      ["Finish", "Uniform matte or satin"],
+    ],
+    description: "Reduces visible machining marks and prepares surfaces for subsequent finishing.",
+  },
+  {
+    id: "passivation", name: "Passivation", image: "laser-passivation.webp",
+    details: [
+      ["Compatible Materials", "Stainless steel"],
+      ["Finish", "Minimal visible change"],
+    ],
+    description: "Removes free iron contamination to support corrosion resistance.",
+  },
+  {
+    id: "electroplating", name: "Electroplating", image: "nickel-plating.webp",
+    details: [
+      ["Compatible Materials", "Steel, aluminum, brass and other compatible metals"],
+      ["Coating Options", "Nickel, chrome, zinc"],
+      ["Finish", "Matte, satin or glossy"],
+    ],
+    description: "Improves surface protection, wear resistance, and decorative appearance.",
+  },
+  {
+    id: "powder-coating", name: "Powder Coating", image: "powder-coating.webp",
+    details: [
+      ["Compatible Materials", "Aluminum, steel and other compatible metals"],
+      ["Finish", "Matte, satin, glossy or textured"],
+    ],
+    description: "Provides durable surface protection with customizable colors.",
+  },
+];
+
+const ADDITIONAL_ROWS = [
+  ["As Machined", "Metals, plastics", "1.6–3.2 for suitable metal parts", "Original machining texture"],
+  ["Polishing", "Metals, selected plastics", "0.1–0.8", "Smooth or mirror-like finish"],
+  ["Tumbling", "Small metal parts", "0.8–1.6", "Deburring and edge smoothing"],
+  ["Electropolishing", "Stainless steel, selected aluminum alloys", "0.2–0.8", "Smooth, bright surface"],
+  ["Chemical Conversion Coating (Alodine)", "Aluminum", "—", "Corrosion protection and electrical conductivity"],
+  ["Brushing", "Metals", "0.8–1.6", "Directional surface texture"],
+  ["Black Oxide", "Steel", "—", "Dark finish and corrosion protection with sealing"],
+  ["Heat Treatment", "Steel, aluminum", "—", "Hardening, tempering or aging"],
+  ["Painting", "Compatible metals, plastics", "—", "Decorative and protective coating"],
+  ["PVD Coating", "Compatible metals", "—", "Wear resistance and functional or decorative finishes"],
+];
 
 export function CMMSurfaceFinishes() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{ padding: "104px 0 112px", background: "#34312F" }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
-            <EditableText path="finishes.heading" defaultValue={DEFAULTS.heading} />
-            <span className="service-title-accent">
-              <EditableText path="finishes.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
-            </span>
-            <EditableText path="finishes.headingSuffix" defaultValue={DEFAULTS.headingSuffix} />
+    <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="text-left md:text-center">
+          <h2 className="service-section-title text-white">
+            <span className="service-title-accent">Surface Finishes</span> for CNC Milled Parts
           </h2>
-          <p className="mx-auto w-[80%]" style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
-            <EditableText path="finishes.subheading" defaultValue={DEFAULTS.subheading} />{" "}
-            <Link
-              href="/surface-finishing"
-              className="body-text-link body-text-link--dark"
-            >
-              Learn more.
-            </Link>
+          <p className="service-section-copy section-intro-copy mt-6">
+            <EditableText
+              path="finishes.millingIntroduction"
+              defaultValue="Select surface finishes to meet your protection, wear resistance, appearance, and functional requirements."
+              multiline
+            />
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{ gap: "32px", marginTop: "72px" }}>
-          {DEFAULTS.finishes.map((finish, index) => (
-            <motion.div
-              key={finish.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="group overflow-hidden transition-all duration-300 hover:-translate-y-1"
-              style={{
-                background: "#1A1A1A",
-                borderRadius: "12px",
-                border: "2px solid rgba(208,153,71,0.35)",
-                boxShadow: "0 14px 36px rgba(0,0,0,0.45)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.border = "3px solid #D09947";
-                e.currentTarget.style.boxShadow = "0 0 50px rgba(208,153,71,0.7), 0 14px 36px rgba(0,0,0,0.45)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.border = "2px solid rgba(208,153,71,0.35)";
-                e.currentTarget.style.boxShadow = "0 14px 36px rgba(0,0,0,0.45)";
-              }}
-            >
-              <div style={{ padding: "24px 24px 0 24px" }}>
-                <h3 style={{ fontSize: "20px", fontWeight: 800, color: "#FFFFFF", marginBottom: "20px" }}>
-                  <EditableText path={`finishes.items.${index}.name`} defaultValue={finish.name} />
-                </h3>
-                <div className="relative" style={{ width: "100%", height: "180px", marginBottom: "24px", borderRadius: "8px", overflow: "hidden" }}>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-[72px] lg:grid-cols-3">
+          {FINISHES.map(({ id, name, image, localImage, details, description }, index) => {
+            const path = `finishes.millingProcesses.${id}`;
+            const remoteImage = `${IMAGE_BASE}${image}`;
+
+            return (
+              <motion.article
+                key={id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="group flex flex-col overflow-hidden rounded-xl border-2 border-[#D09947]/35 bg-[#1A1A1A] p-6 shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D09947] hover:shadow-[0_0_50px_rgba(208,153,71,0.7),0_14px_36px_rgba(0,0,0,0.45)]"
+              >
+                <h3 className="section-card-title mb-5"><EditableText path={`${path}.name`} defaultValue={name} /></h3>
+                <div className="relative mb-6 h-[180px] overflow-hidden rounded-lg">
                   <EditableImage
-                    path={`finishes.items.${index}.image`}
-                    defaultSrc={finish.image}
-                    alt={finish.name}
+                    path={`${path}.image`}
+                    defaultSrc={localImage ?? remoteImage}
+                    retiredSources={localImage ? [remoteImage] : undefined}
+                    alt={id === "electroplating" ? "Nickel-plated metal part" : name}
                     fill
+                    sizes="(min-width: 1200px) 310px, (min-width: 1024px) 29vw, (min-width: 768px) 42vw, 100vw"
                     className="object-cover"
                   />
                 </div>
-                <div className="flex justify-between" style={{ marginBottom: "20px" }}>
-                  <div>
-                    <p style={{ fontSize: "14px", fontWeight: 700, color: "#EEC569", marginBottom: "4px" }}>Finish</p>
-                    <p style={{ fontSize: "16px", fontWeight: 600, color: "#FFFFFF" }}>
-                      <EditableText path={`finishes.items.${index}.finish`} defaultValue={finish.finish} />
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p style={{ fontSize: "14px", fontWeight: 700, color: "#EEC569", marginBottom: "4px" }}>Lead Time Impact</p>
-                    <p style={{ fontSize: "16px", fontWeight: 600, color: "#FFFFFF" }}>
-                      <EditableText path={`finishes.items.${index}.leadTime`} defaultValue={finish.leadTime} />
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div style={{ padding: "16px 24px 24px 24px" }}>
-                <p style={{ fontSize: "14px", color: "#C5C6C9", marginBottom: "8px" }}>
-                  Compatible Materials: <EditableText path={`finishes.items.${index}.compatibleMaterials`} defaultValue={finish.compatibleMaterials} />
+                <dl className="section-card-copy mb-5 space-y-2.5">
+                  {details.map(([label, value], detailIndex) => (
+                    <div key={label}>
+                      <dt className="inline font-bold text-[#EEC569]">{label}:</dt>{" "}
+                      <dd className="inline"><EditableText path={`${path}.details.${detailIndex}`} defaultValue={value} /></dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="section-card-copy mt-auto border-t border-white/10 pt-4">
+                  <EditableText path={`${path}.description`} defaultValue={description} multiline />
                 </p>
-                <p style={{ fontSize: "14px", lineHeight: 1.6, color: "#FFFFFF", textAlign: "left" }}>
-                  <EditableText path={`finishes.items.${index}.description`} defaultValue={finish.description} multiline />
-                </p>
-              </div>
-            </motion.div>
-          ))}
+              </motion.article>
+            );
+          })}
+        </div>
+
+        <div className="mt-12">
+          <h3 className="service-subsection-title text-white">Additional Surface Finishing &amp; Post-Processing Options</h3>
+          <details className="group mt-4">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded py-2 text-sm font-semibold text-[#EEC569] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EEC569] [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">View Additional Finishing Options</span>
+              <span className="hidden group-open:inline">Hide Additional Finishing Options</span>
+              <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <ServiceTable
+              columns={[
+                { header: "Process", width: "24%" },
+                { header: "Compatible Materials", width: "25%" },
+                { header: "Reference Ra (μm)", width: "18%" },
+                { header: "Key Benefits", width: "33%" },
+              ]}
+              rows={ADDITIONAL_ROWS}
+              caption="Additional surface finishing and post-processing options for CNC milled parts"
+              variant="standard"
+              headerCase="uppercase"
+              className="mt-4"
+            />
+          </details>
+          <p className="section-support-copy mt-5">
+            <EditableText
+              path="finishes.millingReferenceNote"
+              defaultValue="Surface roughness and coating thickness values are references. Standard as-machined surface roughness is Ra 3.2 μm for metals and Ra 3.2–6.4 μm for plastics unless otherwise specified."
+              multiline
+            />
+          </p>
+          <div className="mt-6 flex justify-center">
+            <Link href="/surface-finishing" className="body-text-link body-text-link--dark group inline-flex items-center gap-2">
+              <span>Explore All Surface Finishing Services</span>
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

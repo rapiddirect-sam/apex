@@ -14,9 +14,16 @@ const DEFAULTS = {
   secondaryCta: "Get CNC Milling Quote",
 };
 
-export function CMMCTA({ contentDefaults }: { contentDefaults?: Partial<typeof DEFAULTS> } = {}) {
+export function CMMCTA({
+  contentDefaults,
+  contentPath = "cta",
+}: {
+  contentDefaults?: Partial<typeof DEFAULTS>;
+  contentPath?: string;
+} = {}) {
   const { isEditMode } = useCMS();
   const defaults = { ...DEFAULTS, ...contentDefaults };
+  const isMillingFinal = contentPath === "cta.millingFinal";
 
   return (
     <section className="relative overflow-hidden" style={{ padding: "120px 0" }}>
@@ -47,16 +54,16 @@ export function CMMCTA({ contentDefaults }: { contentDefaults?: Partial<typeof D
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto w-[80%] text-center"
+          className={isMillingFinal ? "mx-auto w-full text-center md:w-[85%] lg:w-[80%]" : "mx-auto w-[80%] text-center"}
         >
           <h2
-            className="text-white text-center"
-            style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "18px" }}
+            className={isMillingFinal ? "service-section-title mb-[18px] text-center text-white" : "text-center text-white"}
+            style={isMillingFinal ? undefined : { fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "18px" }}
           >
-            <EditableText path="cta.heading" defaultValue={defaults.heading} />
+            <EditableText path={`${contentPath}.heading`} defaultValue={defaults.heading} />
           </h2>
           <p className="text-center" style={{ fontSize: "18px", lineHeight: 1.6, color: "#C5C6C9", marginBottom: "36px" }}>
-            <EditableText path="cta.description" defaultValue={defaults.description} multiline />
+            <EditableText path={`${contentPath}.description`} defaultValue={defaults.description} multiline />
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
@@ -64,7 +71,7 @@ export function CMMCTA({ contentDefaults }: { contentDefaults?: Partial<typeof D
               href="https://app.apexbatch.com/"
               className="cta-primary group"
             >
-              <EditableText path="cta.primaryCta" defaultValue={defaults.primaryCta} />
+              <EditableText path={`${contentPath}.primaryCta`} defaultValue={defaults.primaryCta} />
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
@@ -72,11 +79,25 @@ export function CMMCTA({ contentDefaults }: { contentDefaults?: Partial<typeof D
               rel="nofollow"
               className="cta-secondary"
             >
-              <EditableText path="cta.secondaryCta" defaultValue={defaults.secondaryCta} />
+              <EditableText path={`${contentPath}.secondaryCta`} defaultValue={defaults.secondaryCta} />
             </Link>
           </div>
         </motion.div>
       </div>
     </section>
+  );
+}
+
+export function MillingFinalCTA() {
+  return (
+    <CMMCTA
+      contentPath="cta.millingFinal"
+      contentDefaults={{
+        heading: "Ready to Manufacture Your CNC Milled Parts?",
+        description: "Get engineering-reviewed pricing and practical manufacturing recommendations through our custom CNC milling services.",
+        primaryCta: "Request a Production Quote",
+        secondaryCta: "Contact Our Team",
+      }}
+    />
   );
 }

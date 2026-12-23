@@ -6,31 +6,29 @@ import { ArrowRight } from "lucide-react";
 import { EditableText } from "@/components/cms";
 
 const DEFAULTS = {
-  heading: "From CAD File to",
-  headingHighlight: " Part",
-  subheading:
-    "ApexBatch provides custom CNC milling services from engineering review and production planning to machining, finishing, inspection, and repeat batch delivery.",
+  heading: "How Our Online ",
+  headingHighlight: "CNC Milling Service Works",
   ctaText: "Start Your Project",
   steps: [
     {
       number: "01",
-      title: "Upload CAD file",
-      description: "Send your CAD files, drawings, material, quantity, and finish requirements.",
+      title: "Upload Your Design",
+      description: "Submit your CAD files, drawings, material requirements, quantities, and finishing specifications.",
     },
     {
       number: "02",
-      title: "Engineering Review",
-      description: "We review manufacturability, tolerance risks, materials, and provide a detailed quote.",
+      title: "Engineering Review & Quotation",
+      description: "Receive engineering feedback, a detailed quotation, and a proposed manufacturing schedule.",
     },
     {
       number: "03",
-      title: "CNC Milling & Finishing",
-      description: "Parts are CNC milled and finished based on geometry, material, and application needs.",
+      title: "Machining & Production",
+      description: "Approve the manufacturing specifications before your parts enter production.",
     },
     {
       number: "04",
       title: "Inspection & Delivery",
-      description: "Critical dimensions and finish quality are checked before packaging and delivery.",
+      description: "Receive finished components with the agreed quality documentation.",
     },
   ],
 };
@@ -38,9 +36,8 @@ const DEFAULTS = {
 export function CMMProcess() {
   return (
     <section
-      className="relative overflow-hidden"
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
       style={{
-        padding: "112px 0 120px",
         background: `radial-gradient(60% 50% at 50% 0%, rgba(249,235,188,0.08), rgba(0,0,0,0) 65%), #000000`,
       }}
     >
@@ -49,18 +46,15 @@ export function CMMProcess() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
+          className="text-left md:text-center"
           style={{ marginBottom: "64px" }}
         >
           <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
-            <EditableText path="process.heading" defaultValue={DEFAULTS.heading} />
+            <EditableText path="process.onlineHeading" defaultValue={DEFAULTS.heading} />
             <span className="service-title-accent">
-              <EditableText path="process.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
+              <EditableText path="process.onlineHeadingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-          <p className="mx-auto w-[80%]" style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
-            <EditableText path="process.subheading" defaultValue={DEFAULTS.subheading} />
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ gap: "24px" }}>
@@ -88,13 +82,13 @@ export function CMMProcess() {
                   marginBottom: "16px",
                 }}
               >
-                <EditableText path={`process.steps.${index}.number`} defaultValue={step.number} />
+                <EditableText path={`process.onlineSteps.${index}.number`} defaultValue={step.number} />
               </div>
               <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#D09947", marginBottom: "12px" }}>
-                <EditableText path={`process.steps.${index}.title`} defaultValue={step.title} />
+                <EditableText path={`process.onlineSteps.${index}.title`} defaultValue={step.title} />
               </h3>
               <p style={{ fontSize: "15px", lineHeight: 1.65, color: "#C5C6C9" }}>
-                <EditableText path={`process.steps.${index}.description`} defaultValue={step.description} multiline />
+                <EditableText path={`process.onlineSteps.${index}.description`} defaultValue={step.description} multiline />
               </p>
               {index < DEFAULTS.steps.length - 1 && (
                 <div

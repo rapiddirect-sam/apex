@@ -4,148 +4,98 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
 
-const DEFAULTS = {
-  heading: "Our ",
-  headingHighlight: "CNC Milling",
-  headingSuffix: " Capabilities",
-  subheading: "Choose the right CNC milling service based on part geometry, tolerance requirements, setup complexity, and production volume. ApexBatch supports custom CNC milling parts from simple plates and brackets to multi-sided and complex components.",
-  services: [
-    {
-      title: "3-Axis CNC Milling",
-      description:
-        "Cost-effective milling for flat surfaces, pockets, slots, holes, and simple prismatic parts. Ideal for brackets, plates, housings, fixtures, and general precision components.",
-      specs: ["Simple Geometries", "Repeatable Quality", "Cost-Effective Milling"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/3-cnc-milling-machining-service.webp",
-      ctaText: "Start Your Project",
-    },
-    {
-      title: "4-Axis CNC Milling",
-      description:
-        "Multi-sided milling with fewer setups, better positional accuracy, and improved production efficiency. Suitable for parts with angled features, radial holes, or features on multiple faces.",
-      specs: ["Fewer Setups", "Better Alignment", "Multi-Side Features"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/cnc-turning.webp",
-      ctaText: "Start Your Project",
-    },
-    {
-      title: "5-Axis CNC Milling",
-      description:
-        "Advanced milling for complex geometries, tight positional requirements, and high-value precision parts. Suitable for aerospace brackets, medical device components, automation parts, and lightweight structures.",
-      specs: ["Complex Contours", "Tight Positioning", "Fewer Setups"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/2-cnc-machining-production-workshop-2.webp",
-      ctaText: "Start Your Project",
-    },
-  ],
-};
+const SERVICES = [
+  {
+    title: "3-Axis CNC Milling",
+    description: "Cost-effective machining for accessible features and straightforward part geometries.",
+    specs: ["Plates, brackets, housings and fixtures", "Large-format structural components", "Flat surfaces, pockets, slots and holes"],
+    image: "/cnc-milling/3-axis-cnc-milling-machine.webp",
+  },
+  {
+    title: "4-Axis CNC Milling",
+    description: "Rotary positioning reduces manual repositioning and improves alignment between related features.",
+    specs: ["Multi-sided components", "Radial hole patterns", "Angled and circumferential features"],
+    image: "/cnc-milling/4-axis-cnc-milling.webp",
+  },
+  {
+    title: "5-Axis CNC Milling",
+    description: "Our 5-axis CNC milling service provides greater tool access for intricate geometries while reducing the need for multiple setups.",
+    specs: ["Impellers and contoured components", "Complex lightweight structures", "Difficult-to-access machining features"],
+    image: "/cnc-milling/5-axis-cnc-milling.webp",
+  },
+];
 
 export function CMMServices() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "104px 0 56px",
-        background: "#34312F",
-      }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
+    <section className="relative overflow-hidden bg-[#34312F] py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-right"
+          className="service-section-title text-left text-white md:text-center"
         >
-          <h2
-            className="service-section-title text-white"
-            style={{
-              fontSize: "46px",
-              fontWeight: 700,
-              letterSpacing: "-0.015em",
-            }}
-          >
-            <EditableText path="services.heading" defaultValue={DEFAULTS.heading} />
-            <span className="service-title-accent">
-              <EditableText path="services.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
-            </span>
-            <EditableText path="services.headingSuffix" defaultValue={DEFAULTS.headingSuffix} />
-          </h2>
-          <p
-            className="ml-auto w-[80%]"
-            style={{
-              fontSize: "18px",
-              lineHeight: 1.6,
-              color: "#7A7A7C",
-              marginTop: "18px",
-            }}
-          >
-            <EditableText path="services.subheading" defaultValue={DEFAULTS.subheading} />
-            {" "}Read our guide to{" "}
-            <Link href="/blog/what-is-cnc-milling" className="body-text-link body-text-link--dark">
-              how CNC milling works
-            </Link>.
-          </p>
-        </motion.div>
+          <EditableText path="services.capabilitiesHeading" defaultValue="3-, 4- and 5-Axis " />
+          <span className="service-title-accent">
+            <EditableText path="services.capabilitiesHighlight" defaultValue="CNC Milling Capabilities" />
+          </span>
+        </motion.h2>
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-3"
-          style={{ gap: "24px", marginTop: "72px" }}
-        >
-          {DEFAULTS.services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group h-full flex flex-col"
-              style={{ background: "#1A1A1A", overflow: "hidden" }}
-            >
-              <div className="relative overflow-hidden" style={{ height: "220px" }}>
-                <EditableImage
-                  path={`services.items.${index}.image`}
-                  defaultSrc={service.image}
-                  alt={service.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col" style={{ padding: "24px" }}>
-                <h3 style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF", marginBottom: "16px" }}>
-                  <EditableText path={`services.items.${index}.title`} defaultValue={service.title} />
-                </h3>
-                <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#C5C6C9", marginBottom: "24px", flex: 1 }}>
-                  <EditableText path={`services.items.${index}.description`} defaultValue={service.description} multiline />
-                </p>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {service.specs.map((spec, specIndex) => (
-                    <li key={spec} style={{ display: "flex", alignItems: "center", gap: "12px", color: "#C5C6C9", fontSize: "16px", marginBottom: "8px" }}>
-                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#D09947", flexShrink: 0 }} />
-                      <EditableText path={`services.items.${index}.specs.${specIndex}`} defaultValue={spec} />
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="https://app.apexbatch.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-6 border transition-colors duration-200 hover:bg-[#E8C97A] hover:text-[#1A1A1A]"
-                  style={{
-                    padding: "12px 22px",
-                    background: "transparent",
-                    borderColor: "#E8C97A",
-                    color: "#E8C97A",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    textDecoration: "none",
-                  }}
-                >
-                  <EditableText
-                    path={`services.items.${index}.ctaText`}
-                    defaultValue={service.ctaText}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-[72px]">
+          {SERVICES.map((service, index) => {
+            const contentPath = `services.axisCapabilities.${index}`;
+
+            return (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="flex h-full flex-col overflow-hidden bg-[#1A1A1A]"
+              >
+                <div className="relative h-[220px] overflow-hidden">
+                  <EditableImage
+                    path={`${contentPath}.image`}
+                    defaultSrc={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(min-width: 1200px) 368px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
                   />
-                </a>
-              </div>
-            </motion.div>
-          ))}
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="section-card-title mb-4">
+                    <EditableText path={`${contentPath}.title`} defaultValue={service.title} />
+                  </h3>
+                  <p className="section-card-copy mb-5">
+                    <EditableText path={`${contentPath}.description`} defaultValue={service.description} multiline />
+                  </p>
+                  <ul className="section-card-copy space-y-2">
+                    {service.specs.map((spec, specIndex) => (
+                      <li key={spec} className="flex items-baseline gap-3">
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#D09947]" />
+                        <EditableText path={`${contentPath}.specs.${specIndex}`} defaultValue={spec} />
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-6">
+                    <a href="https://app.apexbatch.com/" target="_blank" rel="noopener noreferrer" className="cta-primary">
+                      Request a Quote
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+
+        <p className="service-section-copy section-intro-copy mt-8 text-left md:text-center">
+          Not sure which CNC milling service suits your part?{" "}
+          <Link href="/contact" className="body-text-link body-text-link--dark">Get engineering advice</Link>
+          {" or learn "}
+          <Link href="/blog/what-is-cnc-milling" className="body-text-link body-text-link--dark">how CNC milling works</Link>.
+        </p>
       </div>
     </section>
   );

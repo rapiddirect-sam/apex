@@ -39,7 +39,7 @@ export function SMFacility() {
   return (
     <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="service-section-title text-white">
               <EditableText path="facility.heading" defaultValue={DEFAULTS.heading} />
@@ -63,7 +63,7 @@ export function SMFacility() {
             className="grid grid-cols-2 gap-3 sm:gap-4"
           >
             {DEFAULTS.images.map((image, index) => (
-              <div key={image.src} className={`relative min-h-[150px] overflow-hidden md:min-h-[220px] lg:min-h-[150px] ${image.className}`}>
+              <div key={image.src} className={`relative min-h-[150px] overflow-hidden rounded-xl md:min-h-[220px] lg:min-h-[150px] ${image.className}`}>
                 <StaticImage
                   path={`facility.images.${index}`}
                   defaultSrc={image.src}

@@ -35,8 +35,8 @@ export const DEFAULT_PAGE_META: Record<string, { title: string; description: str
     description: "Custom CNC machining service for metal and engineering plastic parts. 3-, 4- and 5-axis milling, precision turning, 100+ materials and free DFM review. Request a quote.",
   },
   "/cnc-milling": {
-    title: "CNC Milling Services - ApexBatch Precision Manufacturing",
-    description: "Professional CNC milling services for precision metal and plastic parts. 3-axis and 5-axis milling with tight tolerances for aerospace, automotive, medical, and more.",
+    title: "Custom CNC Milling Services | 3, 4 & 5-Axis | ApexBatch",
+    description: "Custom CNC milling for metal and plastic parts, with large-format machining, tolerances down to ±0.01 mm on critical features, and free DFM review.",
   },
   "/cnc-turning": {
     title: "CNC Turning Services - ApexBatch Precision Manufacturing",

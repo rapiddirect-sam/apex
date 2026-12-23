@@ -20,15 +20,13 @@ function createLogoPlaceholder(label: string): string {
 }
 
 const DEFAULTS = {
-  eyebrow: "CNC Milling for Low-to-Mid Volume Production",
-  titlePrefix: "",
+  titlePrefix: "Custom ",
   titleHighlight: "CNC Milling Services",
-  titleSuffix: " for Custom Metal and Plastic Parts",
   description:
-    "Upload your CAD files and drawings online for free DFM feedback, tolerance review, and a detailed CNC milling quote within 24 hours. ApexBatch supports 3-axis, 4-axis, and 5-axis CNC milling for custom CNC milled parts, with standard tolerances to ±0.05 mm and selected tight tolerances reviewed down to ±0.01 mm.",
+    "Our custom CNC milling services cover everything from large industrial plates and precision housings to complex contoured components. With 3-, 4- and 5-axis machining capabilities in China, we manufacture metal and plastic parts with intricate pockets, multi-sided features, and precise mounting interfaces.",
   heroImage: CNC_MILLING_HERO_DEFAULT_SRC,
-  ctaPrimary: "Start Your Project",
-  ctaSecondary: "Get Production Quote",
+  ctaPrimary: "Request a CNC Milling Quote",
+  ctaSecondary: "Contact Our Engineers",
   certifications: ["ISO 9001:2015", "ISO 13485:2016", "ISO 14001:2015"],
   logos: [
     { alt: "Stryker", src: createLogoPlaceholder("stryker") },
@@ -39,10 +37,10 @@ const DEFAULTS = {
     { alt: "Festo", src: createLogoPlaceholder("FESTO") },
   ],
   metrics: [
-    { value: "Free DFM Feedback", label: "Optimize your design before production" },
-    { value: "\u00B10.005 mm", label: "Applicable Precision Features" },
-    { value: "100+ Materials Available", label: "Metals & plastics supported" },
-    { value: "98% On-Time Delivery", label: "Reliable global fulfillment" },
+    { id: "millingLength", value: "6,000 mm", label: "Maximum Milling Length" },
+    { id: "precisionTolerance", value: "±0.01 mm", label: "Precision Tolerance Capability" },
+    { id: "equipment", value: "350+", label: "CNC Machines & Machining Equipment" },
+    { id: "delivery", value: "98%", label: "On-Time Delivery" },
   ],
 };
 
@@ -90,12 +88,6 @@ export function CMMHero() {
       >
         <div className="w-full pt-14 pb-5 lg:pt-16 lg:pb-4">
           <div className="max-w-[920px]">
-            <div className="inline-flex items-center px-3 py-1.5 border border-[#D09947]/35 rounded-md mb-5 bg-black/35">
-              <span className="text-[#D09947] text-[10px] font-semibold tracking-[0.2em]">
-                <EditableText path="hero.eyebrow" defaultValue={DEFAULTS.eyebrow} />
-              </span>
-            </div>
-
             <h1
               className="text-[#F5F5F5] font-extrabold tracking-tight leading-[1.08]"
               style={{
@@ -104,30 +96,17 @@ export function CMMHero() {
                 maxWidth: "920px",
               }}
             >
-              <EditableText path="hero.titlePrefix" defaultValue={DEFAULTS.titlePrefix} />
+              <EditableText path="hero.millingTitlePrefix" defaultValue={DEFAULTS.titlePrefix} />
               <span className="text-[#E7C56F]">
                 <EditableText
-                  path="hero.titleHighlight"
+                  path="hero.millingTitleHighlight"
                   defaultValue={DEFAULTS.titleHighlight}
                 />
               </span>
-              <EditableText path="hero.titleSuffix" defaultValue={DEFAULTS.titleSuffix} />
             </h1>
 
-            <p
-              className="text-[#DDD5C6]"
-              style={{
-                fontSize: "18px",
-                lineHeight: 1.55,
-                marginBottom: "22px",
-                maxWidth: "860px",
-              }}
-            >
-              <EditableText
-                path="hero.description"
-                defaultValue={DEFAULTS.description}
-                multiline
-              />
+            <p className="mb-[22px] max-w-[860px] text-[18px] leading-[1.55] text-[#DDD5C6]">
+              <EditableText path="hero.millingDescription" defaultValue={DEFAULTS.description} multiline />
             </p>
 
             <div className="flex flex-wrap items-center gap-6 mb-7 text-[13px] text-[#ECECEC]">
@@ -167,7 +146,7 @@ export function CMMHero() {
                 className="text-[#1A1A1A] font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] flex items-center gap-2 group shadow-[0_8px_22px_rgba(238,197,105,0.4)]"
                 style={{ background: "linear-gradient(90deg, #D8AC4E 0%, #F1DB9A 100%)" }}
               >
-                <EditableText path="hero.ctaPrimary" defaultValue={DEFAULTS.ctaPrimary} />
+                <EditableText path="hero.millingQuoteCta" defaultValue={DEFAULTS.ctaPrimary} />
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -175,7 +154,7 @@ export function CMMHero() {
                 rel="nofollow"
                 className="border border-[#D6B56E]/40 hover:border-[#D6B56E] bg-[#1A1A1A]/72 text-white font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
               >
-                <EditableText path="hero.ctaSecondary" defaultValue={DEFAULTS.ctaSecondary} />
+                <EditableText path="hero.engineerContactCta" defaultValue={DEFAULTS.ctaSecondary} />
               </Link>
             </div>
 
@@ -254,13 +233,13 @@ export function CMMHero() {
         >
           <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 py-5">
-              {DEFAULTS.metrics.map((item, index) => (
-                <div key={index} className="text-center">
+              {DEFAULTS.metrics.map((item) => (
+                <div key={item.id} className="text-center">
                   <div className="text-[#D7AE5A] text-[16px] md:text-[18px] font-semibold leading-snug">
-                    <EditableText path={`hero.metrics.${index}.value`} defaultValue={item.value} />
+                    <EditableText path={`hero.millingMetrics.${item.id}.value`} defaultValue={item.value} />
                   </div>
                   <div className="text-[#D8D8D8] text-[11px] mt-1 leading-relaxed">
-                    <EditableText path={`hero.metrics.${index}.label`} defaultValue={item.label} />
+                    <EditableText path={`hero.millingMetrics.${item.id}.label`} defaultValue={item.label} />
                   </div>
                 </div>
               ))}

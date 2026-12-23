@@ -2,202 +2,79 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { EditableText } from "@/components/cms";
+import { EditableImage, EditableText } from "@/components/cms";
+import { ServiceTable } from "@/components/ui/ServiceTable";
 
-const DEFAULTS = {
-  heading: "Design",
-  headingHighlight: " Guidelines",
-  headingSuffix: " for CNC Milling",
-  subheadingBefore:
-    "Small design details such as internal radii, threaded holes, wall thickness, engraving, and hole depth can affect CNC milling cost, tolerance stability, and production risk. ApexBatch, as a ",
-  subheadingAfter:
-    " manufacturer, reviews CAD files and drawings before production to identify manufacturability issues early.",
-  guidelinesData: [
-    {
-      element: "Internal Corner Radius",
-      recommended: "≥ 0.5 mm",
-    },
-    {
-      element: "Threaded Holes (\u00D81.5\u20135 mm)",
-      recommended: "M1.6\u2013M5, depth \u2264 2 \u00D7 diameter",
-    },
-    {
-      element: "Threaded Holes (≥ \u00D8 5 mm)",
-      recommended: "M6 or larger; blind or through holes available",
-    },
-    {
-      element: "Text / Engraving",
-      recommended: "Text height ≥ 1 mm, depth ≤ 0.5 mm",
-    },
-    {
-      element: "Hole Design",
-      recommended: "Hole diameter ≥ wall thickness; stepped holes recommended for deep holes",
-    },
-    {
-      element: "Wall Thickness",
-      recommended: "Metals ≥ 0.5 mm; plastics ≥ 1 mm",
-    },
-  ],
-};
+const GUIDELINES = [
+  ["Internal corner radius", "R ≥ 0.5 mm where practical", "Better tool access"],
+  ["Metal wall thickness", "≥ 0.5 mm", "Reduced vibration and distortion"],
+  ["Plastic wall thickness", "≥ 1 mm", "Improved dimensional stability"],
+  ["Small threaded features", "M1.6–M5; thread depth up to 2 × nominal diameter as a starting point", "Easier thread machining"],
+  ["Larger threaded features", "M6 and above; blind or through holes", "Flexible thread configurations"],
+  ["Hole design", "Hole diameter ≥ local material thickness where practical", "Easier drilling"],
+  ["Deep holes", "Consider stepped geometry where function permits", "Reduced machining difficulty"],
+  ["Pocket design", "Avoid deep, narrow pockets where possible", "Reduced tool deflection"],
+  ["Engraving", "Text height ≥ 1 mm; depth ≤ 0.5 mm", "Improved legibility"],
+  ["Tolerances", "Reserve tight tolerances for functional features", "Lower machining and inspection costs"],
+];
 
 export function CMMDesignGuidelines() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "112px 0 120px",
-        background: `
-          radial-gradient(
-            60% 50% at 50% 0%,
-            rgba(249,235,188,0.08),
-            rgba(0,0,0,0) 65%
-          ),
-          #000000
-        `,
-      }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
+    <section className="relative overflow-hidden bg-[#34312F] py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
-          style={{ marginBottom: "48px" }}
+          className="service-section-title text-left text-white md:text-center"
         >
-          <h2
-            className="service-section-title text-white"
-            style={{
-              fontSize: "46px",
-              fontWeight: 700,
-              letterSpacing: "-0.015em",
-              marginBottom: "18px",
-            }}
-          >
-            <EditableText path="designGuidelines.heading" defaultValue={DEFAULTS.heading} />
-            <span className="service-title-accent">
-              <EditableText path="designGuidelines.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
-            </span>
-            <EditableText path="designGuidelines.headingSuffix" defaultValue={DEFAULTS.headingSuffix} />
-          </h2>
-          <p
-            className="mx-auto w-[80%]"
-            style={{
-              fontSize: "18px",
-              lineHeight: 1.6,
-              color: "#7A7A7C",
-              marginTop: "18px",
-            }}
-          >
-            <EditableText path="designGuidelines.subheadingBefore" defaultValue={DEFAULTS.subheadingBefore} multiline />
-            <Link
-              href="/cnc-machining"
-              className="body-text-link body-text-link--dark"
-            >
-              CNC machining
-            </Link>
-            <EditableText path="designGuidelines.subheadingAfter" defaultValue={DEFAULTS.subheadingAfter} multiline />
-          </p>
-        </motion.div>
+          <EditableText path="designGuidelines.millingHeading" defaultValue="CNC Milling Design Guidelines for " />
+          <span className="service-title-accent">
+            <EditableText path="designGuidelines.millingHeadingHighlight" defaultValue="Cost-Efficient Production" />
+          </span>
+        </motion.h2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="overflow-x-auto overscroll-x-contain pb-2"
-          style={{ WebkitOverflowScrolling: "touch" }}
-        >
-          <div
-            style={{
-              borderRadius: "16px",
-              border: "2px solid #7F4D0F",
-              boxShadow: "inset 0 0 0 1px rgba(208,153,71,0.15), 0 24px 48px rgba(0,0,0,0.6)",
-              overflow: "hidden",
-              minWidth: "680px",
-            }}
-          >
-            <table className="w-full" style={{ borderCollapse: "collapse", minWidth: "680px" }}>
-              <thead>
-                <tr>
-                  {["Design Element", "Recommended Value"].map((label) => (
-                    <th
-                      key={label}
-                      style={{
-                        background: "rgba(208,153,71,0.15)",
-                        borderBottom: "1px solid rgba(208,153,71,0.3)",
-                        padding: "20px 28px",
-                        textAlign: "center",
-                        color: "#EEC569",
-                        fontWeight: 700,
-                        fontSize: "20px",
-                      }}
-                    >
-                      {label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {DEFAULTS.guidelinesData.map((row, index) => (
-                  <tr
-                    key={index}
-                    style={{
-                      background: index % 2 === 0 ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.04)",
-                    }}
-                  >
-                    <td
-                      style={{
-                        borderBottom:
-                          index < DEFAULTS.guidelinesData.length - 1
-                            ? "1px solid rgba(255,255,255,0.08)"
-                            : "none",
-                        padding: "18px 28px",
-                        textAlign: "center",
-                        color: "#FFFFFF",
-                        fontWeight: 700,
-                        fontSize: "16px",
-                      }}
-                    >
-                      <EditableText path={`designGuidelines.data.${index}.element`} defaultValue={row.element} />
-                    </td>
-                    <td
-                      style={{
-                        borderBottom:
-                          index < DEFAULTS.guidelinesData.length - 1
-                            ? "1px solid rgba(255,255,255,0.08)"
-                            : "none",
-                        padding: "18px 28px",
-                        textAlign: "center",
-                        color: "#FFFFFF",
-                        fontWeight: 700,
-                        fontSize: "16px",
-                      }}
-                    >
-                      <EditableText path={`designGuidelines.data.${index}.recommended`} defaultValue={row.recommended} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <ServiceTable
+          columns={[
+            { header: "Design Feature", width: "24%" },
+            { header: "Recommended Guideline", width: "48%" },
+            { header: "Manufacturing Benefit", width: "28%" },
+          ]}
+          rows={GUIDELINES.map((row, rowIndex) => row.map((cell, columnIndex) => (
+            <EditableText key={columnIndex} path={`designGuidelines.millingRows.${rowIndex}.${columnIndex}`} defaultValue={cell} />
+          )))}
+          caption="CNC milling design guidelines and manufacturing benefits"
+          variant="standard"
+          className="mt-8"
+        />
+
+        <div className="mt-12 grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
+            <EditableImage
+              path="designGuidelines.dfmImage"
+              defaultSrc="/cnc-milling/apexbatch-complimentary-engineering-dfm-review.webp"
+              alt="ApexBatch engineer reviewing a CNC part design on screen"
+              fill
+              sizes="(min-width: 1200px) 552px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex justify-center"
-          style={{ marginTop: "48px" }}
-        >
-          <Link
-            href="https://app.apexbatch.com/"
-            rel="nofollow"
-            className="inline-flex items-center gap-2 bg-[#D09947] hover:bg-[#EEC569] text-[#000000] font-semibold py-4 px-8 rounded text-sm transition-all uppercase tracking-wider group"
-          >
-            Start Your Project
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </motion.div>
+          <div>
+            <p className="section-card-title">
+              <EditableText path="designGuidelines.dfmHeading" defaultValue="Complimentary DFM Review" />
+            </p>
+            <p className="service-section-copy mt-4">
+              <EditableText
+                path="designGuidelines.dfmDescription"
+                defaultValue="Get practical engineering recommendations to identify manufacturing risks, simplify machining operations, and reduce unnecessary costs without compromising part functionality."
+                multiline
+              />
+            </p>
+            <Link href="https://app.apexbatch.com/" rel="nofollow" className="cta-primary mt-6">
+              Request Your Free DFM Review
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,19 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { Home3Header } from "@/components/home3/layout/Home3Header";
 import { Home3Footer } from "@/components/home3/layout/Home3Footer";
 import { CMMHero } from "@/components/cnc-milling/CMMHero";
+import { CMMMaterials } from "@/components/cnc-milling/CMMMaterials";
 import { CMSProvider } from "@/contexts/CMSContext";
 import { CMSPageToolbar } from "@/components/cms/CMSPageToolbar";
-import { scheduleIdleTask } from "@/lib/scheduleIdleTask";
 
 const CMMServices = dynamic(() =>
   import("@/components/cnc-milling/CMMServices").then((m) => ({ default: m.CMMServices }))
 );
-const CMMSolutions = dynamic(() =>
-  import("@/components/cnc-milling/CMMSolutions").then((m) => ({ default: m.CMMSolutions }))
+const CMMProduction = dynamic(() =>
+  import("@/components/cnc-milling/CMMProduction").then((m) => ({ default: m.CMMProduction }))
 );
 const CMMParts = dynamic(() =>
   import("@/components/cnc-milling/CMMParts").then((m) => ({ default: m.CMMParts }))
@@ -21,8 +20,8 @@ const CMMParts = dynamic(() =>
 const CMMTolerance = dynamic(() =>
   import("@/components/cnc-milling/CMMTolerance").then((m) => ({ default: m.CMMTolerance }))
 );
-const CMMWhyChoose = dynamic(() =>
-  import("@/components/cnc-milling/CMMWhyChoose").then((m) => ({ default: m.CMMWhyChoose }))
+const CMMQuality = dynamic(() =>
+  import("@/components/cnc-milling/CMMQuality").then((m) => ({ default: m.CMMQuality }))
 );
 const CMMFacilities = dynamic(() =>
   import("@/components/cnc-milling/CMMFacilities").then((m) => ({ default: m.CMMFacilities }))
@@ -33,17 +32,14 @@ const CMMProcess = dynamic(() =>
 const CMMFAQ = dynamic(() =>
   import("@/components/cnc-milling/CMMFAQ").then((m) => ({ default: m.CMMFAQ }))
 );
-const CMMMaterials = dynamic(() =>
-  import("@/components/cnc-milling/CMMMaterials").then((m) => ({ default: m.CMMMaterials }))
-);
 const CMMSurfaceFinishes = dynamic(() =>
   import("@/components/cnc-milling/CMMSurfaceFinishes").then((m) => ({ default: m.CMMSurfaceFinishes }))
 );
 const CMMDesignGuidelines = dynamic(() =>
   import("@/components/cnc-milling/CMMDesignGuidelines").then((m) => ({ default: m.CMMDesignGuidelines }))
 );
-const CMMCTA = dynamic(() =>
-  import("@/components/cnc-milling/CMMCTA").then((m) => ({ default: m.CMMCTA }))
+const MillingFinalCTA = dynamic(() =>
+  import("@/components/cnc-milling/CMMCTA").then((m) => ({ default: m.MillingFinalCTA }))
 );
 
 interface CMMillingPageClientProps {
@@ -52,25 +48,6 @@ interface CMMillingPageClientProps {
 }
 
 export function CMMillingPageClient({ initialContent, initialVersion }: CMMillingPageClientProps) {
-  const [isMobile, setIsMobile] = useState(false);
-  const [phase, setPhase] = useState<0 | 1 | 2>(2);
-
-  useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 1023px)").matches;
-    setIsMobile(mobile);
-    if (!mobile) {
-      setPhase(2);
-      return;
-    }
-    setPhase(0);
-    const cancelFirst = scheduleIdleTask(() => setPhase(1), 1200);
-    const cancelSecond = scheduleIdleTask(() => setPhase(2), 2800);
-    return () => {
-      cancelFirst();
-      cancelSecond();
-    };
-  }, []);
-
   return (
     <CMSProvider
       pageSlug="/cnc-milling"
@@ -78,28 +55,20 @@ export function CMMillingPageClient({ initialContent, initialVersion }: CMMillin
       initialVersion={initialVersion}
     >
       <Home3Header />
-      <main>
+      <main className="cnc-milling-page">
         <CMMHero />
-        {!isMobile || phase >= 1 ? (
-          <>
-            <CMMServices />
-            <CMMSolutions />
-            <CMMTolerance />
-            <CMMParts />
-            <CMMFacilities />
-            <CMMMaterials />
-            <CMMSurfaceFinishes />
-            <CMMDesignGuidelines />
-          </>
-        ) : null}
-        {!isMobile || phase >= 2 ? (
-          <>
-            <CMMWhyChoose />
-            <CMMProcess />
-            <CMMFAQ />
-            <CMMCTA />
-          </>
-        ) : null}
+        <CMMServices />
+        <CMMTolerance />
+        <CMMFacilities />
+        <CMMParts />
+        <CMMMaterials />
+        <CMMSurfaceFinishes />
+        <CMMDesignGuidelines />
+        <CMMQuality />
+        <CMMProduction />
+        <CMMProcess />
+        <CMMFAQ />
+        <MillingFinalCTA />
       </main>
       <Home3Footer />
       <CMSPageToolbar />

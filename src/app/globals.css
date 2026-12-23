@@ -703,7 +703,7 @@ a[href="/contact"][class*="border"][class*="uppercase"]:hover {
 }
 
 @media (max-width: 767px) {
-  .cnc-machining-page .section-intro-copy {
+  :is(.cnc-machining-page, .cnc-milling-page) .section-intro-copy {
     max-width: 100%;
     margin-inline: 0;
     text-align: left;

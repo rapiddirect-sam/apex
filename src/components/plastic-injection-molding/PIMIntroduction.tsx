@@ -65,7 +65,13 @@ export function PIMIntroduction() {
                   />
                 </p>
                 <p>
-                  <EditableText path="plasticInjectionIntroduction.explorationPrefix" defaultValue={DEFAULTS.explorationPrefix} />
+                  <EditableText
+                    path="plasticInjectionIntroduction.serviceExplorationPrefix"
+                    defaultValue={DEFAULTS.explorationPrefix}
+                    linkText="insert molding"
+                    linkHref="/blog/what-is-insert-molding-process"
+                    linkClassName="body-text-link body-text-link--dark"
+                  />
                   <Link href="/injection-molding" className="body-text-link body-text-link--dark">
                     <EditableText path="plasticInjectionIntroduction.explorationLink" defaultValue={DEFAULTS.explorationLink} />
                   </Link>.
