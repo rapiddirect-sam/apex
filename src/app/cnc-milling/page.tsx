@@ -4,6 +4,19 @@ import { getPageContent } from "@/lib/pageContent";
 import { CNC_MILLING_HERO_DEFAULT_SRC, CNC_MILLING_HERO_RETIRED_SOURCES } from "@/lib/heroImageDefaults";
 import { resolveHeroImageSource } from "@/lib/heroImageSource";
 import { DEFAULT_PAGE_META } from "@/types/pageMeta";
+import { CMMHero } from "@/components/cnc-milling/CMMHero";
+import { CMMServices } from "@/components/cnc-milling/CMMServices";
+import { CMMTolerance } from "@/components/cnc-milling/CMMTolerance";
+import { CMMFacilities } from "@/components/cnc-milling/CMMFacilities";
+import { CMMParts } from "@/components/cnc-milling/CMMParts";
+import { CMMMaterials } from "@/components/cnc-milling/CMMMaterials";
+import { CMMSurfaceFinishes } from "@/components/cnc-milling/CMMSurfaceFinishes";
+import { CMMDesignGuidelines } from "@/components/cnc-milling/CMMDesignGuidelines";
+import { CMMQuality } from "@/components/cnc-milling/CMMQuality";
+import { CMMProduction } from "@/components/cnc-milling/CMMProduction";
+import { CMMProcess } from "@/components/cnc-milling/CMMProcess";
+import { CMMFAQ } from "@/components/cnc-milling/CMMFAQ";
+import { MillingFinalCTA } from "@/components/cnc-milling/CMMCTA";
 import { CMMillingPageClient } from "./CMMillingPageClient";
 
 const LEGACY_TITLES = [
@@ -57,9 +70,22 @@ export default async function CNCMillingPage() {
   const { content, version } = await getPageContent("/cnc-milling");
 
   return (
-    <CMMillingPageClient
-      initialContent={content}
-      initialVersion={version}
-    />
+    <CMMillingPageClient initialContent={content} initialVersion={version}>
+      <main className="cnc-milling-page">
+        <CMMHero />
+        <CMMServices />
+        <CMMTolerance />
+        <CMMFacilities />
+        <CMMParts />
+        <CMMMaterials />
+        <CMMSurfaceFinishes />
+        <CMMDesignGuidelines />
+        <CMMQuality />
+        <CMMProduction />
+        <CMMProcess />
+        <CMMFAQ />
+        <MillingFinalCTA />
+      </main>
+    </CMMillingPageClient>
   );
 }

@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { EditableImage, EditableText } from "@/components/cms";
 import { ServiceTable, type ServiceTableColumn } from "@/components/ui/ServiceTable";
 
@@ -42,10 +39,7 @@ function editableRows(rows: string[][], path: string) {
 export function CMMTolerance() {
   return (
     <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+      <div
         className="mx-auto max-w-[1200px] px-6"
       >
         <h2 className="service-section-title text-white">
@@ -94,7 +88,7 @@ export function CMMTolerance() {
             multiline
           />
         </p>
-      </motion.div>
+      </div>
     </section>
   );
 }

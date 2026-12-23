@@ -1,8 +1,6 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { ManufacturingResourceCarousel } from "@/components/about/AboutManufacturingHub";
+import { ManufacturingResourceCarousel } from "@/components/about/ManufacturingResourceCarousel";
 
 const QUALITY_CONTENT = {
   headingPrefix: "Quality Control for ",

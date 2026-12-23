@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { EditableImage, EditableText } from "@/components/cms";
@@ -95,17 +92,13 @@ export function CMMSurfaceFinishes() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-[72px] lg:grid-cols-3">
-          {FINISHES.map(({ id, name, image, localImage, details, description }, index) => {
+          {FINISHES.map(({ id, name, image, localImage, details, description }) => {
             const path = `finishes.millingProcesses.${id}`;
             const remoteImage = `${IMAGE_BASE}${image}`;
 
             return (
-              <motion.article
+              <article
                 key={id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
                 className="group flex flex-col overflow-hidden rounded-xl border-2 border-[#D09947]/35 bg-[#1A1A1A] p-6 shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D09947] hover:shadow-[0_0_50px_rgba(208,153,71,0.7),0_14px_36px_rgba(0,0,0,0.45)]"
               >
                 <h3 className="section-card-title mb-5"><EditableText path={`${path}.name`} defaultValue={name} /></h3>
@@ -131,7 +124,7 @@ export function CMMSurfaceFinishes() {
                 <p className="section-card-copy mt-auto border-t border-white/10 pt-4">
                   <EditableText path={`${path}.description`} defaultValue={description} multiline />
                 </p>
-              </motion.article>
+              </article>
             );
           })}
         </div>

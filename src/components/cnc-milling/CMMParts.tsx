@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
@@ -54,29 +51,22 @@ export function CMMParts() {
   return (
     <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1200px] px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <h2
           className="service-section-title mb-10 text-left text-white md:mb-16 md:text-center"
         >
           <EditableText path="parts.industrialHeading" defaultValue="Custom CNC Milled Parts for " />
           <span className="service-title-accent">
             <EditableText path="parts.industrialHeadingHighlight" defaultValue="Industrial Applications" />
           </span>
-        </motion.h2>
+        </h2>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {PARTS.map((part, index) => {
+          {PARTS.map((part) => {
             const path = `parts.industrialApplications.${part.id}`;
 
             return (
-              <motion.article
+              <article
                 key={part.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="group flex flex-col overflow-hidden rounded-[18px] border-2 border-[#D09947]/35 shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D09947] hover:shadow-[0_0_50px_rgba(208,153,71,0.7),0_14px_36px_rgba(0,0,0,0.45)]"
                 style={{ background: "radial-gradient(60% 50% at 50% 0%, rgba(249,235,188,0.08), rgba(0,0,0,0) 65%), #0D0D0D" }}
               >
@@ -103,7 +93,7 @@ export function CMMParts() {
                     <EditableText path={`${path}.focus`} defaultValue={part.focus} />
                   </p>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

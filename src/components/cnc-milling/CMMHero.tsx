@@ -151,6 +151,7 @@ export function CMMHero() {
               </Link>
               <Link
                 href="/contact"
+                prefetch={false}
                 rel="nofollow"
                 className="border border-[#D6B56E]/40 hover:border-[#D6B56E] bg-[#1A1A1A]/72 text-white font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
               >

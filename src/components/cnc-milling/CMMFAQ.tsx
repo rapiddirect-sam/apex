@@ -1,5 +1,3 @@
-"use client";
-
 import { ServiceFaq } from "@/components/ui/ServiceFaq";
 
 const FAQ_ITEMS = [

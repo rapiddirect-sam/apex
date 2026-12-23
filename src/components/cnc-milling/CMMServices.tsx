@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
 
@@ -29,29 +26,22 @@ export function CMMServices() {
   return (
     <section className="relative overflow-hidden bg-[#34312F] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1200px] px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <h2
           className="service-section-title text-left text-white md:text-center"
         >
           <EditableText path="services.capabilitiesHeading" defaultValue="3-, 4- and 5-Axis " />
           <span className="service-title-accent">
             <EditableText path="services.capabilitiesHighlight" defaultValue="CNC Milling Capabilities" />
           </span>
-        </motion.h2>
+        </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-[72px]">
           {SERVICES.map((service, index) => {
             const contentPath = `services.axisCapabilities.${index}`;
 
             return (
-              <motion.div
+              <div
                 key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="flex h-full flex-col overflow-hidden bg-[#1A1A1A]"
               >
                 <div className="relative h-[220px] overflow-hidden">
@@ -85,7 +75,7 @@ export function CMMServices() {
                     </a>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

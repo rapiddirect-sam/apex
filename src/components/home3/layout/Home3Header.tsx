@@ -89,12 +89,14 @@ function DropdownMenu({
   onOpen,
   onClose,
   onToggle,
+  prefetchLinks,
 }: {
   item: NavItem;
   isOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
   onToggle: () => void;
+  prefetchLinks?: boolean;
 }) {
   const isMegaMenu = Boolean(item.columns);
 
@@ -146,6 +148,7 @@ function DropdownMenu({
                   {column.href ? (
                     <Link
                       href={column.href}
+                      prefetch={prefetchLinks}
                       className="group mb-4 flex items-center gap-2 transition-opacity hover:opacity-90"
                     >
                       <span className="h-4 w-[3px] flex-shrink-0 rounded-sm bg-[#D09947]" />
@@ -167,6 +170,7 @@ function DropdownMenu({
                       <Link
                         key={link.href}
                         href={link.href}
+                        prefetch={prefetchLinks}
                         className="py-1.5 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
                       >
                         {link.label}
@@ -182,6 +186,7 @@ function DropdownMenu({
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={prefetchLinks}
                   className="block px-5 py-3 text-sm font-medium text-white/80 transition-all hover:bg-white/5 hover:text-[#EEC569]"
                 >
                   {link.label}
@@ -194,7 +199,7 @@ function DropdownMenu({
     </div>
   );
 }
-export function Home3Header() {
+export function Home3Header({ prefetchLinks }: { prefetchLinks?: boolean } = {}) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
@@ -250,7 +255,7 @@ export function Home3Header() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center flex-shrink-0">
+          <Link href="/" prefetch={prefetchLinks} className="flex items-center flex-shrink-0">
             <Image
               src={getImageUrl("apexbatch-logo2.png")}
               alt="Apex Batch"
@@ -269,6 +274,7 @@ export function Home3Header() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={prefetchLinks}
                   rel={item.href === "/contact" ? "nofollow" : undefined}
                   className="relative text-[#000000]/80 hover:text-[#000000] transition-all text-[15px] font-medium py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#7F4D0F] after:transition-all hover:after:w-full"
                 >
@@ -282,6 +288,7 @@ export function Home3Header() {
                   onOpen={() => openDesktopDropdown(item.label)}
                   onClose={scheduleDropdownClose}
                   onToggle={() => toggleDesktopDropdown(item.label)}
+                  prefetchLinks={prefetchLinks}
                 />
               )
             )}
@@ -344,6 +351,7 @@ export function Home3Header() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={prefetchLinks}
                   rel={item.href === "/contact" ? "nofollow" : undefined}
                   className="flex items-center justify-between text-white hover:text-[#EEC569] transition-colors text-lg font-medium py-4 border-b border-white/10"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -387,6 +395,7 @@ export function Home3Header() {
                             {column.href ? (
                               <Link
                                 href={column.href}
+                                prefetch={prefetchLinks}
                                 className="block py-2 text-sm font-bold uppercase tracking-[0.06em] text-[#EEC569]"
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
@@ -402,6 +411,7 @@ export function Home3Header() {
                                 <Link
                                   key={link.href}
                                   href={link.href}
+                                  prefetch={prefetchLinks}
                                   className="py-2 text-base text-white/70 transition-colors hover:text-white"
                                   onClick={() => setIsMobileMenuOpen(false)}
                                 >
@@ -415,6 +425,7 @@ export function Home3Header() {
                           <Link
                             key={link.href}
                             href={link.href}
+                            prefetch={prefetchLinks}
                             className="py-2 text-base text-white/70 transition-colors hover:text-[#EEC569]"
                             onClick={() => setIsMobileMenuOpen(false)}
                           >

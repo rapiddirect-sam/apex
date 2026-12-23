@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Home3Header } from "@/components/home3/layout/Home3Header";
 import { Home3Footer } from "@/components/home3/layout/Home3Footer";
 import { CNCHero } from "@/components/cnc/CNCHero";
@@ -41,6 +42,7 @@ export function AluminumCNCPageClient({ initialContent, initialVersion }: Alumin
         <AluminumRFQ />
         <AluminumFAQ />
         <CMMCTA
+          animation={motion.div}
           contentDefaults={{
             heading: "Ready to Start Your Aluminum CNC Project?",
             description: "Have an aluminum part to manufacture? Send us your drawings for an engineering review and quote.",

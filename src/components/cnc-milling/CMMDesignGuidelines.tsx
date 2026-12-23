@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { EditableImage, EditableText } from "@/components/cms";
 import { ServiceTable } from "@/components/ui/ServiceTable";
@@ -22,17 +19,14 @@ export function CMMDesignGuidelines() {
   return (
     <section className="relative overflow-hidden bg-[#34312F] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1200px] px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <h2
           className="service-section-title text-left text-white md:text-center"
         >
           <EditableText path="designGuidelines.millingHeading" defaultValue="CNC Milling Design Guidelines for " />
           <span className="service-title-accent">
             <EditableText path="designGuidelines.millingHeadingHighlight" defaultValue="Cost-Efficient Production" />
           </span>
-        </motion.h2>
+        </h2>
 
         <ServiceTable
           columns={[

@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EditableImage, EditableText } from "@/components/cms";
@@ -46,12 +43,8 @@ export function CMMFacilities() {
         <div className="mt-10">
           <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {STATS.map(({ value, label }, index) => (
-              <motion.div
+              <div
                 key={label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="flex min-h-[132px] flex-col items-center justify-center rounded-xl border border-[#D09947]/30 bg-gradient-to-b from-white/[0.06] to-white/[0.02] px-4 py-5 text-center"
               >
                 <dt className="order-2 mt-2 text-xs uppercase tracking-[0.05em] text-[#A9A19A]">
@@ -60,7 +53,7 @@ export function CMMFacilities() {
                 <dd className="order-1 text-[28px] font-bold leading-[1.1] text-[#D09947]">
                   <EditableText path={`facilities.capacityStats.${index}.value`} defaultValue={value} />
                 </dd>
-              </motion.div>
+              </div>
             ))}
           </dl>
         </div>

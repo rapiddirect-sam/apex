@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EditableText, EditableImage } from "@/components/cms";
@@ -17,13 +16,16 @@ const DEFAULTS = {
 export function CMMCTA({
   contentDefaults,
   contentPath = "cta",
+  animation,
 }: {
   contentDefaults?: Partial<typeof DEFAULTS>;
   contentPath?: string;
+  animation?: typeof import("framer-motion").motion.div;
 } = {}) {
   const { isEditMode } = useCMS();
   const defaults = { ...DEFAULTS, ...contentDefaults };
   const isMillingFinal = contentPath === "cta.millingFinal";
+  const Container = animation ?? "div";
 
   return (
     <section className="relative overflow-hidden" style={{ padding: "120px 0" }}>
@@ -50,10 +52,8 @@ export function CMMCTA({
             : ""
         }`}
       >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <Container
+          {...(animation && { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } })}
           className={isMillingFinal ? "mx-auto w-full text-center md:w-[85%] lg:w-[80%]" : "mx-auto w-[80%] text-center"}
         >
           <h2
@@ -82,7 +82,7 @@ export function CMMCTA({
               <EditableText path={`${contentPath}.secondaryCta`} defaultValue={defaults.secondaryCta} />
             </Link>
           </div>
-        </motion.div>
+        </Container>
       </div>
     </section>
   );

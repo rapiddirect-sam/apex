@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EditableText } from "@/components/cms";
@@ -42,10 +39,7 @@ export function CMMProcess() {
       }}
     >
       <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <div
           className="text-left md:text-center"
           style={{ marginBottom: "64px" }}
         >
@@ -55,16 +49,12 @@ export function CMMProcess() {
               <EditableText path="process.onlineHeadingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ gap: "24px" }}>
           {DEFAULTS.steps.map((step, index) => (
-            <motion.div
+            <div
               key={step.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="relative transition-all duration-300 hover:-translate-y-1"
               style={{
                 background: "linear-gradient(to bottom, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
@@ -96,14 +86,11 @@ export function CMMProcess() {
                   style={{ background: "linear-gradient(to right, #D09947, transparent)" }}
                 />
               )}
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <div
           className="flex justify-center"
           style={{ marginTop: "48px" }}
         >
@@ -114,7 +101,7 @@ export function CMMProcess() {
             <EditableText path="process.ctaText" defaultValue={DEFAULTS.ctaText} />
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
