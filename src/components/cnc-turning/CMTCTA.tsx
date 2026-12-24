@@ -8,17 +8,17 @@ import { useCMS } from "@/contexts/CMSContext";
 
 const DEFAULTS = {
   backgroundImage: "/quality/apexbatch-cnc-machining-workshop-with-operators.webp",
-  heading: "Ready to Start Your CNC Turning Project?",
-  description: "Upload your CAD files and drawings. ApexBatch will review your geometry, material, tolerance, surface finish, and production requirements before providing a detailed quote.",
-  primaryCta: "Upload CAD Files",
-  secondaryCta: "Get CNC Turning Quote",
+  heading: "Ready to Manufacture Your CNC Turned Parts?",
+  description: "Get engineering-reviewed pricing and practical manufacturing recommendations through our custom CNC turning services.",
+  primaryCta: "Request a Production Quote",
+  secondaryCta: "Contact Our Team",
 };
 
 export function CMTCTA() {
   const { isEditMode } = useCMS();
 
   return (
-    <section className="relative overflow-hidden" style={{ padding: "120px 0" }}>
+    <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
       <div className={`absolute inset-0${isEditMode ? " z-[1]" : ""}`}>
         <EditableImage
           path="cta.backgroundImage"
@@ -46,16 +46,13 @@ export function CMTCTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto w-[80%] text-center"
+          className="mx-auto w-full text-center md:w-[85%] lg:w-[80%]"
         >
-          <h2
-            className="text-white text-center"
-            style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "18px" }}
-          >
-            <EditableText path="cta.heading" defaultValue={DEFAULTS.heading} />
+          <h2 className="service-section-title mb-[18px] text-center text-white">
+            <EditableText path="cta.turningFinal.heading" defaultValue={DEFAULTS.heading} />
           </h2>
           <p className="text-center" style={{ fontSize: "18px", lineHeight: 1.6, color: "#C5C6C9", marginBottom: "36px" }}>
-            <EditableText path="cta.description" defaultValue={DEFAULTS.description} multiline />
+            <EditableText path="cta.turningFinal.description" defaultValue={DEFAULTS.description} multiline />
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
@@ -63,7 +60,7 @@ export function CMTCTA() {
               href="https://app.apexbatch.com/"
               className="cta-primary group"
             >
-              <EditableText path="cta.primaryCta" defaultValue={DEFAULTS.primaryCta} />
+              <EditableText path="cta.turningFinal.primaryCta" defaultValue={DEFAULTS.primaryCta} />
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
@@ -71,7 +68,7 @@ export function CMTCTA() {
               rel="nofollow"
               className="cta-secondary"
             >
-              <EditableText path="cta.secondaryCta" defaultValue={DEFAULTS.secondaryCta} />
+              <EditableText path="cta.turningFinal.secondaryCta" defaultValue={DEFAULTS.secondaryCta} />
             </Link>
           </div>
         </motion.div>

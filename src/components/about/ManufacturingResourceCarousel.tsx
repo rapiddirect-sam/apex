@@ -28,6 +28,7 @@ interface ResourceCarouselProps {
   itemLabel: string;
   cardHeading?: "h3" | "h4";
   fitContent?: boolean;
+  cardSize?: "compact" | "standard";
   footer?: ReactNode;
   animation?: Pick<typeof import("framer-motion").motion, "div" | "p">;
 }
@@ -38,14 +39,17 @@ function WorkshopCard({
   heading: Heading,
   isActive,
   fitContent,
+  cardSize,
 }: {
   workshop: ResourceCard;
   path: string;
   heading: "h3" | "h4" | "p";
   isActive: boolean;
   fitContent: boolean;
+  cardSize: "compact" | "standard";
 }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const isCompact = cardSize === "compact";
   const { supportingImage, supportingImageAlt, additionalSupportingImage, additionalSupportingImageAlt } = workshop;
   const imageViews = [
     {
@@ -75,7 +79,7 @@ function WorkshopCard({
 
   return (
     <article
-      className={`group h-full overflow-hidden rounded-2xl bg-[#111111]${fitContent ? " mx-auto flex max-w-[460px] flex-col" : ""}`}
+      className={`group h-full overflow-hidden rounded-2xl bg-[#111111]${fitContent ? " flex flex-col" : ""}${isCompact ? " mx-auto max-w-[460px]" : ""}`}
       style={{
         border: isActive
           ? "2px solid #D09947"
@@ -86,14 +90,18 @@ function WorkshopCard({
       }}
     >
       <div
-        className={`relative shrink-0 overflow-hidden ${fitContent ? "aspect-[3/2]" : "h-[260px] sm:h-[300px]"}`}
+        className={`relative shrink-0 overflow-hidden ${isCompact ? "aspect-[3/2]" : "h-[260px] sm:h-[300px]"}`}
       >
         <EditableImage
           path={displayedView.path}
           defaultSrc={displayedView.src}
           alt={displayedView.alt}
           fill
-          sizes={fitContent ? "(min-width: 960px) 460px, (min-width: 768px) 52vw, (min-width: 508px) 460px, 100vw" : "(max-width: 767px) 84vw, 52vw"}
+          sizes={isCompact
+            ? "(min-width: 960px) 460px, (min-width: 768px) 52vw, (min-width: 508px) 460px, 100vw"
+            : fitContent
+              ? "(min-width: 1200px) 600px, (min-width: 768px) 52vw, calc(100vw - 48px)"
+              : "(max-width: 767px) 84vw, 52vw"}
           className={fitContent ? `object-cover${workshop.imageAlignTop ? " object-top" : ""}` : "object-cover transition-transform duration-500 group-hover:scale-[1.03]"}
         />
         {imageViews.length > 1 ? (
@@ -132,7 +140,7 @@ function WorkshopCard({
           </div>
         ) : null}
       </div>
-      <div className={fitContent ? "min-h-[144px] flex-1 p-5" : "min-h-[178px] p-5 sm:p-6"}>
+      <div className={`${isCompact ? "min-h-[144px] p-5" : "min-h-[178px] p-5 sm:p-6"}${fitContent ? " flex-1" : ""}`}>
         <Heading className="section-card-title section-card-title--accent">
           <EditableText
             path={`${path}.title`}
@@ -165,6 +173,7 @@ export function ManufacturingResourceCarousel({
   itemLabel,
   cardHeading = "h3",
   fitContent = false,
+  cardSize = fitContent ? "compact" : "standard",
   footer,
   animation,
 }: ResourceCarouselProps) {
@@ -290,7 +299,7 @@ export function ManufacturingResourceCarousel({
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <WorkshopCard workshop={content.workshops[activeIndex]} path={`${contentPath}.workshops.${activeIndex}`} heading={fitContent ? "p" : cardHeading} fitContent={fitContent} isActive />
+            <WorkshopCard workshop={content.workshops[activeIndex]} path={`${contentPath}.workshops.${activeIndex}`} heading={fitContent ? "p" : cardHeading} fitContent={fitContent} cardSize={cardSize} isActive />
 
             <div className="mt-5 flex items-center justify-center gap-3">
               <button
@@ -403,7 +412,7 @@ export function ManufacturingResourceCarousel({
                         isActive || isAdjacent ? "auto" : "none",
                     }}
                   >
-                    <WorkshopCard workshop={workshop} path={`${contentPath}.workshops.${index}`} heading={isDuplicate ? "p" : cardHeading} fitContent={fitContent} isActive={isActive} />
+                    <WorkshopCard workshop={workshop} path={`${contentPath}.workshops.${index}`} heading={isDuplicate ? "p" : cardHeading} fitContent={fitContent} cardSize={cardSize} isActive={isActive} />
                   </AnimatedDiv>
                 );
               })}

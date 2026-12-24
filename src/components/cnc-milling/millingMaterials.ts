@@ -1,14 +1,6 @@
-export interface MillingMaterial {
-  id: string;
-  name: string;
-  grades: string[];
-  properties: string;
-  applications: string;
-  image: string;
-  imageAlt?: string;
-}
+import type { MachiningMaterial } from "@/components/cnc/MachiningMaterials";
 
-export const MILLING_MATERIALS: Record<"metal" | "plastic", MillingMaterial[]> = {
+export const MILLING_MATERIALS: Record<"metal" | "plastic", MachiningMaterial[]> = {
   metal: [
     {
       id: "aluminum", name: "Aluminum",

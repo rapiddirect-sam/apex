@@ -582,6 +582,10 @@ html.cms-edit-mode a:has([data-editable-text]) {
 }
 
 /* Shared typography for standard page sections. Hero, timeline, data and CTA display type stay independent. */
+:root {
+  --cta-primary-gradient: linear-gradient(90deg, #D8AC4E 0%, #F1DB9A 100%);
+}
+
 .cta-primary,
 .cta-secondary,
 .cta-compact {
@@ -604,8 +608,27 @@ html.cms-edit-mode a:has([data-editable-text]) {
   border: 1px solid transparent;
   border-radius: 0.375rem;
   padding: 0.875rem 1.75rem;
-  background: linear-gradient(90deg, #D8AC4E 0%, #F1DB9A 100%);
+  background: var(--cta-primary-gradient);
   color: #1A1A1A;
+}
+
+.facility-stat-value {
+  color: #D8AC4E;
+}
+
+@supports (background-clip: text) {
+  .facility-stat-value {
+    background-image: var(--cta-primary-gradient);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .facility-stat-value {
+    background-image: none;
+    color: CanvasText;
+  }
 }
 
 .cta-secondary {
@@ -703,7 +726,7 @@ a[href="/contact"][class*="border"][class*="uppercase"]:hover {
 }
 
 @media (max-width: 767px) {
-  :is(.cnc-machining-page, .cnc-milling-page) .section-intro-copy {
+  :is(.cnc-machining-page, .cnc-milling-page, .cnc-turning-page) .section-intro-copy {
     max-width: 100%;
     margin-inline: 0;
     text-align: left;

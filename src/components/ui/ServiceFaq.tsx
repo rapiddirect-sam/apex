@@ -12,6 +12,7 @@ interface ServiceFaqProps {
   headingHighlightPath: string;
   idPrefix: string;
   itemsPath: string;
+  className?: string;
   items: {
     id: string;
     question: string;
@@ -20,7 +21,7 @@ interface ServiceFaqProps {
   }[];
 }
 
-export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefix, itemsPath, items }: ServiceFaqProps) {
+export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefix, itemsPath, items, className }: ServiceFaqProps) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -34,7 +35,7 @@ export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefi
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative overflow-hidden bg-[#34312F] py-20 lg:py-28">
+    <section className={cn("relative overflow-hidden bg-[#34312F] py-20 lg:py-28", className)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[minmax(280px,34fr)_minmax(0,66fr)] lg:gap-16">
         <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="lg:sticky lg:top-32 lg:self-start">
@@ -65,7 +66,7 @@ export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefi
                     </span>
                   </button>
                 </h3>
-                <div id={answerId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+                <div id={answerId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} inert={!isOpen} className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                   <div className="overflow-hidden">
                     <p className="whitespace-pre-line px-5 pb-7 text-[15px] leading-[1.7] text-white sm:px-6 sm:pr-16">
                       <EditableText

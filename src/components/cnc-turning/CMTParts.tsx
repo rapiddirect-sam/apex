@@ -1,161 +1,107 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { EditableImage, EditableText } from "@/components/cms";
 
-import { motion } from "framer-motion";
-import { EditableText, EditableImage } from "@/components/cms";
+const IMAGES = [
+  {
+    src: "/cnc-turning/apexbatch-cnc-turning-parts.webp",
+    alt: "ApexBatch CNC turned parts including sleeves, threaded shafts, and housings",
+  },
+  {
+    src: "/cnc-turning/medical-cnc-turning-parts.webp",
+    alt: "Precision turned shafts, sleeves, and threaded fittings for medical equipment",
+  },
+];
 
-const DEFAULTS = {
-  heading: "Representative ",
-  headingHighlight: "Turned Parts",
-  headingSuffix: " We Support",
-  subheading: "Representative CNC turned parts for aerospace, medical equipment, automotive, and precision industrial applications—built with material selection, tolerance control, surface finishing, and inspection support.",
-  parts: [
-    {
-      title: "Precision Shafts & Spindles",
-      description: "CNC turned shafts with tight diameter control, concentricity requirements, keyways, threads, and surface finish specifications for motion and power transmission applications.",
-      tags: ["Material: 4140 / 304 Stainless Steel", "Focus: Concentricity Control", "Process: 2-Axis Turning"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/cnc-turning.webp",
-    },
-    {
-      title: "Bushings & Sleeves",
-      description: "Turned bushings and sleeves with controlled ID/OD tolerances, chamfers, and finish requirements for assembly fit and wear resistance.",
-      tags: ["Material: Brass / Bronze / Steel", "Focus: Fit & Finish", "Process: 2-Axis / Live Tool"],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Medical-Device Housing.webp",
-    },
-    {
-      title: "Automotive & New Energy Components",
-      description:
-        "Custom turned bushings, shafts, threaded fittings, spacers, test fixture pins, and connector parts for automotive systems, EV equipment, and battery-related assemblies.",
-      tags: [
-        "Material: Aluminum / Steel / Stainless Steel / Brass",
-        "Focus: Repeatable Dimensions",
-        "Process: CNC Turning / Threading / Grooving",
-      ],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Automotive Sensor Mount.webp",
-    },
-    {
-      title: "Medical & Precision Device Components",
-      description:
-        "CNC turned guide pins, sleeves, spacers, fittings, and precision equipment components for diagnostic devices, medical automation systems, and precision instruments.",
-      tags: [
-        "Material: 316L Stainless Steel / PEEK / PTFE",
-        "Focus: Clean Geometry & Stable Fit",
-        "Process: Precision CNC Turning / Polishing",
-      ],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Medical-Device Housing.webp",
-    },
-    {
-      title: "Aerospace & UAV Equipment Components",
-      description:
-        "Lightweight CNC turned spacers, pins, sleeves, connector parts, and sensor-related components for UAV equipment, aerospace assemblies, and high-end mechanical systems.",
-      tags: [
-        "Material: 7075 / 6061 Aluminum / Titanium",
-        "Focus: Lightweight Precision",
-        "Process: CNC Turning / Turn-Milling",
-      ],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-UAV-structural components.webp",
-    },
-    {
-      title: "Semiconductor, Electronics & 3C Equipment Parts",
-      description:
-        "Small turned inserts, conductive spacers, insulating bushings, test fixture pins, standoffs, and compact connectors for electronics, semiconductor, and 3C automation equipment.",
-      tags: [
-        "Material: Brass / Copper / Aluminum / PTFE / PEEK",
-        "Focus: Compact Precision Features",
-        "Process: Small-Part CNC Turning / Drilling / Tapping",
-      ],
-      image: "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/4-Automotive Sensor Mount.webp",
-    },
-  ],
-};
+const APPLICATIONS = [
+  {
+    id: "industrialAutomation",
+    title: "Industrial Automation",
+    description: "Drive shafts, rollers, locating pins, and actuator components.",
+    focus: "Dimensional fit and alignment",
+  },
+  {
+    id: "robotics",
+    title: "Robotics & Motion Systems",
+    description: "Pivot shafts, joint pins, bearing sleeves, and coupling components.",
+    focus: "Rotational accuracy and smooth movement",
+  },
+  {
+    id: "automotive",
+    title: "Automotive & New Energy",
+    description: "Motor shafts, transmission components, fittings, and bushings.",
+    focus: "Mechanical performance and assembly fit",
+  },
+  {
+    id: "medical",
+    title: "Medical & Precision Equipment",
+    description: "Instrument fittings, precision adapters, sleeves, and device components.",
+    focus: "Controlled dimensions and documented quality",
+  },
+  {
+    id: "aerospace",
+    title: "Aerospace & UAV",
+    description: "Lightweight shafts, spacers, sensor housings, and threaded connectors.",
+    focus: "Strength-to-weight performance",
+  },
+  {
+    id: "electronics",
+    title: "Semiconductor & Electronics",
+    description: "Precision nozzles, standoffs, electrical contacts, and insulating components.",
+    focus: "Small-feature accuracy",
+  },
+];
 
 export function CMTParts() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{ padding: "112px 0 120px", background: "#34312F" }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-          style={{ marginBottom: "64px" }}
-        >
-          <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
-            <EditableText path="parts.heading" defaultValue={DEFAULTS.heading} />
-            <span className="service-title-accent">
-              <EditableText path="parts.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
-            </span>
-            <EditableText path="parts.headingSuffix" defaultValue={DEFAULTS.headingSuffix} />
-          </h2>
-          <p className="mx-auto w-[80%]" style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
-            <EditableText path="parts.subheading" defaultValue={DEFAULTS.subheading} />
-          </p>
-        </motion.div>
+    <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <h2 className="service-section-title text-left text-white md:text-center">
+          <EditableText path="parts.turningApplicationsHeading" defaultValue="Precision CNC Turned Parts for " />
+          <span className="service-title-accent">
+            <EditableText path="parts.turningApplicationsHighlight" defaultValue="Industrial Applications" />
+          </span>
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: "32px" }}>
-          {DEFAULTS.parts.map((part, index) => (
-            <motion.div
-              key={part.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group transition-all duration-300 hover:-translate-y-1"
-              style={{
-                background: `radial-gradient(60% 50% at 50% 0%, rgba(249,235,188,0.08), rgba(0,0,0,0) 65%), #0D0D0D`,
-                borderRadius: "18px",
-                border: "2px solid rgba(208,153,71,0.35)",
-                boxShadow: "0 14px 36px rgba(0,0,0,0.45)",
-                overflow: "hidden",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.border = "3px solid #D09947";
-                e.currentTarget.style.boxShadow = "0 0 50px rgba(208,153,71,0.7), 0 14px 36px rgba(0,0,0,0.45)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.border = "2px solid rgba(208,153,71,0.35)";
-                e.currentTarget.style.boxShadow = "0 14px 36px rgba(0,0,0,0.45)";
-              }}
-            >
-              <div className="relative overflow-hidden" style={{ height: "190px" }}>
-                <EditableImage
-                  path={`parts.items.${index}.image`}
-                  defaultSrc={part.image}
-                  alt={part.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.6))" }} />
-              </div>
-              <div style={{ padding: "24px" }}>
-                <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#FFFFFF", marginBottom: "10px" }}>
-                  <EditableText path={`parts.items.${index}.title`} defaultValue={part.title} />
-                </h3>
-                <p style={{ fontSize: "14px", lineHeight: 1.65, color: "#C5C6C9", marginBottom: "16px" }}>
-                  <EditableText path={`parts.items.${index}.description`} defaultValue={part.description} multiline />
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {part.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tag}
-                      style={{
-                        border: "1px solid rgba(238,197,105,0.5)",
-                        color: "#F5D89A",
-                        background: "transparent",
-                        fontSize: "13px",
-                        padding: "6px 10px",
-                        borderRadius: "999px",
-                      }}
-                    >
-                      <EditableText path={`parts.items.${index}.tags.${tagIndex}`} defaultValue={tag} />
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+        <div className="mx-auto mt-8 grid max-w-[920px] grid-cols-1 gap-6 md:grid-cols-2">
+          {IMAGES.map(({ src, alt }, index) => (
+            <div key={src} className="relative aspect-[3/2] min-w-0 overflow-hidden rounded-xl">
+              <EditableImage
+                path={`parts.turningApplicationImages.${index}`}
+                defaultSrc={src}
+                alt={alt}
+                fill
+                sizes="(min-width: 968px) 448px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 48px)"
+                className="object-cover"
+              />
+            </div>
           ))}
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {APPLICATIONS.map(({ id, title, description, focus }) => {
+            const path = `parts.turningApplications.${id}`;
+            return (
+              <article key={id} className="flex h-full flex-col rounded-[18px] border-2 border-[#D09947]/35 bg-[#0D0D0D] p-6 text-left">
+                <h3 className="section-card-title mb-2.5">
+                  <EditableText path={`${path}.title`} defaultValue={title} />
+                </h3>
+                <p className="section-card-copy mb-4">
+                  <EditableText path={`${path}.description`} defaultValue={description} multiline />
+                </p>
+                <p className="section-card-copy mt-auto">
+                  <strong className="font-bold text-[#EEC569]">Manufacturing Focus:</strong>{" "}
+                  <EditableText path={`${path}.focus`} defaultValue={focus} />
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="https://app.apexbatch.com/" className="cta-primary group">
+            <EditableText path="parts.turningApplicationsQuoteCta" defaultValue="Request a CNC Turning Quote" />
+            <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

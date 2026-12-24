@@ -139,8 +139,8 @@ export function AluminumCapabilities() {
             <div className="order-1 min-w-0 md:order-none">
               <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl sm:min-h-[320px] md:min-h-0">
                 <Image
-                  src="/aluminum-cnc-machining/apexbatch-aluminum-cnc-turning-machining-setup.webp"
-                  alt="ApexBatch aluminum CNC turning setup with an aluminum workpiece held in a chuck beside the tool turret"
+                  src="/aluminum-cnc-machining/apexbatch-aluminum-cnc-turning-machining-mill-turn-setup.avif"
+                  alt="ApexBatch aluminum CNC turning and mill-turn machining setup"
                   fill
                   sizes="(min-width: 1200px) 552px, (min-width: 768px) 50vw, 100vw"
                   className="object-cover"

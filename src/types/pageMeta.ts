@@ -39,8 +39,8 @@ export const DEFAULT_PAGE_META: Record<string, { title: string; description: str
     description: "Custom CNC milling for metal and plastic parts, with large-format machining, tolerances down to ±0.01 mm on critical features, and free DFM review.",
   },
   "/cnc-turning": {
-    title: "CNC Turning Services - ApexBatch Precision Manufacturing",
-    description: "Professional CNC turning and lathe services for cylindrical precision parts. 2-axis, live-tool, and Swiss-type turning with tight tolerances for aerospace, automotive, medical, and more.",
+    title: "Custom CNC Turning Services | Precision Turned Parts",
+    description: "Precision CNC turning services in China for custom metal and plastic parts. Up to Ø800 × 1,500 mm, ±0.01 mm tolerances, mill-turn and Swiss machining.",
   },
   "/aluminum-cnc-machining": {
     title: "Aluminum CNC Machining Services | Custom Aluminum Parts | ApexBatch",

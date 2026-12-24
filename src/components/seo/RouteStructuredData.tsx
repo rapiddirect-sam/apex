@@ -17,7 +17,6 @@ const IMAGES: Record<string, string> = {
   "/": "https://apex-batch-images.s3.us-east-1.amazonaws.com/home/1-homepage-banner.webp",
   "/cnc-machining": "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/1-custom-cnc-machining-services-banner.webp",
   "/cnc-milling": "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/1-custom-cnc-machining-services-banner.webp",
-  "/cnc-turning": "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/1-custom-cnc-machining-services-banner.webp",
   "/die-casting": `${SITE_URL}/die-casting/custom-die-cast-threaded-housings.avif`,
   "/injection-molding": `${SITE_URL}/injection-molding/injection-molding-services-custom-plastic-parts-housings-transparent-components.avif`,
   "/plastic-injection-molding": `${SITE_URL}/injection-molding/complex-injection-molded-plastic-parts-with-inserts.avif`,
@@ -56,12 +55,18 @@ function label(path: string) {
   return LABELS[path] || path.split("/").filter(Boolean).map((part) => part.replace(/-/g, " ").replace(/\b\w/g, (character) => character.toUpperCase())).join(" ");
 }
 
-export function RouteStructuredData() {
+export function RouteStructuredData({
+  primaryImage,
+}: {
+  primaryImage?: { pathname: string; src: string; alt: string };
+} = {}) {
   const pathname = usePathname();
   if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname === "/q4-announcement-preview") return null;
+  // CNC Turning supplies its resolved CMS image from the page.
+  if (primaryImage ? primaryImage.pathname !== pathname : pathname === "/cnc-turning") return null;
 
   const url = `${SITE_URL}${pathname === "/" ? "" : pathname}`;
-  const image = IMAGES[pathname];
+  const image = primaryImage?.src ?? IMAGES[pathname];
   const description = DESCRIPTIONS[pathname] || DESCRIPTION;
   const graph: Record<string, unknown>[] = [
     {
@@ -84,7 +89,7 @@ export function RouteStructuredData() {
       "@id": `${url}#primaryimage`,
       url: image,
       contentUrl: image,
-      caption: IMAGE_CAPTIONS[pathname] || label(pathname),
+      caption: primaryImage?.alt ?? (IMAGE_CAPTIONS[pathname] || label(pathname)),
       representativeOfPage: true,
     });
   }

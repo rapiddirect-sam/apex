@@ -6,30 +6,29 @@ import { ArrowRight } from "lucide-react";
 import { EditableText } from "@/components/cms";
 
 const DEFAULTS = {
-  heading: "From CAD File to",
-  headingHighlight: " Part",
-  subheading: "ApexBatch provides custom CNC turning services from engineering review and production planning to machining, finishing, inspection, and repeat batch delivery.",
+  heading: "How Our Online ",
+  headingHighlight: "CNC Turning Service Works",
   ctaText: "Start Your Project",
   steps: [
     {
       number: "01",
-      title: "Upload CAD file",
-      description: "Send your CAD files, drawings, material, quantity, and finish requirements.",
+      title: "Upload Your Design",
+      description: "Submit CAD files, dimensioned drawings, material requirements, quantities, and finishing specifications.",
     },
     {
       number: "02",
-      title: "Engineering Review",
-      description: "We review manufacturability, tolerance risks, materials, and provide a detailed quote.",
+      title: "Engineering Review & Quotation",
+      description: "Receive manufacturing feedback, pricing, and a proposed production schedule. Complete RFQs target a response within 24 hours.",
     },
     {
       number: "03",
-      title: "CNC Turning & Finishing",
-      description: "Parts are CNC turned and finished based on geometry, material, and application needs.",
+      title: "Production & Finishing",
+      description: "Approve the specifications and manufacturing schedule. Selected CNC machining projects can be completed in as little as 1–5 business days.",
     },
     {
       number: "04",
       title: "Inspection & Delivery",
-      description: "Critical dimensions and finish quality are checked before packaging and delivery.",
+      description: "Receive finished components with the agreed quality documentation.",
     },
   ],
 };
@@ -37,29 +36,21 @@ const DEFAULTS = {
 export function CMTProcess() {
   return (
     <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "112px 0 120px",
-        background: "#34312F",
-      }}
+      className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
-          style={{ marginBottom: "64px" }}
+          className="mb-10 text-left md:text-center lg:mb-16"
         >
-          <h2 className="service-section-title text-white" style={{ fontSize: "46px", fontWeight: 700, letterSpacing: "-0.015em" }}>
-            <EditableText path="process.heading" defaultValue={DEFAULTS.heading} />
+          <h2 className="service-section-title text-white">
+            <EditableText path="process.onlineHeading" defaultValue={DEFAULTS.heading} />
             <span className="service-title-accent">
-              <EditableText path="process.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
+              <EditableText path="process.onlineHeadingHighlight" defaultValue={DEFAULTS.headingHighlight} />
             </span>
           </h2>
-          <p className="mx-auto w-[80%]" style={{ fontSize: "18px", lineHeight: 1.6, color: "#7A7A7C", marginTop: "18px" }}>
-            <EditableText path="process.subheading" defaultValue={DEFAULTS.subheading} />
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ gap: "24px" }}>
@@ -72,7 +63,7 @@ export function CMTProcess() {
               transition={{ delay: index * 0.1 }}
               className="relative transition-all duration-300 hover:-translate-y-1"
               style={{
-                background: "#000000",
+                background: "#1A1918",
                 borderRadius: "16px",
                 padding: "28px",
                 border: "1px solid rgba(208,153,71,0.2)",
@@ -87,13 +78,13 @@ export function CMTProcess() {
                   marginBottom: "16px",
                 }}
               >
-                <EditableText path={`process.steps.${index}.number`} defaultValue={step.number} />
+                <EditableText path={`process.onlineSteps.${index}.number`} defaultValue={step.number} />
               </div>
               <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#D09947", marginBottom: "12px" }}>
-                <EditableText path={`process.steps.${index}.title`} defaultValue={step.title} />
+                <EditableText path={`process.onlineSteps.${index}.title`} defaultValue={step.title} />
               </h3>
               <p style={{ fontSize: "15px", lineHeight: 1.65, color: "#C5C6C9" }}>
-                <EditableText path={`process.steps.${index}.description`} defaultValue={step.description} multiline />
+                <EditableText path={`process.onlineSteps.${index}.description`} defaultValue={step.description} multiline />
               </p>
               {index < DEFAULTS.steps.length - 1 && (
                 <div
@@ -114,7 +105,7 @@ export function CMTProcess() {
         >
           <Link
             href="https://app.apexbatch.com/"
-            className="inline-flex items-center gap-2 bg-[#D09947] hover:bg-[#EEC569] text-[#000000] font-semibold py-4 px-8 rounded text-sm transition-all uppercase tracking-wider group"
+            className="cta-primary group"
           >
             <EditableText path="process.ctaText" defaultValue={DEFAULTS.ctaText} />
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
