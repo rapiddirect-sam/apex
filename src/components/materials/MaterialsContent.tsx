@@ -10,6 +10,7 @@ interface MaterialCard {
   name: string;
   subtitle: string;
   description: string;
+  descriptionLink?: { text: string; href: string };
   image: string;
 }
 
@@ -48,7 +49,11 @@ const SECTIONS: MaterialSection[] = [
         name: "Aluminum Alloys",
         subtitle: "Lightweight Non-Ferrous Metal (6061/7075/5052/2024)",
         description:
-          "Aluminum CNC machining is widely used for lightweight, high-precision parts. Aluminum offers good strength, machinability, and heat dissipation.",
+          "Aluminum CNC machining is widely used for lightweight, high-precision parts. Aluminum offers good machinability and heat dissipation, while 6061 and 7075 aluminum differ in strength, corrosion resistance, and cost.",
+        descriptionLink: {
+          text: "6061 and 7075 aluminum",
+          href: "/blog/7075-aluminum-vs-6061-aluminum",
+        },
         image: "/images/materials/cnc-metals/Aluminum%20Alloy%201.webp",
       },
       {
@@ -552,8 +557,11 @@ export function MaterialsContent() {
                             }}
                           >
                             <EditableText
-                              path={`sections.${sectionIndex}.cards.${cardIndex}.description`}
+                              path={`sections.${sectionIndex}.cards.${cardIndex}.${card.descriptionLink ? "linkedDescription" : "description"}`}
                               defaultValue={card.description}
+                              linkText={card.descriptionLink?.text}
+                              linkHref={card.descriptionLink?.href}
+                              linkClassName="body-text-link body-text-link--dark"
                               multiline
                             />
                           </p>

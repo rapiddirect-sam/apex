@@ -134,6 +134,15 @@ export function MachiningMaterials({
                                 <li key={grade} className="rounded-full border border-[#EEC569]/40 px-3 py-1.5 text-[13px] text-[#EEC569]">{grade}</li>
                               ))}
                             </ul>
+                            {materialId === "aluminum" && (
+                              <Link
+                                href="/blog/7075-aluminum-vs-6061-aluminum"
+                                className="group mt-3 inline-flex items-center gap-2 text-sm font-normal text-[#C5C6C9] no-underline hover:text-white focus-visible:text-white"
+                              >
+                                Compare 6061 and 7075 aluminum
+                                <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                              </Link>
+                            )}
                           </div>
                           <div>
                             <p className={LABEL_STYLE}>Key Properties</p>

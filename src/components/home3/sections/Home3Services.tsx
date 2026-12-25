@@ -16,21 +16,24 @@ const DEFAULTS = {
     {
       title: "CNC Machining",
       description: "Precision machining for complex geometries and tight tolerances.",
-      image: getImageUrl("home/3-our-services-cnc-machining.webp"),
+      image: "/cnc-machining/cnc-machined-metal-impeller.webp",
+      retiredSources: [getImageUrl("home/3-our-services-cnc-machining.webp")],
       tags: ["3/4/5-Axis Machining", "Tight Tolerances", "Material Variety"],
       href: "/cnc-machining",
     },
     {
       title: "Sheet Metal",
       description: "Custom sheet metal fabrication for enclosures and structures.",
-      image: getImageUrl("home/3-our-services-sheet-metal.webp"),
+      image: "/sheet-metal/custom-sheet-metal-fabrication-parts.avif",
+      retiredSources: [getImageUrl("home/3-our-services-sheet-metal.webp")],
       tags: ["Laser Cutting", "CNC Bending", "Welding & Assembly"],
       href: "/sheet-metal-fabrication",
     },
     {
       title: "Plastic Molding",
       description: "Flexible plastic manufacturing for prototypes and production parts.",
-      image: getImageUrl("home/3-our-services-injection-molding.webp"),
+      image: "/injection-molding/custom-plastic-injection-molded-housings-covers-connectors-handles.webp",
+      retiredSources: [getImageUrl("home/3-our-services-injection-molding.webp")],
       tags: ["Vacuum Casting", "Injection Molding", "Insert Molding", "Overmolding"],
       href: "/injection-molding",
     },
@@ -49,7 +52,8 @@ const DEFAULTS = {
     {
       title: "Surface Finishing",
       description: "Professional surface treatment for enhanced durability.",
-      image: getImageUrl("home/3-our-services-surface-finishing.webp"),
+      image: "/cnc-milling/surface-finish-support.webp",
+      retiredSources: [getImageUrl("home/3-our-services-surface-finishing.webp")],
       tags: ["Anodizing", "Powder Coating", "Electroplating"],
       href: "/surface-finishing"
     },
@@ -152,8 +156,10 @@ export function Home3Services() {
                 <EditableImage
                   path={`services.items.${index}.image`}
                   defaultSrc={service.image}
+                  retiredSources={service.retiredSources}
                   alt={service.title}
                   fill
+                  sizes="(min-width: 1200px) 380px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   style={{ objectFit: "cover" }}
                   className="transition-transform duration-500 group-hover:scale-105"
                 />
