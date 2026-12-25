@@ -145,7 +145,14 @@ export function AluminumGrades() {
             <EditableText path="aluminumGrades.comparison.heading" defaultValue="6061 vs. 7075: Which Aluminum Should You Choose?" />
           </h3>
           <p className="service-section-copy section-intro-copy--left mt-4">
-            <EditableText path="aluminumGrades.comparison.intro" defaultValue="Both alloys are widely used for CNC aluminum parts but serve different engineering priorities. Choose based on the required strength, operating environment and finishing needs." multiline />
+            <EditableText
+              path="aluminumGrades.comparison.guideIntro"
+              defaultValue="Both alloys are widely used for CNC aluminum parts but serve different engineering priorities. Our guide to 7075 aluminum vs 6061 aluminum explains the differences in strength, stiffness, corrosion resistance, and cost."
+              linkText="7075 aluminum vs 6061 aluminum"
+              linkHref="/blog/7075-aluminum-vs-6061-aluminum"
+              linkClassName="body-text-link body-text-link--dark"
+              multiline
+            />
           </p>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {COMPARISONS.map((item, index) => (

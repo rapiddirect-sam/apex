@@ -31,11 +31,31 @@ export default function RootLayout({
       <head>
         {/* GTM is intentionally lazy. Do not preconnect: a deferred tag should not compete with LCP resources. */}
         <Script id="gtm" strategy="lazyOnload">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TSZLBQMG');`}
+          {`(function () {
+  window.dataLayer = window.dataLayer || [];
+  function loadTags() {
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TSZLBQMG';
+    document.head.appendChild(script);
+  }
+
+  if (window.location.pathname.replace(/\\/$/, '') !== '/cnc-milling') {
+    loadTags();
+    return;
+  }
+
+  // Give the milling page time to hydrate. Start earlier when a visitor interacts.
+  const events = ['pointerdown', 'keydown', 'scroll'];
+  const timer = window.setTimeout(start, 3000);
+  function start() {
+    window.clearTimeout(timer);
+    events.forEach(type => window.removeEventListener(type, start, true));
+    loadTags();
+  }
+  events.forEach(type => window.addEventListener(type, start, { capture: true, passive: true }));
+})();`}
         </Script>
         <Script id="q4-announcement-state" strategy="beforeInteractive">
           {getQ4AnnouncementBootstrapScript()}

@@ -182,8 +182,7 @@ export function CMMHero() {
                             alt={logo.alt}
                             fill
                             sizes="140px"
-                            quality={85}
-                            unoptimized
+                            quality={75}
                             style={{ objectFit: "contain" }}
                           />
                         </div>
@@ -209,8 +208,7 @@ export function CMMHero() {
                             alt={logo.alt}
                             fill
                             sizes="112px"
-                            quality={85}
-                            unoptimized
+                            quality={75}
                             style={{ objectFit: "contain" }}
                           />
                         </div>
