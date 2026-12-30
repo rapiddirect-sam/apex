@@ -14,10 +14,10 @@ const BENEFITS = [
     title: "From Bent Parts to Finished Assemblies",
     description:
       "For sheet metal assemblies, we coordinate laser cutting, bending, hardware insertion, welding, finishing, and inspection under one production plan.",
-    descriptionLink: {
-      text: "sheet metal assemblies",
-      href: "/blog/sheet-metal-assembly-guidelines",
-    },
+    descriptionLinks: [
+      { text: "sheet metal assemblies", href: "/blog/sheet-metal-assembly-guidelines" },
+      { text: "laser cutting", href: "/laser-cutting" },
+    ],
   },
   {
     title: "Know What’s Included in Your Quote",
@@ -54,10 +54,9 @@ export function BendingWhyChoose() {
               <h3 className="text-xl font-semibold text-white"><EditableText path={`bendingWhyChoose.items.${index}.title`} defaultValue={benefit.title} /></h3>
               <p className="mt-3 text-sm leading-relaxed text-[#C5C1BD]">
                 <EditableText
-                  path={`bendingWhyChoose.items.${index}.${benefit.descriptionLink ? "linkedDescription" : "description"}`}
+                  path={`bendingWhyChoose.items.${index}.${benefit.descriptionLinks ? "linkedDescription" : "description"}`}
                   defaultValue={benefit.description}
-                  linkText={benefit.descriptionLink?.text}
-                  linkHref={benefit.descriptionLink?.href}
+                  inlineLinks={benefit.descriptionLinks}
                   linkClassName="body-text-link body-text-link--dark"
                   multiline
                 />

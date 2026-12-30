@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { EditableImage, EditableText } from "@/components/cms";
 
 interface ResourceCard {
   title: string;
   description: string;
+  descriptionLinks?: { text: string; href: string }[];
+  serviceLink?: { text: string; href: string };
   image: string;
   imageAlt?: string;
   imageAlignTop?: boolean;
@@ -152,9 +155,24 @@ function WorkshopCard({
           <EditableText
             path={`${path}.description`}
             defaultValue={workshop.description}
+            inlineLinks={workshop.descriptionLinks}
+            linkClassName="body-text-link body-text-link--dark"
+            linksDisabled={!isActive}
             multiline
           />
         </p>
+        {workshop.serviceLink && (
+          <div className="mt-3 flex justify-end">
+            <Link
+              href={workshop.serviceLink.href}
+              tabIndex={isActive ? undefined : -1}
+              className={`body-text-link body-text-link--dark inline-flex items-center gap-1.5 text-sm font-medium${isActive ? "" : " pointer-events-none"}`}
+            >
+              {workshop.serviceLink.text}
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   );
@@ -358,7 +376,7 @@ export function ManufacturingResourceCarousel({
             </button>
 
             <div
-              className={`relative overflow-hidden touch-pan-y ${fitContent ? "grid grid-cols-1 pb-5" : "h-[510px]"}`}
+              className={`relative grid grid-cols-1 overflow-hidden touch-pan-y ${fitContent ? "pb-5" : "min-h-[510px]"}`}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -392,7 +410,7 @@ export function ManufacturingResourceCarousel({
                     }}
                     aria-label={isAdjacent ? `View ${workshop.title}` : undefined}
                     aria-hidden={fitContent && !isActive && !isAdjacent ? true : undefined}
-                    className={`group border-0 bg-transparent p-0 text-left ${fitContent ? "relative col-start-1 row-start-1 min-w-0 self-stretch transition-[transform,opacity,filter] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" : "absolute top-0"}`}
+                    className={`group relative col-start-1 row-start-1 min-w-0 self-stretch border-0 bg-transparent p-0 text-left ${fitContent ? "transition-[transform,opacity,filter] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" : ""}`}
                     {...(animation && {
                       initial: false,
                       animate: layout,

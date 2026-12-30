@@ -12,7 +12,8 @@ const DEFAULTS = {
     {
       title: "CNC Milling Workshop",
       description:
-        "Precision machining for complex metal and plastic components, supported by more than 350 CNC machines and machining equipment across the manufacturing network.",
+        "Precision CNC milling services for complex metal and plastic components, supported by more than 350 CNC machines and machining equipment across the manufacturing network.",
+      serviceLink: { text: "CNC Milling Services", href: "/cnc-milling" },
       image: "/about/apexbatch-cnc-milling-workshop.avif",
       supportingImage: "/about/apexbatch-five-axis-cnc-machines-operated.avif",
       supportingImageAlt: "ApexBatch five-axis CNC machines in operation",
@@ -32,13 +33,19 @@ const DEFAULTS = {
     {
       title: "CNC Turning Workshop",
       description:
-        "Turning and related machining for cylindrical and rotational parts.",
+        "CNC turning and related machining for cylindrical and rotational parts.",
+      serviceLink: { text: "CNC Turning Services", href: "/cnc-turning" },
       image: "/about/apexbatch-cnc-turning-workshop.avif",
     },
     {
       title: "Sheet Metal & Bending Workshop",
       description:
         "Laser cutting, forming and bending for sheet metal components.",
+      descriptionLinks: [
+        { text: "Laser cutting", href: "/laser-cutting" },
+        { text: "bending", href: "/sheet-metal-bending" },
+      ],
+      serviceLink: { text: "Sheet Metal Fabrication Services", href: "/sheet-metal-fabrication" },
       image: "/about/apexbatch-sheet-metal-bending-workshop.avif",
       supportingImage: "/about/apexbatch-amada-cnc-press-brake-sheet-metal-bending.avif",
       supportingImageAlt: "ApexBatch AMADA CNC press brake for sheet metal bending",
@@ -52,7 +59,8 @@ const DEFAULTS = {
     {
       title: "Injection Molding Workshop",
       description:
-        "Plastic-part production using project-specific molds and materials.",
+        "Plastic injection molding using project-specific molds and materials.",
+      serviceLink: { text: "Plastic Injection Molding Services", href: "/plastic-injection-molding" },
       image: "/about/apexbatch-injection-molding-workshop.avif",
       supportingImage: "/about/apexbatch-haitian-automated-injection-molding-machines.avif",
       supportingImageAlt: "ApexBatch Haitian automated injection molding machines",

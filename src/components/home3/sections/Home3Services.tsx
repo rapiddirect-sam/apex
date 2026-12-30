@@ -27,6 +27,7 @@ const DEFAULTS = {
       image: "/sheet-metal/custom-sheet-metal-fabrication-parts.avif",
       retiredSources: [getImageUrl("home/3-our-services-sheet-metal.webp")],
       tags: ["Laser Cutting", "CNC Bending", "Welding & Assembly"],
+      tagLinks: { "Laser Cutting": "/laser-cutting" } as Record<string, string>,
       href: "/sheet-metal-fabrication",
     },
     {
@@ -212,18 +213,10 @@ export function Home3Services() {
 
                 {/* Capability Pills - outline style */}
                 <div className="flex flex-wrap gap-2" style={{ marginBottom: "20px" }}>
-                  {service.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      style={{
-                        border: "1px solid rgba(238,197,105,0.5)",
-                        color: "#F5D89A",
-                        background: "transparent",
-                        fontSize: "13px",
-                        padding: "6px 10px",
-                        borderRadius: "999px",
-                      }}
-                    >
+                  {service.tags.map((tag, tagIndex) => {
+                    const href = service.tagLinks?.[tag];
+                    const pill = "rounded-full border border-[#EEC569]/50 px-2.5 py-1.5 text-[13px] text-[#F5D89A]";
+                    const label = (
                       <EditableText
                         path={
                           index === 2 && tagIndex === 0
@@ -232,8 +225,19 @@ export function Home3Services() {
                         }
                         defaultValue={tag}
                       />
-                    </span>
-                  ))}
+                    );
+                    return href ? (
+                      <Link
+                        key={tagIndex}
+                        href={href}
+                        className={`${pill} transition-colors hover:border-[#EEC569] hover:bg-[#EEC569]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EEC569]`}
+                      >
+                        {label}
+                      </Link>
+                    ) : (
+                      <span key={tagIndex} className={pill}>{label}</span>
+                    );
+                  })}
                 </div>
 
                 {/* Learn More Link - subtle */}

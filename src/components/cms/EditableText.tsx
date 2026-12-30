@@ -7,6 +7,7 @@ import {
   CSSProperties,
   ElementType,
   KeyboardEvent,
+  type ReactNode,
 } from "react";
 import { useCMS } from "@/contexts/CMSContext";
 
@@ -22,6 +23,8 @@ interface EditableTextProps {
   linkText?: string;
   linkHref?: string;
   linkClassName?: string;
+  inlineLinks?: readonly { text: string; href: string }[];
+  linksDisabled?: boolean;
 }
 
 export function EditableText({
@@ -36,6 +39,8 @@ export function EditableText({
   linkText,
   linkHref,
   linkClassName,
+  inlineLinks,
+  linksDisabled = false,
 }: EditableTextProps) {
   const { isEditMode, getContentValue, updateContent } = useCMS();
   const [isEditing, setIsEditing] = useState(false);
@@ -83,22 +88,31 @@ export function EditableText({
   if (!isEditMode) {
     if (isDeleted) return null;
 
-    const linkIndex = linkText && linkHref ? currentValue.indexOf(linkText) : -1;
-    const hasInlineLink = linkIndex !== -1 && linkText && linkHref;
+    const links = inlineLinks ?? (linkText && linkHref ? [{ text: linkText, href: linkHref }] : []);
+    const parts: ReactNode[] = [];
+    let offset = 0;
+    for (const { text, href } of links) {
+      const index = currentValue.indexOf(text, offset);
+      if (index === -1) continue;
+      parts.push(currentValue.slice(offset, index));
+      parts.push(
+        <a
+          key={index}
+          href={href}
+          className={linkClassName}
+          tabIndex={linksDisabled ? -1 : undefined}
+          style={linksDisabled ? { pointerEvents: "none" } : undefined}
+        >
+          {text}
+        </a>
+      );
+      offset = index + text.length;
+    }
 
     return (
       <Component className={className} style={style}>
-        {hasInlineLink ? (
-          <>
-            {currentValue.slice(0, linkIndex)}
-            <a href={linkHref} className={linkClassName}>
-              {linkText}
-            </a>
-            {currentValue.slice(linkIndex + linkText.length)}
-          </>
-        ) : (
-          currentValue
-        )}
+        {parts}
+        {currentValue.slice(offset)}
       </Component>
     );
   }
