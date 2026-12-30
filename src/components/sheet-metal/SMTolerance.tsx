@@ -66,7 +66,11 @@ const DEFAULTS = {
     {
       title: "Sheet Metal Welding and Hardware Insertion",
       description:
-        "Sheet metal welding and hardware insertion turn separate cut and formed components into functional assemblies. The final method depends on material, thickness, joint access, distortion control, appearance, insert type, and assembly sequence.",
+        "Sheet metal welding and hardware insertion turn separate cut and formed components into functional assemblies.",
+      descriptionLink: {
+        text: "functional assemblies",
+        href: "/blog/sheet-metal-assembly-guidelines",
+      },
       image: "/sheet-metal/custom-sheet-metal-enclosure-welds-hardware-insertion.avif",
       imageAlt: "Custom sheet metal enclosure with finished welds and hardware insertion",
       headers: ["Process", "Capability", "Review focus"],
@@ -82,6 +86,7 @@ const DEFAULTS = {
 type Capability = {
   title: string;
   description: string;
+  descriptionLink?: { text: string; href: string };
   headers?: string[];
   rows?: string[][];
   reference?: { label: string; value: string }[];
@@ -147,7 +152,14 @@ function FeatureCapability({ capability, path, reverse, hideDetails = false, hid
             <EditableText path={`${path}.title`} defaultValue={capability.title} />
           </h3>
           <p className={`service-section-copy section-reading-copy mt-4 max-w-none break-words lg:max-w-[580px] ${descriptionBelowImage ? "lg:hidden" : ""}`}>
-            <EditableText path={`${path}.description`} defaultValue={capability.description} multiline />
+            <EditableText
+              path={`${path}.${capability.descriptionLink ? "linkedDescription" : "description"}`}
+              defaultValue={capability.description}
+              linkText={capability.descriptionLink?.text}
+              linkHref={capability.descriptionLink?.href}
+              linkClassName="body-text-link body-text-link--dark"
+              multiline
+            />
           </p>
           {descriptionBelowImage && capability.relatedLinkText && capability.relatedLinkHref ? (
             <Link href={capability.relatedLinkHref} className="body-text-link body-text-link--dark mt-5 inline-flex items-center gap-2 text-sm lg:hidden">

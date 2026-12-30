@@ -8,6 +8,7 @@ import {
   CNC_HERO_IMAGE_QUALITY,
   CNC_HERO_IMAGE_SIZES,
   LASER_CUTTING_HERO_DEFAULT_SRC,
+  LASER_CUTTING_HERO_PATH,
 } from "@/lib/heroImageDefaults";
 
 function createLogoPlaceholder(label: string): string {
@@ -19,15 +20,14 @@ function createLogoPlaceholder(label: string): string {
 }
 
 const DEFAULTS = {
-  titlePrefix: "",
+  titlePrefix: "Custom ",
   titleHighlight: "Laser Cutting Services",
-  titleSuffix: " for Custom Sheet Metal Parts",
   description:
-    "Get precision laser cut parts in aluminum, stainless steel, carbon steel, brass, and copper. ApexBatch reviews your drawings for material thickness, cut features, edge requirements, and secondary operations before providing a production-ready quote.",
+    "Get precision laser-cut parts in metals, acrylic, and selected composites, with complex profiles and fine features cut to your specifications. Our complimentary DFM review identifies potential cutting and fit issues before production, helping you achieve consistent results from prototypes to repeat orders.",
   heroImage: LASER_CUTTING_HERO_DEFAULT_SRC,
-  ctaPrimary: "Start Your Project",
-  ctaSecondary: "Get Production Quote",
-  certifications: ["ISO 9001:2015", "ISO 13485:2016", "ISO 14001:2015"],
+  ctaPrimary: "Get a Laser Cutting Quote",
+  ctaSecondary: "Talk to an Engineer",
+  certifications: "ISO 9001:2015 · ISO 13485:2016 · ISO 14001:2015",
   logos: [
     { alt: "Stryker", src: createLogoPlaceholder("stryker") },
     { alt: "Rockwell Automation", src: createLogoPlaceholder("Rockwell") },
@@ -37,10 +37,10 @@ const DEFAULTS = {
     { alt: "Festo", src: createLogoPlaceholder("FESTO") },
   ],
   metrics: [
-    { value: "Free DFM Feedback", label: "Optimize cut paths before production" },
-    { value: "±0.1 mm Contour Precision", label: "Consistent edge quality on sheet parts" },
-    { value: "20+ Sheet Materials", label: "Metals supported for laser cutting" },
-    { value: "98% On-Time Delivery", label: "Reliable global fulfillment" },
+    { value: "3000 × 1500 mm", label: "Maximum Cutting Size" },
+    { value: "±0.10 mm", label: "Contour Precision on Suitable Thin Sheets" },
+    { value: "24-Hour Response", label: "Engineering Feedback" },
+    { value: "From Cut to Finished Parts", label: "One Manufacturing Partner" },
   ],
 };
 
@@ -52,7 +52,7 @@ export function LCHero() {
     <section className="relative bg-[#060606] pt-16 overflow-hidden">
       <div className={`absolute inset-0${isEditMode ? " z-[1]" : ""}`}>
         <EditableImage
-          path="hero.image"
+          path={LASER_CUTTING_HERO_PATH}
           defaultSrc={DEFAULTS.heroImage}
           alt="Custom Laser Cutting Services"
           fill
@@ -95,11 +95,10 @@ export function LCHero() {
                 maxWidth: "920px",
               }}
             >
-              <EditableText path="hero.titlePrefix" defaultValue={DEFAULTS.titlePrefix} />
+              <EditableText path="hero.customTitlePrefix" defaultValue={DEFAULTS.titlePrefix} />
               <span className="text-[#E7C56F]">
-                <EditableText path="hero.titleHighlight" defaultValue={DEFAULTS.titleHighlight} />
+                <EditableText path="hero.customTitleHighlight" defaultValue={DEFAULTS.titleHighlight} />
               </span>
-              <EditableText path="hero.titleSuffix" defaultValue={DEFAULTS.titleSuffix} />
             </h1>
 
             <p
@@ -111,35 +110,8 @@ export function LCHero() {
                 maxWidth: "860px",
               }}
             >
-              <EditableText path="hero.description" defaultValue={DEFAULTS.description} multiline />
+              <EditableText path="hero.customDescription" defaultValue={DEFAULTS.description} multiline />
             </p>
-
-            <div className="flex flex-wrap items-center gap-6 mb-7 text-[13px] text-[#ECECEC]">
-              {DEFAULTS.certifications.map((cert, index) => (
-                <div key={cert} className="inline-flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center" style={{ width: "18px", height: "18px" }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M12 3.2 5.4 6.1v5.2c0 4.2 2.9 8 6.6 9.1 3.7-1.1 6.6-4.9 6.6-9.1V6.1L12 3.2Z"
-                        stroke="#EEC569"
-                        strokeWidth="2"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="m9.1 12.2 1.9 1.9 3.8-3.8"
-                        stroke="#EEC569"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="tracking-[0.06em] uppercase">
-                    <EditableText path={`hero.certifications.${index}`} defaultValue={cert} />
-                  </span>
-                </div>
-              ))}
-            </div>
 
             <div className="flex flex-wrap gap-3">
               <Link
@@ -148,17 +120,21 @@ export function LCHero() {
                 className="text-[#1A1A1A] font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] flex items-center gap-2 group shadow-[0_8px_22px_rgba(238,197,105,0.4)]"
                 style={{ background: "linear-gradient(90deg, #D8AC4E 0%, #F1DB9A 100%)" }}
               >
-                <EditableText path="hero.ctaPrimary" defaultValue={DEFAULTS.ctaPrimary} />
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <EditableText path="hero.metalCtaPrimary" defaultValue={DEFAULTS.ctaPrimary} />
+                <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/contact"
                 rel="nofollow"
                 className="border border-[#D6B56E]/40 hover:border-[#D6B56E] bg-[#1A1A1A]/72 text-white font-bold py-3.5 px-7 rounded-md text-xs transition-all uppercase tracking-[0.11em] shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
               >
-                <EditableText path="hero.ctaSecondary" defaultValue={DEFAULTS.ctaSecondary} />
+                <EditableText path="hero.metalCtaSecondary" defaultValue={DEFAULTS.ctaSecondary} />
               </Link>
             </div>
+
+            <p className="mt-5 text-[13px] leading-relaxed text-[#ECECEC]">
+              <EditableText path="hero.metalCertifications" defaultValue={DEFAULTS.certifications} />
+            </p>
 
             <div
               className={`mt-6 w-full max-w-[920px] pt-2${
@@ -234,14 +210,14 @@ export function LCHero() {
           }}
         >
           <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 py-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-5 py-5">
               {DEFAULTS.metrics.map((item, index) => (
                 <div key={index} className="text-center">
                   <div className="text-[#D7AE5A] text-[16px] md:text-[18px] font-semibold leading-snug">
-                    <EditableText path={`hero.metrics.${index}.value`} defaultValue={item.value} />
+                    <EditableText path={`hero.metalMetrics.${index}.value`} defaultValue={item.value} />
                   </div>
                   <div className="text-[#D8D8D8] text-[11px] mt-1 leading-relaxed">
-                    <EditableText path={`hero.metrics.${index}.label`} defaultValue={item.label} />
+                    <EditableText path={`hero.metalMetrics.${index}.label`} defaultValue={item.label} />
                   </div>
                 </div>
               ))}

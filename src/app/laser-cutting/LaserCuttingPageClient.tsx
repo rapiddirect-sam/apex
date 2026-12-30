@@ -1,34 +1,22 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { Home3Header } from "@/components/home3/layout/Home3Header";
 import { Home3Footer } from "@/components/home3/layout/Home3Footer";
 import { LCHero } from "@/components/laser-cutting/LCHero";
+import { LCCapabilities } from "@/components/laser-cutting/LCCapabilities";
+import { LCFinishing } from "@/components/laser-cutting/LCFinishing";
+import { LCQuality } from "@/components/laser-cutting/LCQuality";
+import { LCQuote } from "@/components/laser-cutting/LCQuote";
+import { LCFAQ } from "@/components/laser-cutting/LCFAQ";
 import { CMSProvider } from "@/contexts/CMSContext";
 import { CMSPageToolbar } from "@/components/cms/CMSPageToolbar";
-import { scheduleIdleTask } from "@/lib/scheduleIdleTask";
 
-const LCCapabilities = dynamic(() =>
-  import("@/components/laser-cutting/LCCapabilities").then((m) => ({ default: m.LCCapabilities }))
-);
 const LCMaterials = dynamic(() =>
   import("@/components/laser-cutting/LCMaterials").then((m) => ({ default: m.LCMaterials }))
 );
-const LCWorkshop = dynamic(() =>
-  import("@/components/laser-cutting/LCWorkshop").then((m) => ({ default: m.LCWorkshop }))
-);
 const LCParts = dynamic(() =>
   import("@/components/laser-cutting/LCParts").then((m) => ({ default: m.LCParts }))
-);
-const LCWhyChoose = dynamic(() =>
-  import("@/components/laser-cutting/LCWhyChoose").then((m) => ({ default: m.LCWhyChoose }))
-);
-const LCProcess = dynamic(() =>
-  import("@/components/laser-cutting/LCProcess").then((m) => ({ default: m.LCProcess }))
-);
-const LCFAQ = dynamic(() =>
-  import("@/components/laser-cutting/LCFAQ").then((m) => ({ default: m.LCFAQ }))
 );
 const LCCTA = dynamic(() =>
   import("@/components/laser-cutting/LCCTA").then((m) => ({ default: m.LCCTA }))
@@ -40,25 +28,6 @@ interface LaserCuttingPageClientProps {
 }
 
 export function LaserCuttingPageClient({ initialContent, initialVersion }: LaserCuttingPageClientProps) {
-  const [isMobile, setIsMobile] = useState(false);
-  const [phase, setPhase] = useState<0 | 1 | 2>(2);
-
-  useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 1023px)").matches;
-    setIsMobile(mobile);
-    if (!mobile) {
-      setPhase(2);
-      return;
-    }
-    setPhase(0);
-    const cancelFirst = scheduleIdleTask(() => setPhase(1), 1200);
-    const cancelSecond = scheduleIdleTask(() => setPhase(2), 2800);
-    return () => {
-      cancelFirst();
-      cancelSecond();
-    };
-  }, []);
-
   return (
     <CMSProvider
       pageSlug="/laser-cutting"
@@ -66,24 +35,16 @@ export function LaserCuttingPageClient({ initialContent, initialVersion }: Laser
       initialVersion={initialVersion}
     >
       <Home3Header />
-      <main>
+      <main className="laser-cutting-page">
         <LCHero />
-        {!isMobile || phase >= 1 ? (
-          <>
-            <LCCapabilities />
-            <LCMaterials />
-            <LCWorkshop />
-            <LCParts />
-            <LCWhyChoose />
-          </>
-        ) : null}
-        {!isMobile || phase >= 2 ? (
-          <>
-            <LCProcess />
-            <LCFAQ />
-            <LCCTA />
-          </>
-        ) : null}
+        <LCCapabilities />
+        <LCParts />
+        <LCMaterials />
+        <LCFinishing />
+        <LCQuality />
+        <LCQuote />
+        <LCFAQ />
+        <LCCTA />
       </main>
       <Home3Footer />
       <CMSPageToolbar />

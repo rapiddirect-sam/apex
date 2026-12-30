@@ -11,16 +11,16 @@ const DEFAULTS = {
     "/quality/apexbatch-cnc-machining-workshop-with-operators.webp",
   heading: "Ready to Start Your Laser Cutting Project?",
   description:
-    "Upload your CAD files and drawings. ApexBatch will review your material, thickness, edge quality, secondary operations, and production requirements before providing a detailed quote.",
-  primaryCta: "Upload CAD Files",
-  secondaryCta: "Get Laser Cutting Quote",
+    "Get your parts cut to specification, with engineering support from drawing review through final delivery.",
+  primaryCta: "Get a Laser Cutting Quote",
+  secondaryCta: "Contact Our Engineers",
 };
 
 export function LCCTA() {
   const { isEditMode } = useCMS();
 
   return (
-    <section className="relative overflow-hidden" style={{ padding: "120px 0" }}>
+    <section className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-28">
       <div className={`absolute inset-0${isEditMode ? " z-[1]" : ""}`}>
         <EditableImage
           path="cta.backgroundImage"
@@ -49,25 +49,16 @@ export function LCCTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto w-[80%] text-center"
+          className="mx-auto w-full text-center md:w-[85%] lg:w-[80%]"
         >
-          <h2
-            className="text-white text-center"
-            style={{
-              fontSize: "46px",
-              fontWeight: 700,
-              letterSpacing: "-0.015em",
-              lineHeight: 1.1,
-              marginBottom: "18px",
-            }}
-          >
-            <EditableText path="cta.heading" defaultValue={DEFAULTS.heading} />
+          <h2 className="service-section-title mb-[18px] text-center text-white">
+            <EditableText path="cta.laserFinal.heading" defaultValue={DEFAULTS.heading} />
           </h2>
           <p
             className="text-center"
             style={{ fontSize: "18px", lineHeight: 1.6, color: "#C5C6C9", marginBottom: "36px" }}
           >
-            <EditableText path="cta.description" defaultValue={DEFAULTS.description} multiline />
+            <EditableText path="cta.laserFinal.description" defaultValue={DEFAULTS.description} multiline />
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
@@ -75,15 +66,15 @@ export function LCCTA() {
               href="https://app.apexbatch.com/"
               className="cta-primary group"
             >
-              <EditableText path="cta.primaryCta" defaultValue={DEFAULTS.primaryCta} />
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <EditableText path="cta.laserFinal.primaryCta" defaultValue={DEFAULTS.primaryCta} />
+              <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/contact"
               rel="nofollow"
               className="cta-secondary"
             >
-              <EditableText path="cta.secondaryCta" defaultValue={DEFAULTS.secondaryCta} />
+              <EditableText path="cta.laserFinal.secondaryCta" defaultValue={DEFAULTS.secondaryCta} />
             </Link>
           </div>
         </motion.div>

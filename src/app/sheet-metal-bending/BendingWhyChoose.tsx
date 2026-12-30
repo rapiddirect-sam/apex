@@ -13,7 +13,11 @@ const BENEFITS = [
   {
     title: "From Bent Parts to Finished Assemblies",
     description:
-      "We coordinate laser cutting, bending, hardware insertion, welding, finishing, and inspection under one production plan.",
+      "For sheet metal assemblies, we coordinate laser cutting, bending, hardware insertion, welding, finishing, and inspection under one production plan.",
+    descriptionLink: {
+      text: "sheet metal assemblies",
+      href: "/blog/sheet-metal-assembly-guidelines",
+    },
   },
   {
     title: "Know What’s Included in Your Quote",
@@ -48,7 +52,16 @@ export function BendingWhyChoose() {
           {BENEFITS.map((benefit, index) => (
             <motion.article key={benefit.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} className="border border-white/10 bg-[#1A1918] p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-[#D09947]/50">
               <h3 className="text-xl font-semibold text-white"><EditableText path={`bendingWhyChoose.items.${index}.title`} defaultValue={benefit.title} /></h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#C5C1BD]"><EditableText path={`bendingWhyChoose.items.${index}.description`} defaultValue={benefit.description} multiline /></p>
+              <p className="mt-3 text-sm leading-relaxed text-[#C5C1BD]">
+                <EditableText
+                  path={`bendingWhyChoose.items.${index}.${benefit.descriptionLink ? "linkedDescription" : "description"}`}
+                  defaultValue={benefit.description}
+                  linkText={benefit.descriptionLink?.text}
+                  linkHref={benefit.descriptionLink?.href}
+                  linkClassName="body-text-link body-text-link--dark"
+                  multiline
+                />
+              </p>
             </motion.article>
           ))}
         </div>

@@ -62,8 +62,8 @@ export function RouteStructuredData({
 } = {}) {
   const pathname = usePathname();
   if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname === "/q4-announcement-preview") return null;
-  // CNC Turning supplies its resolved CMS image from the page.
-  if (primaryImage ? primaryImage.pathname !== pathname : pathname === "/cnc-turning") return null;
+  // These pages supply their resolved CMS image directly.
+  if (primaryImage ? primaryImage.pathname !== pathname : ["/cnc-turning", "/laser-cutting"].includes(pathname)) return null;
 
   const url = `${SITE_URL}${pathname === "/" ? "" : pathname}`;
   const image = primaryImage?.src ?? IMAGES[pathname];

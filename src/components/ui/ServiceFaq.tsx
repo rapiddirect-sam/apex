@@ -8,6 +8,7 @@ import { EditableText } from "@/components/cms";
 
 interface ServiceFaqProps {
   heading: string;
+  headingHighlight?: string;
   headingPath: string;
   headingHighlightPath: string;
   idPrefix: string;
@@ -21,7 +22,7 @@ interface ServiceFaqProps {
   }[];
 }
 
-export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefix, itemsPath, items, className }: ServiceFaqProps) {
+export function ServiceFaq({ heading, headingHighlight = "FAQs", headingPath, headingHighlightPath, idPrefix, itemsPath, items, className }: ServiceFaqProps) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -42,7 +43,7 @@ export function ServiceFaq({ heading, headingPath, headingHighlightPath, idPrefi
           <h2 className="service-section-title text-white">
             <EditableText path={headingPath} defaultValue={heading} />
             <span className="service-title-accent">
-              <EditableText path={headingHighlightPath} defaultValue="FAQs" />
+              <EditableText path={headingHighlightPath} defaultValue={headingHighlight} />
             </span>
           </h2>
         </motion.div>

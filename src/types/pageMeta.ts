@@ -47,8 +47,8 @@ export const DEFAULT_PAGE_META: Record<string, { title: string; description: str
     description: "Custom aluminum CNC machining in 6061, 7075, 2024 and more. 3–5-axis milling, precision turning, anodizing and quality inspection in Shenzhen, China.",
   },
   "/laser-cutting": {
-    title: "Laser Cutting Services - ApexBatch Precision Manufacturing",
-    description: "Professional fiber and CO2 laser cutting services for sheet metal parts. High-precision cutting for aluminum, stainless steel, and carbon steel with tight tolerances and fast turnaround.",
+    title: "Custom Laser Cutting Services for Metal & Plastic | ApexBatch",
+    description: "Custom CNC laser cutting for metals, acrylic, and selected composites. Achieve ±0.10 mm contour precision on suitable metal sheets, with free DFM review and integrated finishing.",
   },
   "/reviews": {
     title: "Customer Reviews - ApexBatch Client Testimonials",

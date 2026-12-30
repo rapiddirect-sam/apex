@@ -1,311 +1,160 @@
-"use client";
+import Link from "next/link";
+import { EditableImage, EditableText } from "@/components/cms";
+import { ServiceTable } from "@/components/ui/ServiceTable";
 
-import { motion } from "framer-motion";
-import { EditableText, EditableImage } from "@/components/cms";
-
-const DEFAULTS = {
-  heading: "Our ",
-  headingHighlight: "Laser Cutting",
-  headingSuffix: " Capabilities",
-  subheading:
-    "Match the manufacturing plan to your material, geometry, thickness, edge requirements, and production volume. ApexBatch supports precision sheet cutting, flexible batch production, and coordinated secondary fabrication from early validation through repeat orders.",
-  items: [
-    {
-      title: "Precision Sheet Metal Cutting",
-      description:
-        "Produce custom sheet metal parts with complex contours, holes, slots, cutouts, and repeatable feature locations. Cutting tolerances and edge requirements are confirmed based on material grade, sheet thickness, part size, and geometry.",
-      specs: ["Complex profiles and precision features", "Controlled dimensions and edge quality"],
-      image:
-        "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/2-cnc-machining-production-workshop-2.webp",
-      ctaText: "Start Your Project",
-    },
-    {
-      title: "Flexible Batch Production",
-      description:
-        "Move from design validation to high-mix, low-volume orders and repeat production. Material planning, part nesting, process control, and inspection are coordinated to support multiple part numbers and consistent output across batches.",
-      specs: ["Prototype validation to repeat batches", "High-mix, low-volume production"],
-      image:
-        "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/3-cnc-milling-machining-service.webp",
-      ctaText: "Start Your Project",
-    },
-    {
-      title: "Integrated Sheet Metal Fabrication",
-      description:
-        "Extend laser cutting into finished sheet metal parts with deburring, bending, welding, hardware insertion, surface finishing, and assembly. A coordinated manufacturing workflow reduces supplier handoffs and helps maintain fit across downstream operations.",
-      specs: ["Cutting and secondary operations", "Finished or assembly-ready parts"],
-      image:
-        "https://apex-batch-images.s3.us-east-1.amazonaws.com/services/cnc-machining/2-cnc-machining-factory-3.webp",
-      ctaText: "Start Your Project",
-    },
-  ],
-  technicalTable: {
-    headers: ["Technical Capability", "ApexBatch Capability"],
-    rows: [
-      {
-        technicalCapability: "Maximum Part Size",
-        apexCapability:
-          "Up to 3000 \u00D7 1500 mm. Thick, long, narrow, or flatness-critical parts require DFM review.",
-      },
-      {
-        technicalCapability: "Dimensional Tolerance",
-        apexCapability:
-          "Typically \u00B10.10 mm for sheet thicknesses from 0.2 to 2.0 mm. Tighter requirements may use etching, Wire EDM, or CNC machining.",
-      },
-      {
-        technicalCapability: "Minimum Hole Diameter",
-        apexCapability:
-          "At least 1\u00D7 material thickness, with an absolute minimum of 0.60 mm. Smaller holes may require etching or CNC machining.",
-      },
-      {
-        technicalCapability: "Minimum Slot Width",
-        apexCapability:
-          "At least 1\u00D7 material thickness, with an absolute minimum of 0.20 mm. Recommended slot length-to-width ratio: \u226425:1.",
-      },
-      {
-        technicalCapability: "Minimum Feature / Web Width",
-        apexCapability:
-          "At least 1\u00D7 material thickness, with an absolute minimum of 0.20 mm. Minimum hole-to-hole and hole-to-edge spacing: 0.80 mm.",
-      },
-      {
-        technicalCapability: "Typical Kerf Width",
-        apexCapability:
-          "Approximately 0.10\u20130.25 mm, depending on material, thickness, assist gas, and cutting parameters.",
-      },
-      {
-        technicalCapability: "Edge Condition",
-        apexCapability:
-          "Minor taper, heat tint, oxidation, burrs, or bottom dross may occur. Grinding, sandblasting, deburring, and passivation are available.",
-      },
-    ],
+const CAPABILITIES = [
+  {
+    id: "precision",
+    title: "Precision Sheet Metal Cutting",
+    image: "/laser-cutting/fiber-laser-cutting-machine-producing-precision-features-in-sheet-metal.webp",
+    alt: "Fiber laser cutting machine producing precision features in sheet metal",
+    description: "Our fiber laser cutting services produce detailed profiles, mounting holes, narrow slots, and complex internal cutouts with accurate feature positioning for reliable assembly.",
   },
-};
+  {
+    id: "batch",
+    title: "Flexible Batch Production",
+    image: "/laser-cutting/batch-laser-cut-sheet-metal-parts-using-optimized-sheet-nesting.webp",
+    alt: "Batch laser-cut sheet metal parts using optimized sheet nesting",
+    description: "From prototype laser cutting to repeat orders, our custom sheet metal cutting service accommodates design revisions and multiple part numbers without dedicated stamping dies.",
+    additionalCopy: "Optimized sheet nesting and cutting paths improve material utilization across high-mix, low-volume production.",
+  },
+];
+
+const SPECIFICATIONS = [
+  ["Maximum cutting size", "3000 × 1500 mm"],
+  ["Contour tolerance", "±0.10 mm for suitable metal sheets from 0.2 to 2.0 mm thick"],
+  ["Minimum hole diameter", "1 × material thickness; absolute minimum 0.60 mm"],
+  ["Minimum slot width", "1 × material thickness; absolute minimum 0.20 mm"],
+  ["Minimum feature or web width", "1 × material thickness; absolute minimum 0.20 mm"],
+  ["Hole-to-hole and hole-to-edge spacing", "0.80 mm starting reference"],
+  ["Recommended slot length-to-width ratio", "≤ 25:1"],
+  ["Typical kerf width", "0.10–0.25 mm"],
+  ["Cut edge quality", "Deburring, edge rounding, and additional edge preparation available"],
+];
+
+const TABLE_TITLE = "Laser Cutting Tolerances and Design Limits";
 
 export function LCCapabilities() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        padding: "104px 0 56px",
-        background: "#34312F",
-      }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2
-            className="service-section-title text-white"
-            style={{
-              fontSize: "46px",
-              fontWeight: 700,
-              letterSpacing: "-0.015em",
-            }}
-          >
-            <EditableText path="capabilities.heading" defaultValue={DEFAULTS.heading} />
-            <span className="service-title-accent">
-              <EditableText path="capabilities.headingHighlight" defaultValue={DEFAULTS.headingHighlight} />
-            </span>
-            <EditableText path="capabilities.headingSuffix" defaultValue={DEFAULTS.headingSuffix} />
-          </h2>
-          <p
-            className="mx-auto w-[80%]"
-            style={{
-              fontSize: "18px",
-              lineHeight: 1.6,
-              color: "#7A7A7C",
-              marginTop: "18px",
-            }}
-          >
-            <EditableText path="capabilities.subheading" defaultValue={DEFAULTS.subheading} multiline />
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: "24px", marginTop: "72px" }}>
-          {DEFAULTS.items.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group h-full flex flex-col"
-              style={{ background: "#1A1A1A", overflow: "hidden" }}
-            >
-              <div className="relative overflow-hidden" style={{ height: "220px" }}>
-                <EditableImage
-                  path={`capabilities.items.${index}.image`}
-                  defaultSrc={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col" style={{ padding: "24px" }}>
-                <h3 style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF", marginBottom: "16px" }}>
-                  <EditableText path={`capabilities.items.${index}.title`} defaultValue={item.title} />
-                </h3>
-                <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#C5C6C9", marginBottom: "24px", flex: 1 }}>
-                  <EditableText
-                    path={`capabilities.items.${index}.description`}
-                    defaultValue={item.description}
-                    multiline
-                  />
-                </p>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {item.specs.map((spec, specIndex) => (
-                    <li
-                      key={spec}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        color: "#C5C6C9",
-                        fontSize: "16px",
-                        marginBottom: "8px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: "8px",
-                          height: "8px",
-                          borderRadius: "50%",
-                          background: "#D09947",
-                          flexShrink: 0,
-                        }}
-                      />
-                      <EditableText
-                        path={`capabilities.items.${index}.specs.${specIndex}`}
-                        defaultValue={spec}
-                      />
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="https://app.apexbatch.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-6 border transition-colors duration-200 hover:bg-[#E8C97A] hover:text-[#1A1A1A]"
-                  style={{
-                    padding: "12px 22px",
-                    background: "transparent",
-                    borderColor: "#E8C97A",
-                    color: "#E8C97A",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    textDecoration: "none",
-                  }}
-                >
-                  <EditableText path={`capabilities.items.${index}.ctaText`} defaultValue={item.ctaText} />
-                </a>
-              </div>
-            </motion.div>
-          ))}
+    <section className="bg-[#34312F] py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="mx-auto max-w-[952px]">
+          <div className="text-left md:text-center">
+            <h2 className="service-section-title">
+              <EditableText path="capabilities.precisionHeading" defaultValue="Precision CNC " />
+              <span className="service-title-accent">
+                <EditableText path="capabilities.precisionHighlight" defaultValue="Laser Cutting Capabilities" />
+              </span>
+            </h2>
+            <p className="service-section-copy section-intro-copy mt-[18px]">
+              <EditableText
+                path="capabilities.technologyIntro"
+                defaultValue="Our CNC laser cutting services use fiber, CO₂, and Nd:YAG laser technologies to accommodate diverse material requirements, complex geometries, and flexible production volumes."
+                multiline
+              />
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 md:mt-[72px] md:grid-cols-2">
+            {CAPABILITIES.map(({ id, title, image, alt, description, additionalCopy }) => {
+              const path = `capabilities.cutting.${id}`;
+              return (
+                <article key={id} className="service-card flex flex-col">
+                  <div className="service-card-media shrink-0">
+                    <EditableImage
+                      path={`${path}.image`}
+                      defaultSrc={image}
+                      alt={alt}
+                      fill
+                      sizes="(min-width: 1000px) 460px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="service-card-content flex flex-1 flex-col">
+                    <h3 className="service-card-title">
+                      <EditableText path={`${path}.title`} defaultValue={title} />
+                    </h3>
+                    <p className="service-section-copy">
+                      <EditableText path={`${path}.description`} defaultValue={description} multiline />
+                    </p>
+                    {additionalCopy && (
+                      <p className="service-section-copy mt-6">
+                        <EditableText path={`${path}.additionalCopy`} defaultValue={additionalCopy} multiline />
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="overflow-x-auto"
-          style={{ marginTop: "72px" }}
-        >
-          <div
-            style={{
-              borderRadius: "12px",
-              border: "1px solid rgba(208,153,71,0.25)",
-              overflow: "hidden",
-              width: "100%",
-              background: "#000000",
-            }}
-          >
-            <table className="w-full" style={{ borderCollapse: "collapse", background: "#000000" }}>
-              <thead>
-                <tr style={{ background: "rgba(120,100,50,0.35)" }}>
-                  {DEFAULTS.technicalTable.headers.map((header, headerIndex) => (
-                    <th
-                      key={header}
-                      style={{
-                        background: "rgba(120,100,50,0.35)",
-                        borderBottom: "1px solid rgba(208,153,71,0.3)",
-                        padding: "20px 28px",
-                        textAlign: "left",
-                        color: "#EEC569",
-                        fontWeight: 700,
-                        fontSize: "16px",
-                        width: headerIndex === 0 ? "28%" : undefined,
-                      }}
-                    >
-                      <EditableText
-                        path={`capabilities.technicalTable.headers.${headerIndex}`}
-                        defaultValue={header}
-                      />
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody style={{ background: "#000000" }}>
-                {DEFAULTS.technicalTable.rows.map((row, index) => {
-                  const rowBackground = index % 2 === 0 ? "#000000" : "#141414";
-
-                  return (
-                  <tr
-                    key={index}
-                    style={{
-                      background: rowBackground,
-                    }}
-                  >
-                    <td
-                      style={{
-                        borderBottom:
-                          index < DEFAULTS.technicalTable.rows.length - 1
-                            ? "1px solid rgba(255,255,255,0.08)"
-                            : "none",
-                        padding: "20px 28px",
-                        textAlign: "left",
-                        color: "#C5C6C9",
-                        fontWeight: 400,
-                        fontSize: "15px",
-                        verticalAlign: "top",
-                        background: rowBackground,
-                      }}
-                    >
-                      <EditableText
-                        path={`capabilities.technicalTable.rows.${index}.technicalCapability`}
-                        defaultValue={row.technicalCapability}
-                      />
-                    </td>
-                    <td
-                      style={{
-                        borderBottom:
-                          index < DEFAULTS.technicalTable.rows.length - 1
-                            ? "1px solid rgba(255,255,255,0.08)"
-                            : "none",
-                        padding: "20px 28px",
-                        textAlign: "left",
-                        color: "#C5C6C9",
-                        fontWeight: 400,
-                        fontSize: "15px",
-                        lineHeight: 1.65,
-                        verticalAlign: "top",
-                        background: rowBackground,
-                      }}
-                    >
-                      <EditableText
-                        path={`capabilities.technicalTable.rows.${index}.apexCapability`}
-                        defaultValue={row.apexCapability}
-                        multiline
-                      />
-                    </td>
-                  </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        <h3 className="service-subsection-title mx-auto mb-6 mt-10 max-w-[1000px] border-t border-white/10 pt-10">
+          <EditableText path="capabilities.limitsHeading" defaultValue={TABLE_TITLE} />
+        </h3>
+        <div className="mx-auto max-w-[1000px]">
+          <div>
+            <ServiceTable
+              caption={TABLE_TITLE}
+              variant="compact"
+              className="[&_table]:table-fixed [&_table]:break-words max-sm:[&_td]:px-2.5 max-sm:[&_th]:px-2.5"
+              columns={[
+                { header: "Technical Specification", width: "40%" },
+                { header: "ApexBatch Capability", width: "60%" },
+              ]}
+              rows={SPECIFICATIONS.map(([label, value], index) => [
+                <EditableText key="label" path={`capabilities.limits.${index}.label`} defaultValue={label} />,
+                <EditableText
+                  key="value"
+                  path={`capabilities.limits.${index}.value`}
+                  defaultValue={value}
+                  className={index < 2 ? "font-semibold text-white" : undefined}
+                />,
+              ])}
+            />
+            <p className="section-support-copy mt-5">
+              <EditableText
+                path="capabilities.materialLimitsNote"
+                defaultValue="These specifications apply to the laser cutting of metal sheets. Cutting limits for acrylic and other non-metallic materials are established according to project requirements."
+                multiline
+              />
+            </p>
           </div>
-        </motion.div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-white/10">
+              <EditableImage
+                path="capabilities.sheetLoadingImage"
+                defaultSrc="/laser-cutting/loading-large-cnc-laser-cutting-sheet-metal.webp"
+                alt="Loading a large metal sheet onto a CNC laser cutting machine"
+                fill
+                sizes="(min-width: 1048px) 488px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-white/10">
+              <EditableImage
+                path="capabilities.dfmMachineImage"
+                defaultSrc="/laser-cutting/apexbatch-operator-in-front-of-fiber-laser-cutting-machine.webp"
+                alt="ApexBatch operator in front of a fiber laser cutting machine"
+                fill
+                sizes="(min-width: 1048px) 488px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+                style={{ filter: "brightness(1.06) contrast(0.95) saturate(0.93)" }}
+              />
+            </div>
+          </div>
+          <div className="mx-auto mt-8 max-w-3xl text-center">
+            <p className="service-section-copy">
+              <EditableText
+                path="capabilities.dfmDescription"
+                defaultValue="Need tighter tolerances, smoother edges, or improved flatness? Our engineers will assess your critical features and recommend an appropriate manufacturing solution before production."
+                multiline
+              />
+            </p>
+            <Link href="https://app.apexbatch.com/" className="cta-primary mt-6">
+              <EditableText path="capabilities.dfmCta" defaultValue="Request a Complimentary DFM Review" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

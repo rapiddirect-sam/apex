@@ -2,6 +2,7 @@
 
 import { motion } from "@/components/ui/StaticMotion";
 import { EditableText } from "@/components/cms";
+import { SheetMetalSteps } from "./SheetMetalSteps";
 
 const DEFAULTS = {
   heading: "What Is Sheet Metal ",
@@ -47,23 +48,7 @@ export function SMServices() {
             </p>
           </motion.div>
 
-          <motion.ol
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-          >
-            {DEFAULTS.steps.map((step, index) => (
-              <li key={step} className="flex min-h-[88px] items-center gap-4 border border-white/10 bg-[#292624]/70 px-5 py-4">
-                <span className="shrink-0 text-xs font-semibold tracking-[0.14em] text-[#EEC569]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="text-[15px] font-medium leading-snug text-[#F4F1EC]">
-                  <EditableText path={`services.steps.${index}`} defaultValue={step} />
-                </span>
-              </li>
-            ))}
-          </motion.ol>
+          <SheetMetalSteps steps={DEFAULTS.steps} path="services.steps" className="sm:grid-cols-2" />
         </div>
       </div>
     </section>

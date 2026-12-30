@@ -3,6 +3,7 @@
 import { motion } from "@/components/ui/StaticMotion";
 import { EditableText } from "@/components/cms";
 import { StaticImage } from "@/components/ui/StaticImage";
+import { SheetMetalPartGallery } from "./SheetMetalPartGallery";
 
 const DEFAULTS = {
   heading: "Custom Sheet Metal Parts ",
@@ -43,8 +44,8 @@ const FINISHED_PART_EXAMPLES = [
     alt: "Custom sheet metal electronics enclosure chassis with formed flanges and cutouts",
   },
   {
-    src: "/sheet-metal/precision-sheet-metal-bracket-with-pem-hardware.webp",
-    alt: "Precision sheet metal bracket with formed tabs, cutouts, and PEM hardware",
+    src: "/sheet-metal/custom-sheet-metal-finned-cooling-component.webp",
+    alt: "Custom black finned cooling component",
   },
   {
     src: "/sheet-metal/custom-formed-sheet-metal-clip-components.webp",
@@ -129,26 +130,7 @@ export function SMCustomParts() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#EEC569]">
             More Examples of Our Finished Sheet Metal Parts
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-5">
-            {FINISHED_PART_EXAMPLES.map((example, index) => (
-              <figure
-                key={example.src}
-                className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-[#1A1918] ${
-                  index === 4
-                    ? "col-span-2 w-[calc((100%-1rem)/2)] justify-self-center md:col-span-1 md:w-auto md:justify-self-stretch"
-                    : ""
-                }`}
-              >
-                <StaticImage
-                  defaultSrc={example.src}
-                  alt={example.alt}
-                  fill
-                  sizes="(min-width: 1024px) 216px, (min-width: 768px) 20vw, 45vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </figure>
-            ))}
-          </div>
+          <SheetMetalPartGallery examples={FINISHED_PART_EXAMPLES} />
         </div>
       </div>
     </section>
